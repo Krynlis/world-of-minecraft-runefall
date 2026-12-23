@@ -6,9 +6,21 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Neue Gestaltung im zweiten Zwischenstand
+
+| Stein | Kupfererz | Eichenholz | Bretter | Erde |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Stein](docs/stone.png) | ![Kupfer](docs/copper_ore.png) | ![Eiche](docs/oak_log.png) | ![Bretter](docs/oak_planks.png) | ![Erde](docs/dirt.png) |
+
+Die Welt erhält weichere Farbübergänge und weniger Kontrast. Die Spitzhacken besitzen eine eigene Kontur, und die Transparenz aller Gegenstände wird nach der Skalierung auf zwei Werte begrenzt. Der Zauberschimmer ist schwächer. Vier feine Spitzen bilden das neue Fadenkreuz.
+
+Die Hungeranzeige zeigt Brotlaibe. Beim Hunger-Effekt färben sie sich olivgrün.
+
+![Volles Brot](docs/food_full.png) ![Halbes Brot](docs/food_half.png) ![Leerer Platz](docs/food_empty.png) · ![Volles Brot mit Hunger](docs/food_full_hunger.png) ![Halbes Brot mit Hunger](docs/food_half_hunger.png) ![Leerer Platz mit Hunger](docs/food_empty_hunger.png)
+
 ## Downloads
 
-[Alle Versionen und Downloads](https://github.com/Krynlis/world-of-minecraft-runefall/releases)
+Der [erste öffentliche Zwischenstand](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.1) ist die Basis für die neuere Gestaltung in diesem Quellcode. Die dort abgelegten ZIPs zeigen noch das ursprüngliche HUD.
 
 Wähle die ZIP einer Auflösung, lege sie ungeöffnet in `resourcepacks` und aktiviere sie unter **Optionen → Ressourcenpakete**. Deaktiviere andere Ausgaben von Runefall. Die automatisch erzeugten Quellcode-Archive sind für die Entwicklung gedacht.
 
@@ -39,6 +51,17 @@ Für ausgewählte Mobs sind zusätzliche Leuchttexturen mit [Entity Texture Feat
 - `assemble.py` erstellt die Zwischenpakete unter dem früheren Arbeitstitel. `release.py` setzt die fertigen Runefall-Pakete zusammen.
 - `SHA256SUMS` gehört zu den vier Release-Dateien des jeweiligen Stands.
 
-Für die Grafikwerkzeuge wurden Java 25 und Python 3.12 unter Windows verwendet. Schriften wie Palatino Linotype und Bookman Old Style werden lokal benötigt. Die Clientdateien von Minecraft und installierte Systemschriften sind nicht Teil des Repositorys. Für eine exakte Wiederherstellung eines Packstands nutze die ZIPs am zugehörigen Release.
+### Zweiten Zwischenstand aus dem ersten erstellen
+
+Das Update benötigt JDK 25 und Python 3.12 mit Standardbibliothek. Die folgenden Befehle im Projektstamm laden mit der GitHub CLI das 128×-Basispaket herunter und erzeugen die neue ZIP in `outputs/`.
+
+```sh
+gh release download v2.0.0-pre.1 --repo Krynlis/world-of-minecraft-runefall --pattern Runefall-26.3-128x.zip --dir work/github-release
+python work/refresh.py 128
+```
+
+Für eine andere Auflösung ersetze die Zahl in beiden Befehlen. Das Programm übernimmt die Basispaket-Datei unverändert als Eingabe und ersetzt eine bereits vorhandene gleichnamige Ausgabe in `outputs/`. Die Änderungen liegen in [Recast.java](work/Recast.java), [Cutout.java](work/Cutout.java), [PickaxeModel.java](work/PickaxeModel.java) und [BreadHud.java](work/BreadHud.java).
+
+Für den ursprünglichen vollständigen Grafikaufbau wurden außerdem lokale Schriften wie Palatino Linotype und Bookman Old Style verwendet. Minecraft-Client und Systemschriften sind nicht Teil des Repositorys.
 
 Inoffizielles Fanprojekt. Es besteht keine Verbindung zu Mojang, Microsoft oder Blizzard.

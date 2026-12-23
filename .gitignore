@@ -4,9 +4,15 @@
 !/.gitattributes
 !/README.md
 !/SHA256SUMS
+!/docs/
+/docs/*
+!/docs/*.png
 !/work/
 /work/*
 !/work/*.java
+!/work/refresh.py
+!/work/calm.png
+!/work/calm.txt
 !/work/assemble.py
 !/work/inventory.py
 !/work/list.py
