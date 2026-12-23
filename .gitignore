@@ -11,6 +11,7 @@
 /work/*
 !/work/*.java
 !/work/refresh.py
+!/work/showcase.py
 !/work/calm.png
 !/work/calm.txt
 !/work/assemble.py

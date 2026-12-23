@@ -53,11 +53,32 @@ class Recast extends Forge {
     }
 
     static BufferedImage ore(BufferedImage stone,int i) {
+        return ore(stone,i,0);
+    }
+
+    static int[][] deposits(int seed) {
+        if(seed==0)return new int[][]{{75,128},{218,65},{407,132},{309,238},{130,320},{400,389},{223,440}};
+        Random points=new Random(6409L*seed+701);
+        int[][] coords=new int[7][2];
+        for(int k=0;k<coords.length;k++) {
+            double best=-1;
+            for(int j=0;j<20;j++) {
+                int x=86+points.nextInt(341),y=86+points.nextInt(341);
+                double gap=999;
+                for(int p=0;p<k;p++)gap=min(gap,hypot(x-coords[p][0],y-coords[p][1]));
+                if(gap>best){best=gap;coords[k]=new int[]{x,y};}
+            }
+        }
+        return coords;
+    }
+
+    static BufferedImage ore(BufferedImage stone,int i,int variant) {
         BufferedImage out=copy(stone);Graphics2D d=ctx(out);
-        Random dice=new Random(87L*i+541);
+        Random dice=new Random(87L*i+541+1531L*variant);
         int color=ores[i];
-        for(int[] at:new int[][]{{75,128},{218,65},{407,132},{309,238},{130,320},{400,389},{223,440}}) {
+        for(int[] at:deposits(variant==0?0:variant*11+i)) {
             int x=at[0]+dice.nextInt(45)-22,y=at[1]+dice.nextInt(45)-22;
+            if(variant>0){x=clamp(x,85,427);y=clamp(y,85,427);}
             double tilt=dice.nextDouble()*2.2-1.1;
             int size=17+dice.nextInt(13);
             halo(d,x,y,size*2.7,0x1e1b23,128);

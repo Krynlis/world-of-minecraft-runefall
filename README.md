@@ -6,13 +6,15 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
-## Neue Gestaltung im zweiten Zwischenstand
+## Neue Gestaltung im dritten Zwischenstand
 
 | Stein | Kupfererz | Eichenholz | Bretter | Erde |
 |:---:|:---:|:---:|:---:|:---:|
 | ![Stein](docs/stone.png) | ![Kupfer](docs/copper_ore.png) | ![Eiche](docs/oak_log.png) | ![Bretter](docs/oak_planks.png) | ![Erde](docs/dirt.png) |
 
 Die Welt erhält weichere Farbübergänge und weniger Kontrast. Die Spitzhacken besitzen eine eigene Kontur, und die Transparenz aller Gegenstände wird nach der Skalierung auf zwei Werte begrenzt. Der Zauberschimmer ist schwächer. Vier feine Spitzen bilden das neue Fadenkreuz.
+
+Gras, Erde und Stein haben jeweils vier gleich ausgerichtete Varianten mit gemeinsamen Rändern. Auch die Erzadern wechseln ihre Anordnung. Zufällige Drehungen und Spiegelungen entfallen bei den betreffenden Bodenblöcken. Verschneite Flächen und die Platzierungsrichtung von Tiefenschiefer bleiben erhalten.
 
 Die Hungeranzeige zeigt Brotlaibe. Beim Hunger-Effekt färben sie sich olivgrün.
 
@@ -51,7 +53,7 @@ Für ausgewählte Mobs sind zusätzliche Leuchttexturen mit [Entity Texture Feat
 - `assemble.py` erstellt die Zwischenpakete unter dem früheren Arbeitstitel. `release.py` setzt die fertigen Runefall-Pakete zusammen.
 - `SHA256SUMS` gehört zu den vier Release-Dateien des jeweiligen Stands.
 
-### Zweiten Zwischenstand aus dem ersten erstellen
+### Dritten Zwischenstand aus dem ersten erstellen
 
 Das Update benötigt JDK 25 und Python 3.12 mit Standardbibliothek. Die folgenden Befehle im Projektstamm laden mit der GitHub CLI das 128×-Basispaket herunter und erzeugen die neue ZIP in `outputs/`.
 
@@ -60,7 +62,9 @@ gh release download v2.0.0-pre.1 --repo Krynlis/world-of-minecraft-runefall --pa
 python work/refresh.py 128
 ```
 
-Für eine andere Auflösung ersetze die Zahl in beiden Befehlen. Das Programm übernimmt die Basispaket-Datei unverändert als Eingabe und ersetzt eine bereits vorhandene gleichnamige Ausgabe in `outputs/`. Die Änderungen liegen in [Recast.java](work/Recast.java), [Cutout.java](work/Cutout.java), [PickaxeModel.java](work/PickaxeModel.java) und [BreadHud.java](work/BreadHud.java).
+Für eine andere Auflösung ersetze die Zahl in beiden Befehlen. Das Programm übernimmt die Basispaket-Datei unverändert als Eingabe und ersetzt eine bereits vorhandene gleichnamige Ausgabe in `outputs/`. Die Änderungen liegen in [Recast.java](work/Recast.java), [Cutout.java](work/Cutout.java), [PickaxeModel.java](work/PickaxeModel.java), [BreadHud.java](work/BreadHud.java) und [Ground.java](work/Ground.java). Die Blockzustände entstehen in [refresh.py](work/refresh.py).
+
+Nach dem Bau der 128×-Variante erzeugt `python showcase.py` aus dem Ordner `work/` eine interaktive HTML-Vorschau mit beiden Ständen.
 
 Für den ursprünglichen vollständigen Grafikaufbau wurden außerdem lokale Schriften wie Palatino Linotype und Bookman Old Style verwendet. Minecraft-Client und Systemschriften sind nicht Teil des Repositorys.
 

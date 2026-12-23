@@ -10,7 +10,44 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 TEX = 'assets/minecraft/textures/'
-RELEASE = 'v2.0.0-pre.2'
+RELEASE = 'v2.0.0-pre.3'
+
+
+def ground_models(add):
+    """Keep placed axes and snow, eliminate only the arbitrary mirror and turn choices."""
+    def model(block, **props):
+        return {'model':'minecraft:block/'+block, **props}
+
+    def blockstate(block, mapping):
+        add(f'assets/minecraft/blockstates/{block}.json', encode({'variants':mapping}))
+
+    colors = 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'
+    for block in ['bedrock','dirt_path','rooted_dirt','sculk','netherrack',
+                  *(name+'_concrete_powder' for name in colors.split())]:
+        blockstate(block, {'':model(block)})
+    for block in ['deepslate','infested_deepslate']:
+        blockstate(block, {'axis=x':model('deepslate',x=90,y=90),
+                           'axis=y':model('deepslate'), 'axis=z':model('deepslate',x=90)})
+    for block in ['mycelium','podzol']:
+        blockstate(block, {'snowy=false':model(block), 'snowy=true':model('grass_block_snow')})
+    tiles = 'stone dirt grass_block gravel sand red_sand coarse_dirt andesite granite diorite'.split()
+    tiles += [color+'_ore' for color in 'coal iron copper gold diamond emerald redstone lapis'.split()]
+    for block in tiles:
+        grass = block=='grass_block'
+        variants = [model(block)]
+        for i in range(1,4 if block in ['stone','dirt','grass_block'] else 3):
+            name=f'runefall/{block}_{i}'
+            parent='grass_block' if grass else 'cube_all'
+            add(f'assets/minecraft/models/block/{name}.json',
+                encode({'parent':'minecraft:block/'+parent,
+                        'textures':{'top' if grass else 'all':'minecraft:block/'+name}}))
+            variants.append(model(name))
+        if grass:
+            blockstate(block, {'snowy=false':variants, 'snowy=true':model('grass_block_snow')})
+        else:
+            blockstate(block, {'':variants})
+        if block=='stone':
+            blockstate('infested_stone', {'':variants})
 
 
 def encode(value):
@@ -34,7 +71,7 @@ def assemble(base, changes, target, size):
                     meta['pack']['description'] = {
                         'text': f'World of Minecraft – Runefall  •  {size}×',
                         'color':'#eace92',
-                        'extra':[{'text':'\nJava 26.3  •  Sanfte Farben  •  2.0 pre.2', 'color':'#95b9ac'}]}
+                        'extra':[{'text':'\nJava 26.3  •  Sanfte Farben  •  2.0 pre.3', 'color':'#95b9ac'}]}
                     add(key, encode(meta))
                 elif key == 'Texturen.tsv':
                     lines = src.read(entry).decode('utf-8-sig').splitlines()
@@ -44,11 +81,18 @@ def assemble(base, changes, target, size):
                             with (changes / (TEX + path)).open('rb') as png:
                                 w,h = struct.unpack('>II', png.read(24)[16:24])
                             lines[i] = f'{path}\t{w}\t{h}'
+                    for texture in sorted((changes / TEX / 'block/runefall').glob('*.png')):
+                        lines.append(f'block/runefall/{texture.name}\t{size}\t{size}')
                     add(key, '\n'.join(lines) + '\n')
                 elif key == 'Liesmich.txt':
-                    text = src.read(entry).decode('utf-8-sig').replace('Version 2.0  ', 'Version 2.0 pre.2  ')
+                    text = src.read(entry).decode('utf-8-sig').replace('Version 2.0  ', 'Version 2.0 pre.3  ')
                     text += """
-Zweiter Zwischenstand
+Dritter Zwischenstand
+Die Bodenflächen behalten ihre Ausrichtung. Gras, Erde und Stein
+haben jeweils vier Varianten mit gemeinsamen Rändern. Auch die
+Erzadern variieren, ohne ihre Grundfläche zu drehen oder zu spiegeln.
+Schneedecken und die Achse von platziertem Tiefenschiefer bleiben erhalten.
+
 Stein, Rinde, Erde und Rasen basieren auf neuen, ruhigeren Vorlagen.
 Die Erze sind flacher gefasst. Die Leuchtstärke des Zauberschimmers
 ist reduziert. Das kleine Fadenkreuz lässt die Mitte frei.
@@ -65,6 +109,7 @@ mit F3 + T. Eine abweichende Servergrafik kann das Paket überlagern.
                     add(key, src.read(entry).decode('utf-8-sig') + '\n\n' + (HERE/'calm.txt').read_text(encoding='utf-8-sig'))
                 else:
                     dst.writestr(key, src.read(entry), compress_type=entry.compress_type)
+            ground_models(add)
             for key, file in sorted(revised.items()):
                 dst.write(file, key, compress_type=ZIP_DEFLATED if key.endswith('.json') else 0)
         stage.replace(target)
@@ -81,7 +126,7 @@ def main():
     sizes = args.sizes or [512,256,128,64]
     if not args.assemble_only:
         subprocess.run(['javac','-encoding','UTF-8',*[s+'.java' for s in
-                       ('Base','World','Workshop','Forge','Cutout','PickaxeModel','Recast','BreadHud')]], cwd=HERE, check=True)
+                       ('Base','World','Workshop','Forge','Cutout','PickaxeModel','Recast','BreadHud','Ground')]], cwd=HERE, check=True)
     for size in sizes:
         if size not in (64,128,256,512):
             parser.error('Expected 64, 128, 256 or 512.')
@@ -97,6 +142,7 @@ def main():
                 subprocess.run([*run,'Cutout',base,alpha],cwd=HERE,check=True)
                 subprocess.run([*run,'Recast',base,alpha,style,str(size)],cwd=HERE,check=True)
                 subprocess.run([*run,'BreadHud',style],cwd=HERE,check=True)
+                subprocess.run([*run,'Ground',style,str(size)],cwd=HERE,check=True)
                 assemble(base,style,target,size)
 
 
