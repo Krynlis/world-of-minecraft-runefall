@@ -11,6 +11,11 @@
 /work/*
 !/work/*.java
 !/work/refresh.py
+!/work/refine.py
+!/work/comparison.py
+!/work/pickaxe-master.png
+!/work/pickaxe-master.txt
+!/work/adjustments.tsv
 !/work/showcase.py
 !/work/calm.png
 !/work/calm.txt

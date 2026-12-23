@@ -1,0 +1,63 @@
+Textur	Referenz	Anpassung
+basalt_top	basalt_side	Basaltquerschnitt
+calibrated_sculk_sensor_input_side	sculk	Sculk ohne Metallfassung
+calibrated_sculk_sensor_top	sculk	Sculk ohne Metallfassung
+chiseled_bookshelf_side	oak_planks	Holzton des Bücherregals
+chiseled_bookshelf_top	oak_planks	Holzton des Bücherregals
+chiseled_cinnabar	cinnabar	Materialgravur
+chiseled_copper	copper_block	Materialgravur
+chiseled_deepslate	deepslate	Materialgravur
+chiseled_nether_bricks	nether_bricks	Materialgravur
+chiseled_polished_blackstone	polished_blackstone	Materialgravur
+chiseled_quartz_block	quartz_block_side	Materialgravur
+chiseled_quartz_block_top	quartz_block_top	Materialgravur
+chiseled_red_sandstone	red_sandstone	Materialgravur
+chiseled_resin_bricks	resin_bricks	Materialgravur
+chiseled_sandstone	sandstone	Materialgravur
+chiseled_stone_bricks	stone_bricks	Materialgravur
+chiseled_sulfur	sulfur	Materialgravur
+chiseled_tuff	tuff	Materialgravur
+chiseled_tuff_bricks	tuff_bricks	Materialgravur
+chiseled_tuff_bricks_top	tuff_bricks	Materialgravur
+chiseled_tuff_top	tuff	Materialgravur
+creaking_heart	pale_oak_log	Holz mit lebendigem Kern
+creaking_heart_awake	pale_oak_log	Holz mit lebendigem Kern
+creaking_heart_dormant	pale_oak_log	Holz mit lebendigem Kern
+creaking_heart_top	pale_oak_log_top	Holz mit lebendigem Kern
+creaking_heart_top_awake	pale_oak_log_top	Holz mit lebendigem Kern
+creaking_heart_top_dormant	pale_oak_log_top	Holz mit lebendigem Kern
+deepslate_coal_ore	deepslate	Eingelassene Erzadern
+deepslate_copper_ore	deepslate	Eingelassene Erzadern
+deepslate_diamond_ore	deepslate	Eingelassene Erzadern
+deepslate_emerald_ore	deepslate	Eingelassene Erzadern
+deepslate_gold_ore	deepslate	Eingelassene Erzadern
+deepslate_iron_ore	deepslate	Eingelassene Erzadern
+deepslate_lapis_ore	deepslate	Eingelassene Erzadern
+deepslate_redstone_ore	deepslate	Eingelassene Erzadern
+dirt_path_side	dirt	Gleiche Erde an der Seite
+dirt_path_top	dirt	Verdichtete Erde
+exposed_chiseled_copper	exposed_copper	Materialgravur
+gilded_blackstone	blackstone	Eingelassene Goldadern
+mycelium_side	dirt	Gleiche Erde an der Seite
+nether_gold_ore	netherrack	Eingelassene Erzadern
+nether_quartz_ore	netherrack	Eingelassene Erzadern
+oxidized_chiseled_copper	oxidized_copper	Materialgravur
+podzol_side	dirt	Gleiche Erde an der Seite
+prismarine_bricks	prismarine	Türkis statt Braungrün
+quartz_pillar_top	quartz_block_top	Quarzrand
+rooted_dirt	dirt	Erdtextur mit feinen Wurzeln
+sculk_catalyst_top	sculk	Sculk ohne Metallfassung
+sculk_catalyst_top_bloom	sculk	Sculk ohne Metallfassung
+sculk_sensor_top	sculk	Sculk ohne Metallfassung
+sculk_shrieker_can_summon_inner_top	sculk	Sculk ohne Metallfassung
+sculk_shrieker_inner_top	sculk	Sculk ohne Metallfassung
+sculk_shrieker_top	sculk	Sculk ohne Metallfassung
+suspicious_gravel_0	gravel	Material mit erkennbaren Spuren
+suspicious_gravel_1	gravel	Material mit erkennbaren Spuren
+suspicious_gravel_2	gravel	Material mit erkennbaren Spuren
+suspicious_gravel_3	gravel	Material mit erkennbaren Spuren
+suspicious_sand_0	sand	Material mit erkennbaren Spuren
+suspicious_sand_1	sand	Material mit erkennbaren Spuren
+suspicious_sand_2	sand	Material mit erkennbaren Spuren
+suspicious_sand_3	sand	Material mit erkennbaren Spuren
+weathered_chiseled_copper	weathered_copper	Materialgravur

@@ -6,6 +6,19 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Materialabgleich und Spitzhacken in pre.4
+
+62 Blocktexturen sind an ihre jeweilige Materialfamilie angeglichen. Die Gravuren erhalten Farbe und Struktur des Baustoffs. Die [Änderungsliste](work/adjustments.tsv) nennt für jede geänderte Textur das Referenzmaterial. Alle sieben Spitzhacken werden aus einer 1.254 × 1.254 Pixel großen Vorlage berechnet. In der Ego-Perspektive entfällt die Extrusion der Pixelkanten.
+
+Zum Erstellen der vier Pakete mit JDK 25 und Python 3.12 dienen die vier ZIPs von [pre.3](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.3) als Ausgangspunkt.
+
+```sh
+gh release download v2.0.0-pre.3 --repo Krynlis/world-of-minecraft-runefall --pattern "Runefall-26.3-*.zip" --dir work/github-pre3
+python work/refine.py
+```
+
+Die erzeugten ZIPs in `outputs/` ersetzen gleichnamige Ausgaben. Für die Blockübersicht erst `BlockSurvey.java` im Ordner `work/` kompilieren, dann für den 128×-Stand `java BlockSurvey survey-pre4 "../outputs/World of Minecraft - Runefall - 128x.zip"` und `python comparison.py` ausführen.
+
 ## Neue Gestaltung im dritten Zwischenstand
 
 | Stein | Kupfererz | Eichenholz | Bretter | Erde |

@@ -8,7 +8,8 @@ import java.math.BigDecimal;
  * The interior, holes and gaps never contribute hidden, glint-catching quads.
  * Both broad sides use the original icon at its release resolution. */
 final class PickaxeModel {
-    static final String Z0 = "7.625", Z1 = "8.375";
+    final String Z0, Z1;
+    final boolean useHandModel;
     final int n;
     final boolean[][] occupied;
     final StringBuilder elements=new StringBuilder(160000);
@@ -19,6 +20,13 @@ final class PickaxeModel {
     }
 
     PickaxeModel(BufferedImage source) {
+        this(source,false);
+    }
+
+    PickaxeModel(BufferedImage source,boolean useHandModel) {
+        this.useHandModel=useHandModel;
+        Z0=useHandModel?"7.875":"7.625";
+        Z1=useHandModel?"8.125":"8.375";
         n=source.getWidth();
         occupied=new boolean[n+2][n+2];
         coord=new String[n+1];plus=new String[n+1];minus=new String[n+1];
@@ -87,5 +95,29 @@ final class PickaxeModel {
         Path file=to.resolve("assets/minecraft/models/item/"+key+".json");
         Files.createDirectories(file.getParent());
         Files.writeString(file,json);
+        if(!useHandModel)return;
+        // A side strip sampled from a single texel stretches conspicuously close to the camera.
+        // In first person, use two opposing faces with matching UVs and no extruded pixel edges.
+        Path inHand=to.resolve("assets/minecraft/models/item/runefall/"+key+"_hand.json");
+        Files.createDirectories(inHand.getParent());
+        Files.writeString(inHand,"""
+        {"gui_light":"front","textures":{"particle":"#surface","surface":"minecraft:item/%s"},
+         "display":{
+            "firstperson_righthand":{"rotation":[0,-90,25],"translation":[1.13,2.55,1.13],"scale":[0.586,0.586,0.586]},
+            "firstperson_lefthand":{"rotation":[0,90,-25],"translation":[1.13,2.55,1.13],"scale":[0.586,0.586,0.586]}
+         },
+         "elements":[{"from":[0,0,8],"to":[16,16,8],"faces":{
+             "south":{"texture":"#surface","uv":[0,0,16,16]},
+             "north":{"texture":"#surface","uv":[16,0,0,16]}
+         }}]}
+        """.formatted(key));
+        Path definition=to.resolve("assets/minecraft/items/"+key+".json");
+        Files.createDirectories(definition.getParent());
+        Files.writeString(definition,"""
+        {"model":{"type":"minecraft:select","property":"minecraft:display_context",
+          "cases":[{"when":["firstperson_righthand","firstperson_lefthand"],
+             "model":{"type":"minecraft:model","model":"minecraft:item/runefall/%s_hand"}}],
+          "fallback":{"type":"minecraft:model","model":"minecraft:item/%s"}}}
+        """.formatted(key,key));
     }
 }

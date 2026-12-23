@@ -78,7 +78,7 @@ if(scene===0){
 }else for(let k of layouts[scene-1])s.append(icon(t[mappings[k]],'tile'));
 let aim=icon(t.crosshair);aim.id='aim';s.append(aim);
 let bar=document.createElement('div');bar.id='food';s.append(bar);food();
-el('state').textContent=version?'03   ·   Feste Ausrichtung und Brotanzeige':'01   ·   Gedrehte Flächen und Keulen';
+el('state').textContent=version?'04   ·   Feste Ausrichtung und Brotanzeige':'01   ·   Gedrehte Flächen und Keulen';
 let tray=el('tray');tray.replaceChildren();
 for(let [k,label] of Object.entries({netherite_pickaxe:'Netherit',bread:'Brot',sharpness:'Schärfe',mending:'Reparatur',efficiency:'Effizienz',snowball:'Schneeball',sulfur_cube_bucket:'Schwefelwürfel'})){
 let div=document.createElement('div'),name=document.createElement('span');name.textContent=label;div.append(icon(t[k]),name);tray.append(div)}}
