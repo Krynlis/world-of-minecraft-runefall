@@ -1,0 +1,10 @@
+* text=auto
+*.java text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.mcmeta text eol=lf
+*.json text eol=lf
+*.png binary
+cells_*.txt binary
+SHA256SUMS text eol=lf

@@ -1,0 +1,43 @@
+sharpness|Schärfe|1c55f5|iron_sword
+mending|Reparatur|16b949|anvil
+efficiency|Effizienz|ffd21c|iron_pickaxe
+unbreaking|Haltbarkeit|6346a4|iron_chestplate
+fortune|Glück|00cdb3|emerald
+silk_touch|Behutsamkeit|f2e7c9|feather
+protection|Schutz|255778|iron_helmet
+blast_protection|Explosionsschutz|905123|tnt_side
+fire_protection|Feuerschutz|df4922|lava_bucket
+projectile_protection|Schusssicher|43623f|arrow
+aqua_affinity|Wasseraffinität|08c7fb|prismarine_shard
+bane_of_arthropods|Nemesis der Gliederfüßer|693048|spider_eye
+binding_curse|Fluch der Bindung|840b31|lead
+breach|Durchbruch|8848e6|mace
+channeling|Entladung|ecd6ff|trident
+density|Dichte|576070|iron_ingot
+depth_strider|Wasserläufer|0c7288|diamond_boots
+feather_falling|Federfall|a7d8ff|feather
+fire_aspect|Verbrennung|fb7616|blaze_powder
+flame|Flamme|f33511|fire_charge
+frost_walker|Eisläufer|89fafa|snowball
+impaling|Harpune|00a095|trident
+infinity|Unendlichkeit|4b248c|ender_pearl
+knockback|Rückstoß|d17d38|iron_sword
+looting|Plünderung|d5a021|gold_ingot
+loyalty|Treue|2453a2|trident
+luck_of_the_sea|Glück des Meeres|2782c9|tropical_fish
+lunge|Ausfallschritt|bd396b|iron_spear
+lure|Köder|e79879|fishing_rod
+multishot|Mehrfachschuss|82472a|crossbow_standby
+piercing|Durchschuss|bf6951|arrow
+power|Stärke|b11f21|bow
+punch|Schlag|e5a84c|spectral_arrow
+quick_charge|Schnellladen|b8e539|crossbow_arrow
+respiration|Atmung|2eb9db|water_bucket
+riptide|Sog|505ab1|heart_of_the_sea
+smite|Bann|fff080|skeleton_spawn_egg
+soul_speed|Seelenläufer|11716b|soul_lantern
+sweeping_edge|Schwungkraft|cc54c8|diamond_sword
+swift_sneak|Huschen|342047|leather_boots
+thorns|Dornen|809329|cactus_side
+vanishing_curse|Fluch des Verschwindens|500f24|ender_eye
+wind_burst|Windstoß|bcc5db|wind_charge
