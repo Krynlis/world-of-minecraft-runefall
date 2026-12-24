@@ -6,6 +6,18 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Pergament in pre.8
+
+Das Pergament des Rezeptbuchs bildet den Hintergrund aller 26 Inventar- und Werkstattfenster. Leuchtfeuer und Kreativinventar nutzen die korrigierten Abstände aus Java 26.3. Für Hinweisfenster, Eingaben und andere Flächen mit heller Schrift ist das Papier abgedunkelt. Die Hotbar hat eine schmale Pergamentfassung und dunkle Fächer. Die Brotanzeige, das kleine Fadenkreuz und die kurzen Hover-Ecken bleiben erhalten.
+
+Jede Auflösung enthält die Tiermodelle aus pre.7. Für diese Modelle müssen EMF und ETF installiert sein. Die Benutzeroberfläche funktioniert auch ohne Mods. Die Datei `HUD.tsv` in jedem ZIP listet die 198 aktualisierten GUI-Texturen auf.
+
+Für den Bau mit JDK 25 und Python 3.12 mit Pillow werden die vier vollständigen pre.7-Archive und ihre Prüfsummen in `work/github-pre7/` benötigt. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`. Der Befehl erzeugt die vier eigenständigen ZIPs, eine Übersicht der Menüs und eine Vorschau mit Beispielinventar. Die Auflösungsangabe bezieht sich auf die Welttexturen. GUI-Sprites behalten in allen Ausgaben dieselben Pixelmaße.
+
+```sh
+python work/parchment8.py
+```
+
 ## Tiermodelle in pre.7
 
 Für die zusätzlichen 3D-Modelle werden **Entity Model Features** und **Entity Texture Features** benötigt. Ohne diese Mods verwendet Minecraft seine Standardgeometrie mit Runefall-Texturen. Die vier Ausgaben enthalten dieselben Modelle. Die Tabelle `Tiermodelle.tsv` in jedem Paket ordnet 97 Modellvarianten den verwendeten JEM-Dateien, Gelenken und 244 Grundtexturen zu.
