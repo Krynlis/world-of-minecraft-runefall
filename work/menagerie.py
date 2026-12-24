@@ -34,10 +34,8 @@ cells={k:slots(k) for k in sorted(set(textures.values()))}
 assert set(cells)==set(map(family,rig))
 (R/'cells.json').write_text(json.dumps(cells))
 FUR,SHADE,LIGHT,CREAM,NOSE,HORN,TIP,HOOVES,EAR,EYE,INK,SHINE,GOLD,TEAL,RED,FIN,MANE,TUSK,SPOT,LEAF=range(20)
-sides=('North','South','West','East','Up','Down')
-directions=dict(zip(sides,['front','back','west','east','top','base']))
-def rr(nums):return [round(float(x),4) for x in nums]
-class Model:
+from cem import Geometry,rr,sides,directions
+class Model(Geometry):
  def __init__(self,k):
   self.k=k;self.age=k.endswith('_baby');self.animal=k.removesuffix('_baby')
   self.rig=rig[k];self.parts={};self.bind={};self.count=0
@@ -46,31 +44,6 @@ class Model:
   if isinstance(c,list):return c
   x,y,n=cells[family(self.k)][c]
   return [x+n*.2,y+n*.2,x+n*.8,y+n*.8]
- def path(self,part):
-  bone=self.mp[part];paths=[path for path in self.rig['joints'] if path.endswith('/'+bone)]
-  assert len(paths)==1,(self.k,part,paths)
-  return paths[0]
- def start(self,part,replace=False,index=0,local=None):
-  path=self.path(part);self.path0=path
-  self.p=self.parts.setdefault(part,dict(part=part,id='rf_'+part,attach=not replace,translate=[0,0,0],boxes=[],submodels=[]))
-  self.bind[part]=path
-  if local is None:local=self.rig['bounds'][path][index]
-  x,y,z,u,v,w=local; self.offset=((x+u)/2,y,z);self.scale=(u-x,v-y,w-z)
-  assert min(self.scale)>0,(self.k,part,local)
- def box(self,x,y,z,w,h,d,c,rot=(0,0,0),face=None):
-  # Positions are relative to the selected joint's bounds and centred on the block.
-  cx,cy,cz=[a+b*v for a,b,v in zip(self.offset,self.scale,(x,y,z))]
-  W,H,D=[a*b for a,b in zip(self.scale,(w,h,d))]
-  assert min(W,H,D)>.001
-  tex={side:self.uv(c) for side in sides}
-  if face:tex.update({n:self.uv(v) for n,v in face.items()})
-  x,y,z=cx,cy,cz;p=self.p
-  self.count+=1
-  if any(rot):
-   p=dict(id='rf_cut_'+str(self.count),translate=rr((x,y,z)),rotate=rr(rot),boxes=[])
-   self.p['submodels'].append(p);x=y=z=0
-  coords=rr((x-W/2,y-H/2,z-D/2,W,H,D))
-  p['boxes'].append({'coordinates':coords,**{'uv'+s:rr(q) for s,q in tex.items()}})
  def skin(self,n=0):return {s:UV[self.k][self.path0,n,di] for s,di in directions.items()}
  def group(self,part):
   return any(q.startswith(self.path(part)+'/') for q in self.rig['joints'])

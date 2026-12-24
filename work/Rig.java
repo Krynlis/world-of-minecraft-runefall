@@ -12,7 +12,19 @@ class Rig{
  static float[] pose(ModelPart m){return new float[]{m.x,m.y,m.z,m.xRot,m.yRot,m.zRot,m.xScale,m.yScale,m.zScale};}
  public static void main(String[] args)throws Exception{
  net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();
- var paths=new TreeSet<>(Files.readAllLines(Path.of("animals7.txt")));
+ Path output=Path.of(args.length>0?args[0]:"rev7");Files.createDirectories(output);
+ var paths=new TreeSet<>(Files.readAllLines(Path.of(args.length>1?args[1]:"animals7.txt")));
+ if(args.length>0){
+    var mobs=new TreeSet<String>();
+    for(var f:net.minecraft.world.entity.EntityTypes.class.getFields()){
+      if(f.getGenericType() instanceof java.lang.reflect.ParameterizedType t && t.getRawType()==net.minecraft.world.entity.EntityType.class
+         && t.getActualTypeArguments()[0] instanceof Class<?> c && net.minecraft.world.entity.Mob.class.isAssignableFrom(c)){
+        var type=(net.minecraft.world.entity.EntityType<?>)f.get(null);
+        mobs.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath());
+      }
+    }
+    Files.write(output.resolve("mobs.txt"),mobs);
+ }
  var defs=new TreeMap<String,Object>();
  LayerDefinitions.createRoots().forEach((id,layer)->{
  String name=id.model().getPath()+(id.layer().equals("main")?"":"#"+id.layer());
@@ -29,8 +41,8 @@ class Rig{
  ext.computeIfAbsent(part,k->new ArrayList<>()).add(b);
  });defs.put(name,Map.of("joints",skel,"bounds",ext));});
  paths.removeAll(defs.keySet());System.out.println("Rigs "+defs.size()+" unavailable "+paths);
- Files.writeString(Path.of("rev7/rig.json"),gson.toJson(defs));
+ Files.writeString(output.resolve("rig.json"),gson.toJson(defs));
  var map=EMFModelMappings.OPTIFINE_MODEL_MAP_CACHE;
- System.out.println("Mappings "+map.size());Files.writeString(Path.of("rev7/parts.json"),gson.toJson(map));
+ System.out.println("Mappings "+map.size());Files.writeString(output.resolve("parts.json"),gson.toJson(map));
  }
 }

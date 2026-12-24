@@ -11,7 +11,7 @@ def source(n):return inputs/f'Runefall-26.3-{n}x.zip'
 def digest(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def run(*args):subprocess.run(args,check=True)
-def generate():
+def classpath(stage):
  mc=Path(os.environ['APPDATA'])/'.minecraft'
  libs=mc/'libraries'
  def newest(folder,pat):
@@ -26,6 +26,8 @@ def generate():
  cp+=[newest(mc/'mods',s+'-*-26.3-fabric.jar') for s in ('entity_model_features','entity_texture_features')]
  cp.append(newest(libs/'net/fabricmc/fabric-loader','*/fabric-loader-*.jar'))
  (stage/'cp.args').write_text('-classpath "'+os.pathsep.join(p.as_posix() for p in cp)+'"\n')
+def generate():
+ classpath(stage)
  run('javac','-encoding','UTF-8','@rev7/cp.args','Rig.java','Coats.java','CheckPets.java')
  def java(*args):run('java','-Xmx1500m','@rev7/cp.args',*args)
  java('Rig')

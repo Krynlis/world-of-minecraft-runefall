@@ -6,6 +6,22 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Orks, Amboss und Runensiegel in pre.9
+
+Zombies bekommen neu modellierte Orkköpfe mit Hauern und kräftigen Brauen. Die Varianten für Wüste und Wasser tragen eigene Kopfbedeckungen oder Flossen. Dorfbewohner, Golems, Skelette und weitere Mobs erhalten Ergänzungen an den beweglichen Körperteilen. Die Tabelle `Mobmodelle.tsv` ordnet die 163 EMF-Dateien den 90 Mobarten aus Java 26.3 zu. Für diese Geometrie werden **Entity Model Features** und **Entity Texture Features** benötigt.
+
+[Modellvorschau der Köpfe und Ambosse](docs/schmiede.png) · [Alle zehn Abbaustufen](docs/runensiegel.png)
+
+Der Amboss hat ein zulaufendes Horn, eine Stahlbahn und drei Formen mit unterschiedlichen Schäden an den Kanten. Beim Abbau entsteht ein Runensiegel, von dem sich Risse bis zum Blockrand ausbreiten. Alle zehn Stufen sind in Grautönen gezeichnet. Der Block bestimmt die sichtbare Farbe. Amboss und Runensiegel funktionieren ohne Mods.
+
+Für den Bau unter Windows werden JDK 25, Python 3.12 mit Pillow, Node.js, die lokale Installation von Minecraft Java 26.3 mit Fabric, EMF und ETF sowie die vier pre.8-Archive und die zugehörige `SHA256SUMS` in `work/github-pre8/` benötigt. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`.
+
+```sh
+python work/runefall9.py
+```
+
+In `outputs/` entstehen die vier Pakete und die drehbare Vorschau `Runefall - Schmiede und Mobs.html`. Sie zeigt die neuen Teile in Ruhestellung. Rüstungen, Berufskleidung und Animationen können die Ansicht im Spiel verändern.
+
 ## Pergament in pre.8
 
 Das Pergament des Rezeptbuchs bildet den Hintergrund aller 26 Inventar- und Werkstattfenster. Leuchtfeuer und Kreativinventar nutzen die korrigierten Abstände aus Java 26.3. Für Hinweisfenster, Eingaben und andere Flächen mit heller Schrift ist das Papier abgedunkelt. Die Hotbar hat eine schmale Pergamentfassung und dunkle Fächer. Die Brotanzeige, das kleine Fadenkreuz und die kurzen Hover-Ecken bleiben erhalten.

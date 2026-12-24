@@ -29,7 +29,7 @@ class CheckPets {
     var cfg=(TConfigHandler<EMFConfig>)gson.fromJson("{}",TConfigHandler.class);
     cfg.setConfig(new EMFConfig());
     var cf=EMF.class.getDeclaredField("configHandler");cf.setAccessible(true);cf.set(null,cfg);
-    try(var stream=Files.list(Path.of("rev7/cem"))){
+    try(var stream=Files.list(Path.of(args.length>0?args[0]:"rev7/cem"))){
      for(var file:stream.filter(f->f.toString().endsWith(".jem")).toList()){
        EMFJemData data=gson.fromJson(Files.readString(file),EMFJemData.class);
        if(data.models.isEmpty())throw new AssertionError(file);
