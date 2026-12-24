@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runefall · Auswahl für pre.10</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:95px}
+:root{--ink:#131a1c;--paper:#f0eada;--gold:#e5c187;--sub:#b0bfbd;--line:#364347;--teal:#99d9c6;--panel:#1b2528}
+body{margin:0;color:var(--paper);background:linear-gradient(130deg,#202c2c,#111a1e 610px) fixed;font:16px/1.53 "Segoe UI",sans-serif}
+button,a,input,select{font:inherit}button,select,.button,input[type=search]{border:1px solid #485558;background:#1a2428;padding:9px 14px;border-radius:6px;color:var(--paper);font-size:14px}
+button,.button,select,label,summary{cursor:pointer}a{color:var(--gold);text-underline-offset:4px}button:hover,.button:hover,select:hover{border-color:var(--gold);background:#263437}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+.primary,.primary:hover{color:#211d14;font-weight:650;background:var(--gold);border-color:#f5dcaf}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.16}
+h1{font-size:clamp(34px,4.1vw,61px);letter-spacing:-.03em;margin:19px 0 15px}
+h2{font-size:clamp(25px,2.4vw,36px)}h3{font-size:22px}
+p{color:var(--sub)}small,.tiny{font-size:13px;color:var(--sub)}
+.wrap{width:min(1360px,94%);margin:auto}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}
+header{height:76px;border-bottom:1px solid #415052}.brand{font:600 19px Georgia;letter-spacing:.18em;color:var(--gold)}
+.brand i{font-style:normal;margin-right:8px}.kicker{color:var(--teal);font-size:12px;letter-spacing:.15em;font-weight:650;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;padding:27px 0;align-items:center}
+.intro,.hero figure{min-width:0}.intro p{max-width:57ch;font-size:17px}.intro p+p{font-size:14px;margin-top:12px}.intro .row{margin-top:22px}
+.hero figure{margin:0}.field{position:relative;overflow:hidden;border:1px solid #95815c;border-radius:10px;aspect-ratio:2.22;background:#192225}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+.tiles img{display:block;width:100%;height:auto;min-width:0;min-height:0}.layer{clip-path:inset(0 0 0 var(--at))}
+.field span{position:absolute;top:11px;background:#12181be8;border:1px solid #c1a47388;border-radius:4px;padding:4px 10px;font-size:13px}
+#divider{position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#fff2c8;box-shadow:0 0 9px #111;pointer-events:none}
+#divider:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;padding:5px 9px;font-size:21px;background:#192126;color:var(--gold);border:1px solid var(--gold)}
+#slide{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}.field:focus-within{outline:2px solid var(--teal)}
+figcaption{padding:9px 0 0;font-size:13px;color:var(--sub)}
+details{background:#151e22;border:1px solid var(--line);border-radius:7px;margin:0 0 25px;padding:13px 17px}
+summary{font-size:15px;color:var(--gold)}details p{font-size:14px;margin:9px 0}details a{margin-right:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.steps img{width:100%;border-radius:6px}.steps figure{margin:0}
+.bar{position:sticky;top:0;z-index:3;background:#111a1df7;box-shadow:0 9px 20px #0002;border-block:1px solid var(--line)}
+.bar>.row{padding-block:12px}
+.tab{border:0;background:none;color:var(--sub);padding-left:10px}
+.tab[aria-pressed=true],#only[aria-pressed=true]{color:var(--gold);background:#34322b}
+#count{color:var(--teal);font-weight:600;white-space:nowrap}progress{width:78px;height:7px;accent-color:var(--teal)}
+.tools{margin:26px 0 12px}.tools input{width:245px;max-width:100%}.tools select{max-width:185px}
+.group{margin:35px 0 14px;gap:14px}.group h2{display:flex;align-items:center;gap:13px}.group small{font-family:"Segoe UI";font-weight:400}
+.dot{width:10px;height:10px;display:inline-block;transform:rotate(45deg);background:var(--prio)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:19px;display:flex;flex-direction:column;min-width:0}
+article:hover{border-color:#71817f}article:has(input:checked){border-color:#80baa8;box-shadow:inset 0 3px #80baa8;background:#1a2c2d}
+article label{display:block;flex:1}
+label:focus-within{outline:2px solid var(--teal);outline-offset:6px}input[type=checkbox]{flex-shrink:0;width:21px;height:21px;margin:0;accent-color:var(--teal);cursor:pointer}
+.tag{color:var(--prio);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650}
+article h3{margin:12px 0;min-height:1.16em}article p{font-size:15px}article .fix{color:#ddd3bf;margin:13px 0 16px}
+.fix strong{font-weight:600;color:var(--gold);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.art{display:flex;gap:6px;align-items:stretch}.art button,.thumb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#111b20;border:1px solid #36464b;padding:6px}
+.art button:hover,.thumb:hover{border-color:var(--gold)}
+.art img{width:100%;height:84px;object-fit:contain}.art small{font-size:12px;overflow-wrap:anywhere;line-height:1.25}
+.view{padding-bottom:40px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.thumb{font-size:12px;overflow-wrap:anywhere;line-height:1.2;padding:10px 5px}
+.thumb img{width:56px;height:56px;object-fit:contain}.pager{margin:17px 0}
+dialog{background:#1b272b;border:1px solid #97805b;border-radius:10px;color:var(--paper);width:min(630px,95vw);padding:22px}
+dialog::backdrop{background:#070c10c9;backdrop-filter:blur(4px)}
+dialog h2{font-size:25px}dialog img{max-height:52vh;width:100%;object-fit:contain;display:block;margin:17px auto;background:#10171a;border-radius:4px}
+dialog #zoom{height:36vh;padding:14px;background:repeating-conic-gradient(#2c3b42 0 25%,#223039 0 50%) 0 0/24px 24px}
+dialog code{display:block;overflow-wrap:anywhere;font-size:14px;color:var(--gold)}
+dialog p{margin:12px 0;font-size:14px}textarea{width:100%;min-height:215px;height:35vh;resize:vertical;font:15px/1.58 "Segoe UI";background:#11191e;color:#eaede2;border:1px solid #697a7a;border-radius:5px;padding:12px;margin:10px 0}
+#feedback{color:var(--teal);min-height:1.5em}footer{border-top:1px solid var(--line);padding:22px 0 55px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:4%}.field{aspect-ratio:1.55}.tiles{grid-template-columns:repeat(3,1fr)}.intro p{font-size:15px}.bar .row{gap:6px}progress{display:none}}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{gap:22px;padding:25px 0}.field{aspect-ratio:2}.tiles{grid-template-columns:repeat(4,1fr)}.bar>.row{justify-content:space-between;gap:7px}.bar button{font-size:13px;padding:7px 9px}.brand{font-size:16px}header{height:60px}header .tiny{font-size:11px}.group h2{font-size:23px}.group small{display:none}article h3{min-height:0}#count{font-size:13px}.tools input{width:100%}.steps{grid-template-columns:repeat(2,1fr)}.bar .row{justify-content:space-between}.bar>.row>.row{flex-grow:1}.grid{gap:10px}.wrap{width:92%}}
+</style></head>
+<body><header class="wrap row spread"><div class="brand"><i>✧</i>RUNEFALL</div><div class="tiny">Java 26.3 &nbsp; / &nbsp; Prüfung von pre.9</div></header>
+<main><div class="wrap"><section class="hero"><div class="intro">
+<div class="kicker">Werkstatt &nbsp; / &nbsp; 64× bis 512×</div>
+<h1>Auswahl für pre.10</h1>
+<p>Markiere die Änderungen, die du übernehmen möchtest. Über „Auswahl öffnen“ kannst du deine Liste kopieren und in den Chat einfügen.</p>
+<p>Der neue Schotter ist in der Kiesvorschau schon enthalten. Die 30 Punkte darunter sind weitere Vorschläge. Deine Auswahl bleibt lokal.</p>
+<div class="row"><button id="urgent" class="primary">8 dringende auswählen</button><button id="all">Alle 30</button><button id="clear">Leeren</button></div>
+</div>
+<figure><div class="field" id="field" style="--at:32%">
+<div class="tiles" id="before"></div><div class="tiles layer" id="after"></div>
+<span style="left:12px">pre.9</span><span style="right:12px">Schotter</span><i id="divider"></i>
+<input type="range" min="0" max="100" value="32" aria-label="Vorher und nachher vergleichen" id="slide"></div>
+<figcaption class="row spread">Kies vergleichen · Regler verschieben <a href="#grit" id="moreGravel">Bürstenstufen und Pakete ↓</a></figcaption></figure></section>
+<details id="grit"><summary>Schotter testen · Vier Varianten und vier Stufen für seltsamen Kies</summary>
+<p>Die Oberfläche besteht aus kantigem Graustein, Schiefer, Kalkstein und vereinzelten rostfarbenen Splittern. Gemeinsame Ränder halten die Fläche auch bei unterschiedlichen Nachbarblöcken zusammen.</p>
+<div class="steps" id="steps"></div>
+<p>Jede ZIP ist ein vollständiges Paket auf Basis von pre.9. Lege eine davon ungeöffnet in den Ordner <code>resourcepacks</code> und aktiviere nur diese Runefall-Ausgabe. Die Links funktionieren zusammen mit dem lokalen Unterordner „Kiesvorschau“.</p>
+<div id="packs" class="row"></div></details>
+<details><summary>Prüfprotokoll · 4 Pakete mit jeweils 4.087 PNGs und 163 EMF-Dateien</summary>
+<p>Die ZIPs stimmen mit den Prüfsummen der Veröffentlichung überein. Alle 3.964 Texturpfade des lokalen 26.3-Clients sind abgedeckt. Keine leeren PNGs und keine Zwischenwerte bei der Transparenz der Itemtexturen. 64 Animationen pro Ausgabe wurden auf gültige Bildbereiche geprüft.</p>
+<p>Je Auflösung wurden 520 Verweise auf Modelle, Elternmodelle und Texturen, 21.845 explizit angegebene Blockflächen sowie 29.073 Flächen von 533 Mobtexturen und Zusatzebenen geprüft. Die 43 Buchvarianten sind eigenständig. Bei 2.531 Zeichenbelegungen der Bitmap-Schriften fehlt kein Zeichen.</p>
+<p>Der lokale 26.3-Parser konnte die Paketdaten lesen. EMF hat die 163 Modelldateien für 90 Mobarten eingelesen. Die Modellprüfung erfasst die Ruhestellung. Die Bilder zeigen Texturdateien aus dem Paket. Tönung, Licht und Überlagerungen können im Spiel anders wirken. Kein Live-Test in einer Spielwelt.</p>
+<p>„Dringend“ steht für fehlende oder schwer unterscheidbare Zustände. „Gut sichtbar“ betrifft häufige Motive und „Feinschliff“ kleinere Abweichungen. Die Prioritäten sind Empfehlungen.</p>
+</details></div>
+<nav class="bar"><div class="wrap row spread">
+<div class="row"><button class="tab" id="issues" aria-pressed="true">Prüfliste · 30</button><button class="tab" id="library" aria-pressed="false">Texturen · 4.087</button></div>
+<div class="row"><span id="count" aria-live="polite"></span><progress id="meter" max="30" value="0"></progress><button id="open" class="primary">Auswahl öffnen ↗</button></div>
+</div></nav>
+<section id="review" class="wrap view"><div class="tools row spread"><div class="row"><input type="search" id="search" placeholder="Suchen, z. B. Ork oder Werker" aria-label="Prüfpunkte durchsuchen"><select id="category" aria-label="Bereich"><option value="">Alle Bereiche</option></select><button id="only" aria-pressed="false">Nur markierte</button></div><div class="row"><button id="add">Sichtbare wählen</button><button id="reset">Filter löschen</button></div></div>
+<div id="cards"></div></section>
+<section class="wrap view" id="browse" hidden><div class="tools row"><input type="search" id="fileQuery" placeholder="Dateiname, z. B. gravel" aria-label="Dateinamen suchen"><select id="family" aria-label="Verzeichnis"><option value="">Alle Ordner</option></select></div>
+<p class="tiny">Alle PNGs aus pre.9, einschließlich Paketwappen. Die Miniaturen stammen aus 128×. Ein Klick zeigt Pfad und Maße aller vier Ausgaben. Bei Animationen siehst du das erste Bild oder den Bildstreifen.</p>
+<div class="pager row spread"><span class="tiny" id="range"></span><div class="row"><button id="prev">← Zurück</button><button id="next">Weiter →</button></div></div>
+<div id="gallery" class="gallery"></div></section></main>
+<footer class="wrap tiny">World of Minecraft · Runefall &nbsp; / &nbsp; Lokale Prüfliste · Keine automatische Übertragung deiner Auswahl</footer>
+<dialog id="detail"><div class="row spread"><h2>Textur aus pre.9</h2><button data-close="detail">Schließen ×</button></div><img id="zoom" alt=""><code id="filepath"></code><p id="dim"></p><p id="compare"></p></dialog>
+<dialog id="choice"><div class="row spread"><h2>Deine Auswahl</h2><button data-close="choice">Schließen ×</button></div><p id="what"></p><textarea id="draft" readonly aria-label="Auftrag für den Chat"></textarea><div class="row"><button class="primary" id="copy">Für den Chat kopieren</button><button id="save">Als TXT speichern</button></div><p id="feedback" aria-live="polite"></p></dialog>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id), storageKey='runefall.26.3.pre10.checklist.v1'
+const sizes=[64,128,256,512],titles=['Dringend','Gut sichtbar','Feinschliff'],colors=['#f3a47e','#e7c585','#8cd1c2']
+const pad=n=>String(n).padStart(2,'0')
+const art=(index,caption)=>'<button data-file="'+index+'" title="'+D.atlas[index][0]+'"><img loading="lazy" src="'+D.atlas[index][1]+'" alt=""><small>'+caption+'</small></button>'
+function tiles(idx){
+ return [0,1,2,3,3,2,1,0].map(n=>'<img alt="" src="'+D.gravel[idx][n]+'">').join('')
+}
+$('before').innerHTML=tiles(0);$('after').innerHTML=tiles(1)
+$('slide').oninput=e=>$('field').style.setProperty('--at',e.target.value+'%')
+$('moreGravel').onclick=()=>$('grit').open=true
+$('steps').innerHTML=D.gravel[2].map((src,i)=>'<figure><img alt="" src="'+src+'"><figcaption>'+(i?'Bürstenstufe '+i:'Unberührt')+'</figcaption></figure>').join('')
+$('packs').innerHTML=[...sizes].reverse().map(n=>'<a href="Kiesvorschau/Runefall-Kies-26.3-'+n+'x.zip" download>'+n+'× ZIP</a>').join('')+'<a href="Kiesvorschau/SHA256SUMS">Prüfsummen</a>'
+let active=new Set(),only=false,view=[],page=0
+try{active=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(i=>Number.isInteger(i)&&i>=1&&i<=30))}catch{}
+const addOpts=(id,opts)=>[...new Set(opts)].sort((a,b)=>a.localeCompare(b,'de')).forEach(o=>$(id).add(new Option(o,o)))
+addOpts('category',D.cards.map(c=>c.cat))
+const folder=k=>k.includes('/')?k.split('/')[0]:'Paket'
+addOpts('family',D.atlas.map(a=>folder(a[0])))
+function count(){
+ $('count').textContent=active.size+' von 30 markiert'
+ $('meter').value=active.size
+ $('open').disabled=!active.size
+ $('only').setAttribute('aria-pressed',String(only))
+ try{localStorage.setItem(storageKey,JSON.stringify([...active]))}catch{}
+}
+function card(c){
+ const digits=pad(c.i)
+ return '<article><label><div class="row spread"><span class="tag">'+digits+' &nbsp; / &nbsp; '+c.cat+'</span><input type="checkbox" data-point="'+c.i+'" aria-label="'+c.title+'" '+(active.has(c.i)?'checked':'')+'></div><h3>'+c.title+'</h3><p>'+c.desc+'</p><p class="fix"><strong>Vorschlag</strong>'+c.fix+'</p></label><div class="art">'+c.art.map(pair=>art(...pair)).join('')+'</div></article>'
+}
+function show(){
+ let q=$('search').value.toLowerCase().trim(),cat=$('category').value
+ view=D.cards.filter(c=>(!cat||c.cat===cat)&&(!only||active.has(c.i))&&[pad(c.i),c.title,c.desc,c.cat,c.fix,...c.art.map(([j])=>D.atlas[j][0])].join(' ').toLowerCase().includes(q))
+ $('cards').innerHTML=titles.map((name,j)=>{
+  let group=view.filter(c=>c.priority===j)
+  if(!group.length)return ''
+  return '<section style="--prio:'+colors[j]+'"><div class="row spread group"><h2><i class="dot"></i>'+name+' <small>'+group.length+(group.length===1?' Punkt':' Punkte')+'</small></h2><button data-group="'+j+'">'+(group.every(c=>active.has(c.i))?'Gruppe abwählen':'Gruppe wählen')+'</button></div><div class="grid">'+group.map(card).join('')+'</div></section>'
+ }).join('')||'<p style="padding:2em 0">Keine passenden Punkte. Mit „Filter löschen“ siehst du die ganze Liste.</p>'
+ $('add').disabled=!view.length;count()
+}
+function group(j){
+ const arr=view.filter(c=>c.priority===j),clear=arr.every(c=>active.has(c.i))
+ arr.forEach(c=>clear?active.delete(c.i):active.add(c.i));show()
+}
+function change(i,checked){
+ if(checked)active.add(i);else active.delete(i)
+ if(only)show()
+ else{
+  const c=D.cards[i-1],j=c.priority
+  const b=document.querySelector('[data-group="'+j+'"]')
+  if(b)b.textContent=view.filter(c=>c.priority===j).every(c=>active.has(c.i))?'Gruppe abwählen':'Gruppe wählen'
+  count()
+ }
+}
+$('cards').onchange=e=>{if(e.target.dataset.point)change(+e.target.dataset.point,e.target.checked)}
+$('urgent').onclick=()=>{active=new Set(D.cards.filter(c=>!c.priority).map(c=>c.i));reset();tab(false)}
+$('all').onclick=()=>{active=new Set(D.cards.map(c=>c.i));reset();tab(false)}
+$('clear').onclick=()=>{active.clear();reset();tab(false)}
+$('add').onclick=()=>{view.forEach(c=>active.add(c.i));show()}
+$('only').onclick=()=>{only=!only;show()}
+function reset(){$('category').value='';$('search').value='';only=false;show()}
+$('reset').onclick=reset;$('category').onchange=show;$('search').oninput=show
+function zoom(j){
+ const [k,src,dim,base]=D.atlas[j]
+ $('zoom').src=src;$('zoom').alt=k
+ $('filepath').textContent=(k.startsWith('assets/')||k==='pack.png'?'':'assets/minecraft/textures/')+k
+ $('dim').textContent=sizes.map((n,i)=>n+'× → '+dim[i].join(' × ')+' px').join('   ·   ')
+ const related=D.cards.filter(c=>c.art.some(([i])=>i===j))
+ $('compare').textContent=(base?'Pfad in Java 26.3 vorhanden. ':'Zusätzliche Datei des Pakets. ')+related.map(c=>'Punkt '+pad(c.i)+' · '+c.title+(c.eq&&c.art.slice(0,2).some(([i])=>i===j)?' · Die ersten beiden Beispiele sind in allen vier Auflösungen pixelgleich.':'')).join(' ')
+ $('detail').showModal()
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return
+ const d=button.dataset
+ if(d.close)$(d.close).close()
+ if(d.file!==undefined)zoom(+d.file)
+ if(d.group!==undefined)group(+d.group)
+})
+function files(){
+ const size=60,q=$('fileQuery').value.toLowerCase().trim().replaceAll(' ','_'),f=$('family').value
+ const list=D.atlas.map((a,i)=>i).filter(i=>(!f||folder(D.atlas[i][0])===f)&&D.atlas[i][0].includes(q))
+ page=Math.max(0,Math.min(page,Math.ceil(list.length/size)-1))
+ let start=page*size,end=Math.min(list.length,start+size)
+ $('range').textContent=list.length?(start+1)+'–'+end+' von '+list.length+' Dateien':'Keine Treffer'
+ $('gallery').innerHTML=list.slice(start,end).map(i=>'<button class="thumb" data-file="'+i+'"><img alt="" src="'+D.atlas[i][1]+'">'+D.atlas[i][0].split('/').pop().slice(0,-4)+'</button>').join('')
+ $('prev').disabled=!page;$('next').disabled=end>=list.length
+}
+$('prev').onclick=()=>{page--;files()};$('next').onclick=()=>{page++;files()}
+$('fileQuery').oninput=$('family').onchange=()=>{page=0;files()}
+function tab(browse){
+ $('review').hidden=browse;$('browse').hidden=!browse
+ $('issues').setAttribute('aria-pressed',String(!browse));$('library').setAttribute('aria-pressed',String(browse))
+ if(browse)files()
+}
+$('issues').onclick=()=>tab(false);$('library').onclick=()=>tab(true)
+function draft(){
+ const marked=D.cards.filter(c=>active.has(c.i))
+ $('what').textContent='Du hast '+marked.length+' von 30 Punkten ausgewählt. Kopiere den Auftrag in den Chat.'
+ $('draft').value='Bitte setze für Runefall pre.10 die folgenden Punkte der Prüfliste zu pre.9 in allen vier Auflösungen um. Beginne mit den dringenden Punkten. Behalte den neuen Schotter aus der Kiesvorschau bei.\n\n'+marked.map(c=>pad(c.i)+' · '+c.title+' — '+c.fix).join('\n')
+ $('feedback').textContent='';$('choice').showModal()
+}
+$('open').onclick=draft
+$('copy').onclick=async()=>{
+ const box=$('draft');box.focus();box.select()
+ try{await navigator.clipboard.writeText(box.value);$('feedback').textContent='Kopiert. Jetzt im Chat einfügen.'}
+ catch{let ok=false;try{ok=document.execCommand('copy')}catch{}$('feedback').textContent=ok?'Kopiert. Jetzt im Chat einfügen.':'Text ist markiert. Mit Strg+C kopieren.'}
+}
+$('save').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([$('draft').value],{type:'text/plain;charset=utf-8'}))
+ link.href=url;link.download='Runefall-Auswahl-pre.10.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+show()
+</script></body></html>

@@ -1,0 +1,50 @@
+// Run only in a local test copy with a temporary browser profile.
+(async()=>{
+ const checks=[]
+ const assert=(cond,key)=>{if(!cond)throw Error(key);checks.push(key)}
+ const click=id=>$(id).click()
+ const points=()=>document.querySelectorAll('input[data-point]')
+ const test=document.createElement('span')
+ test.style.cssText='position:fixed;z-index:99;top:0;left:0;padding:2px 6px;font-size:12px;background:#082322;color:#43ffc3'
+ document.body.appendChild(test)
+ try{
+ click('clear')
+ assert(points().length===30,'30 rows')
+ assert(D.atlas.length===4087,'Atlas length')
+ assert(document.querySelectorAll('#packs a').length===5,'Files')
+ click('urgent')
+ assert(active.size===8,'Urgent')
+ points()[0].click();assert(active.size===7,'Remove one')
+ click('only');assert(points().length===7,'Selected only')
+ click('reset')
+ $('search').value='Ork';$('search').oninput();assert(view.some(c=>c.i===2),'Search')
+ click('reset');click('clear')
+ $('category').value='Mobs';$('category').onchange()
+ click('add');assert(active.size===4,'Filtered select')
+ click('reset');click('all')
+ assert(active.size===30,'All')
+ click('open');assert($('draft').value.split('\n').length===32,'30 proposals')
+ let copied=''
+ Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
+ await $('copy').onclick()
+ assert(copied.includes('Leuchtende Orkaugen')&&copied.includes('Gemälde mit Mobporträts'),'Clipboard callback')
+ $('choice').close()
+ assert(JSON.parse(localStorage.getItem(storageKey)).length===30,'Saved')
+ click('library')
+ $('fileQuery').value='gravel';$('fileQuery').oninput()
+ assert(document.querySelectorAll('#gallery button').length===7,'Gallery gravel')
+ document.querySelector('#gallery button').click()
+ assert($('detail').open&&$('dim').textContent.includes('512×'),'Zoom')
+ $('detail').close();$('fileQuery').value='';$('fileQuery').oninput()
+ click('next');assert(page===1,'Next')
+ click('prev');assert(page===0,'Previous')
+ click('issues');click('clear')
+ $('slide').value=54;$('slide').dispatchEvent(new Event('input'))
+ assert($('field').style.getPropertyValue('--at')==='54%','Slider')
+ $('slide').value=32;$('slide').dispatchEvent(new Event('input'))
+ assert(document.documentElement.scrollWidth<=window.innerWidth,'Viewport')
+ await Promise.all([...document.querySelectorAll('#cards img,.hero img')].map(img=>img.decode()))
+ assert(true,'Examples')
+ test.textContent=checks.length+' OK'
+ }catch(e){test.style.color='yellow';test.textContent='FAIL '+e.message+' after '+checks.length}
+})()
