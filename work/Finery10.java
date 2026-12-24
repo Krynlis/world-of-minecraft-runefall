@@ -393,10 +393,7 @@ class Finery10 extends Base {
    }
    sprite("entity/conduit/"+(open?"cage":"base"),grain(sheet,9));
   }
-  for(String k:new String[]{"plant","pond","sunflowers"}){
-   var picture=ImageIO.read(Path.of("gallery-art",k+".png").toFile());
-   sprite("painting/"+k,picture);
-  }
+  Wall10.paintings();
  }
  // Flat items that used block sprites with intermediate alpha. Keep the world
  // textures intact, including colored glass and interpolated sculk animation.

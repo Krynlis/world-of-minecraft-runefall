@@ -24,9 +24,17 @@ Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel 
 
 Klicke in der Generatorvorschau auf ein Wort oder markiere mehrere Wörter in Zeile 2 oder 3. Wähle unter **Wortfarbe** einen Farbpunkt, nutze den Farbwähler oder gib einen Hexwert wie `#66ADFF` ein. Mit **Zeilenfarbe übernehmen** entfernst du die eigene Farbe der Auswahl. Farbige Platzhalter wie `{size}` behalten ihre Farbe, wenn sich ihr Wert ändert.
 
+### Galerie von Azeroth
+
+Alle 51 vorhandenen Gemälde sind neu gestaltet. 15 Motive zeigen die Allianz und 15 die Horde. Pandaren, Dracthyr, Irdene und Haranir haben jeweils zwei gleich große Motive. Die Fraktionsfarben bei Irdenen und Haranir sind eine künstlerische Interpretation. Dazu kommen 19 Szenen mit Jaina, der Lichkönig (2×2) und Al’ars Asche (2×1). Die Motive, Maße und Originalbilder sind im [Bildverzeichnis](work/midnight/Prompts.md) verlinkt.
+
+Öffne nach dem Bau `outputs/Pre10-Vorschau/Gemaelde.html` lokal im Browser. Wähle ein Bild für die Großansicht und den passenden Befehl für den Minecraft-Chat. 47 Motive erscheinen beim normalen Platzieren. Die vier Elementbilder kannst du mit Befehlsrechten gezielt abrufen. Das Ressourcenpaket braucht kein Datenpaket. Andere Spieler sehen die neuen Bilder, wenn sie das Paket ebenfalls nutzen.
+
+Die Texturen verwenden die native Auflösung bis zur gewählten Pixelzahl pro Block, auf ein Vielfaches von 16 abgerundet. Große Motive werden für die 512×-Ausgabe nicht künstlich hochskaliert. Titel und Bildunterschriften sind auf Deutsch und Englisch enthalten.
+
 ### Feinschliff für pre.10
 
-Werkstationen haben erkennbare Ein- und Ausgänge. Die Kannenpflanze durchläuft vier sichtbare Wachstumsstufen. Das Runensiegel hat auch auf transparenten Blöcken dieselbe Kontur. 76 Inventarmodelle verwenden eigene Texturen, damit ihre Kanten scharf bleiben und die Transparenz der platzierten Blöcke erhalten bleibt. Die drei neuen Gemälde liegen als Originale in `work/gallery-art/`.
+Werkstationen haben erkennbare Ein- und Ausgänge. Die Kannenpflanze durchläuft vier sichtbare Wachstumsstufen. Das Runensiegel hat auch auf transparenten Blöcken dieselbe Kontur. 76 Inventarmodelle verwenden eigene Texturen, damit ihre Kanten scharf bleiben und die Transparenz der platzierten Blöcke erhalten bleibt.
 
 Mit den bereits erzeugten pre.10-Arbeitsdateien, den pre.9-Archiven in `work/github-pre9/`, der Kiesvorschau und dem lokal installierten Client 26.3 kannst du die Redstone-Modelle neu bauen und alle vier Pakete prüfen. Die Befehle setzen Python mit Pillow, JDK 25 und Node.js voraus.
 
@@ -35,6 +43,8 @@ cd work
 python redstone10.py
 python preview10.py --assemble
 python signalcheck10.py
+javac -encoding UTF-8 "@rev10/cp.args" CheckWalls10.java
+java "@rev10/cp.args" CheckWalls10
 python check10.py
 python audit10.py
 ```

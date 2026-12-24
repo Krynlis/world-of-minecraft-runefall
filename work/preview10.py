@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import hashlib,json,os,subprocess,sys,struct
 from PIL import Image,ImageStat
 import forge10
-import redstone10,packcard10
+import redstone10,packcard10,walls10
 os.chdir(Path(__file__).parent)
 base=Path('../outputs/Kiesvorschau')
 out=Path('../outputs/Pre10-Vorschau')
@@ -84,6 +84,7 @@ def build(n):
    assert k.startswith(tex+'entity/') or k.startswith(tex+'item/runefall/forge/')
    edits[k]=f.read_bytes()
  with ZipFile(src) as z,ZipFile(tmp,'w') as new:
+  edits.update(walls10.translations(z))
   models,stats=forge10.meshes(z)
   for t in forge10.TIERS:
    name=t+'_pickaxe'
@@ -102,6 +103,8 @@ def build(n):
   txt=z.read('Liesmich.txt').decode()
   heading='\n'.join(packcard10.render_lines(cfg['pack']['description']))
   txt=heading+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Werkstationen, Pflanzen, Symbole und Gemälde wurden überarbeitet.
+Alle 51 Gemäldemotive haben neue Bilder. Die Galerie verwendet nur die
+vorhandenen Varianten von Java 26.3 und benötigt kein Datenpaket.
 Das farblose Runensiegel gilt auch für transparente Blöcke.
 Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
 Komparator, Verstärker, Hebel, Fackel und Stolperdrahthaken haben neue Modelle.
@@ -149,8 +152,9 @@ if __name__=='__main__':
   run(sys.executable,'frontier10.py')
   run('java','@rev9/cp.args','CheckPets','rev10/clans/cem')
   for n in sizes:run('java','@rev9/cp.args','ClanSkins',f'github-pre9/Runefall-26.3-{n}x.zip',f'rev10/clans/{n}')
- run('javac','-encoding','UTF-8','Base.java','Finery10.java','Bloom10.java')
+ run('javac','-encoding','UTF-8','Base.java','Finery10.java','Bloom10.java','Wall10.java')
  run('java','-Xmx1400m','Finery10')
  rows=[build(n) for n in sizes]
  (out/'SHA256SUMS').write_text('\n'.join(sorted(rows))+'\n')
+ walls10.gallery()
  print('\n'.join(rows))

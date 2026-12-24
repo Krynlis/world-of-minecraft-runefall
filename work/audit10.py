@@ -200,7 +200,7 @@ Hammer, Häkchen, Bruchkante und Richtungspfeile unterscheiden die Aktionen in d
 Abgeschrägte Ecken und Kristalle unterscheiden Ziele und Herausforderungen. Die warmen Rahmen stehen für erreichte Fortschritte.
 Fünf Korallenarten haben eigene Konturen. Die abgestorbenen Varianten verwenden dieselben Silhouetten in Kalktönen.
 Die Welle auf dem blauen Einband kennzeichnet Wasserläufer. Der violette Einband mit Stiefel steht für Seelenläufer.
-Die drei Gemälde zeigen jetzt die Pflanzen und die Landschaft aus ihren Titeln.
+Alle 51 Motive zeigen jetzt Szenen aus Azeroth. Die Galerie enthält auch die vier Elementbilder außerhalb der normalen Platzierung.
 76 Gegenstände verwenden eigene Inventartexturen mit harten Alphakanten. Die Glasblöcke behalten ihre Transparenz in der Welt.""".splitlines()
 
 def report(results):
@@ -208,6 +208,7 @@ def report(results):
  rows=Path('review10.txt').read_text(encoding='utf-8').splitlines()
  rows.append('Inventar|Inventarkanten|||block/red_stained_glass=Rote Scheibe;block/blue_stained_glass=Blaue Scheibe;block/glass=Glasscheibe')
  replace={
+  30:'painting/changing=Pandaren der Allianz;painting/fighters=Pandaren der Horde;painting/sunset=Al’ars Asche',
   4:'block/crafter_north=Ausgabe;block/crafter_south=Antrieb;block/crafter_east=Seite',
   11:'block/cartography_table_side2=Kartentisch;block/fletching_table_front=Vorne;block/fletching_table_side=Seitlich',
   12:'block/loom_top=Webstuhl;block/loom_side=Spulen;block/composter_side=Komposter',
@@ -216,7 +217,7 @@ def report(results):
   24:'entity/bee/bee_stinger=Stachel;entity/conduit/closed_eye=Auge;entity/conduit/base=Kern;entity/conduit/cage=Käfig',
   26:'gui/sprites/statistics/item_crafted=Hergestellt;gui/sprites/statistics/item_used=Benutzt;gui/sprites/statistics/item_broken=Zerbrochen;gui/sprites/statistics/item_dropped=Abgelegt'
  }
- labels={2:'Leuchtmasken der Augen',8:'Kannenpflanze',12:'Webstuhl und Komposter',14:'Seetang und Seegras',22:'Hervorhebung mit der Maus',23:'Schall, Wind und Wasser',29:'Wasserläufer und Seelenläufer',30:'Drei neue Gemälde'}
+ labels={2:'Leuchtmasken der Augen',8:'Kannenpflanze',12:'Webstuhl und Komposter',14:'Seetang und Seegras',22:'Hervorhebung mit der Maus',23:'Schall, Wind und Wasser',29:'Wasserläufer und Seelenläufer',30:'Galerie von Azeroth'}
  def uri(data):return 'data:image/png;base64,'+base64.b64encode(data).decode('ascii')
  def preview(z,items,new):
   cards=[]

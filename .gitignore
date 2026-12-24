@@ -46,6 +46,12 @@
 !/work/pulse10.js
 !/work/signalcheck10.py
 !/work/audit10.py
+!/work/walls10.py
+!/work/walls10.html
+!/work/midnight/
+!/work/midnight/*.png
+!/work/midnight/scenes.tsv
+!/work/midnight/Prompts.md
 !/work/gallery-art/
 !/work/gallery-art/*.png
 !/work/review10.html
