@@ -6,6 +6,22 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Redstone in der lokalen Vorschau auf pre.10
+
+Am Komparator kennzeichnen `=` und `−` den Vergleichs- und den Subtraktionsmodus. Beim Verstärker zeigen Striche die Verzögerung von einem bis vier Ticks an. Ein Querriegel markiert die Sperre. Auch Hebel, Redstone-Fackel und Stolperdrahthaken haben neue Modelle. Die Redstone-Modelle funktionieren ohne Mods.
+
+Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel eine Auflösung aus. Die erste Zeile der Packliste entspricht dem Dateinamen, zum Beispiel `Runefall-26.3-512x-pre10.zip`. Öffne für die beiden Beschreibungszeilen die Datei `Packgenerator.html` aus demselben Ordner im Browser. Wähle deine ZIP, bearbeite die Texte und speichere eine neue ZIP. Die Verarbeitung läuft lokal. In `Redstone.png` siehst du die Modelle in verschiedenen Schaltzuständen.
+
+Mit den bereits erzeugten pre.10-Arbeitsdateien, den pre.9-Archiven in `work/github-pre9/`, der Kiesvorschau und dem lokal installierten Client 26.3 kannst du die Redstone-Modelle neu bauen und alle vier Pakete prüfen. Die Befehle setzen Python mit Pillow, JDK 25 und Node.js voraus.
+
+```sh
+cd work
+python redstone10.py
+python preview10.py --assemble
+python signalcheck10.py
+python check10.py
+```
+
 ## Orks, Amboss und Runensiegel in pre.9
 
 Zombies bekommen neu modellierte Orkköpfe mit Hauern und kräftigen Brauen. Die Varianten für Wüste und Wasser tragen eigene Kopfbedeckungen oder Flossen. Dorfbewohner, Golems, Skelette und weitere Mobs erhalten Ergänzungen an den beweglichen Körperteilen. Die Tabelle `Mobmodelle.tsv` ordnet die 163 EMF-Dateien den 90 Mobarten aus Java 26.3 zu. Für diese Geometrie werden **Entity Model Features** und **Entity Texture Features** benötigt.

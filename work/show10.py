@@ -7,7 +7,8 @@ os.chdir(Path(__file__).parent)
 out=Path('../outputs/Pre10-Vorschau')
 stage=Path('rev10/show')
 stage.mkdir(exist_ok=True,parents=True)
-z=ZipFile(out/'Runefall-26.3-pre10-256x.zip')
+from packcard10 import title
+z=ZipFile(out/title(256))
 base='assets/minecraft/'
 def read(k):return json.loads(z.read(base+k))
 data=json.loads(Path('rev10/clans/models.json').read_text())

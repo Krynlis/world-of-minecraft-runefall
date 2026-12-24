@@ -19,7 +19,7 @@ public class ParsePreview10{
 public static void main(String[] args)throws Exception{
  net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();net.minecraft.client.ClientBootstrap.bootstrap();
  var ops=net.minecraft.resources.RegistryOps.create(JsonOps.INSTANCE,net.minecraft.data.registries.VanillaRegistries.createWorldLookup()); for(int n:new int[]{512,256,128,64}){
- Path path=Path.of("../outputs/Pre10-Vorschau/Runefall-26.3-pre10-"+n+"x.zip");
+ Path path=Path.of("../outputs/Pre10-Vorschau/Runefall-26.3-"+n+"x-pre10.zip");
  var pk=Pack.readMetaAndCreate(new PackLocationInfo("file/"+path.getFileName(),Component.literal(path.getFileName().toString()),PackSource.DEFAULT,Optional.empty()),new FilePackResources.FileResourcesSupplier(path),PackType.CLIENT_RESOURCES,new PackSelectionConfig(false,Pack.Position.TOP,false));
  System.out.println(n+" "+pk.getCompatibility());
  int[] count=new int[5];

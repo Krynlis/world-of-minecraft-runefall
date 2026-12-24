@@ -4,6 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import hashlib,json,os,subprocess,sys,struct
 from PIL import Image,ImageStat
 import forge10
+import redstone10,packcard10
 os.chdir(Path(__file__).parent)
 base=Path('../outputs/Kiesvorschau')
 out=Path('../outputs/Pre10-Vorschau')
@@ -51,8 +52,14 @@ def stone(n,edits):
 def build(n):
  src=base/f'Runefall-Kies-26.3-{n}x.zip'
  assert digest(src)+'  '+src.name in (base/'SHA256SUMS').read_text().splitlines()
- tmp=rev/f'ready-{n}.zip';target=out/f'Runefall-26.3-pre10-{n}x.zip'
+ tmp=rev/f'ready-{n}.zip';target=out/packcard10.title(n)
  edits={};kept={};stone(n,edits)
+ edits.update(redstone10.generate())
+ for f in (rev/'pulse/icons.txt').read_text().splitlines():
+  assert (rev/'pulse'/str(n)/('block' if f=='redstone_torch_off' else 'item')/(f+'.png')).exists()
+ layer=rev/'pulse'/str(n)
+ for f in layer.rglob('*.png'):
+  edits[tex+f.relative_to(layer).as_posix()]=f.read_bytes()
  db=json.loads((rev/'clans/models.json').read_text())
  assert len(db)==61
  tab=['EMF-Modell\tEntwurf']
@@ -80,10 +87,12 @@ def build(n):
   for k,o in models.items():edits[k]=encode(o)
   edits['Geometrie.tsv']=('Modell\tQuader pre.9\tQuader Vorschau\tEinsatz\n'+''.join('\t'.join(map(str,row))+'\n' for row in stats)).encode()
   cfg=json.loads(z.read('pack.mcmeta'))
-  cfg['pack']['description']['extra'][0]['text']='\nJava 26.3  •  pre.10 Vorschau  •  Zwerge & Gestein'
+  cfg['pack']['description']=packcard10.description(n)
   edits['pack.mcmeta']=encode(cfg)
   txt=z.read('Liesmich.txt').decode()
   txt=txt.splitlines()[0]+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
+Komparator, Verstärker, Hebel, Fackel und Stolperdrahthaken haben neue Modelle.
+Die Schaltzeichen auf dem Komparator zeigen Vergleich (=) und Subtraktion (−).
 Voelker.tsv zeigt die Zuordnung der Gegner und Varianten zu ihren Entwürfen.
 Geometrie.tsv vergleicht Quaderzahlen für Ausrüstung und Ambosse mit pre.9.
 Neue Gesteine und Erze, weichere Flächen für Stein und Tiefenschiefer,
@@ -118,7 +127,9 @@ vier Kiesvarianten und die vier Bürstenstufen von seltsamem Kies.
 def run(*a):subprocess.run(a,check=True)
 if __name__=='__main__':
  out.mkdir(exist_ok=True,parents=True)
+ packcard10.build()
  if '--assemble' not in sys.argv:
+  redstone10.build()
   run('javac','-encoding','UTF-8','@rev9/cp.args','Quarry.java','Dwarf10.java','ClanSkins.java','Inlay10.java','CheckPets.java')
   run('java','-Xmx1700m','Quarry')
   run('java','Inlay10')

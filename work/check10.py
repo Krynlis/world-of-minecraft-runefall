@@ -31,11 +31,13 @@ def nested(p):
  yield from p['boxes']
  for q in p.get('submodels',[]):yield from nested(q)
 def verify(n):
- filename=out/f'Runefall-26.3-pre10-{n}x.zip'
+ from packcard10 import title,description
+ filename=out/title(n)
  assert digest(filename)+'  '+filename.name in (out/'SHA256SUMS').read_text().splitlines()
  with ZipFile(filename) as z,ZipFile(f'github-pre9/Runefall-26.3-{n}x.zip') as pre:
   def img(src,key):return Image.open(io.BytesIO(src.read(tex+key+'.png'))).convert('RGBA')
   def read(k):return json.loads(z.read(k))
+  assert read('pack.mcmeta')['pack']['description']==description(n)
   for k in ('stone','deepslate','deepslate_top'):
    def deviation(src):return sum(ImageStat.Stat(img(src,'block/'+k)).stddev[:3])/3
    assert deviation(z)<deviation(pre)*.65

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runefall · Packgenerator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% 0%,#283d41 0,#111d23 48%,#101418 95%);color:#e8e4d8;font:15px/1.48 "Segoe UI",sans-serif}main{max-width:1090px;margin:auto;padding:5vh 26px 34px}
+header{display:flex;align-items:center;gap:15px;color:#edc482;font-weight:600;letter-spacing:3px;font-size:12px}header:after{flex:1;content:"";height:1px;background:linear-gradient(90deg,#a2814e77,transparent)}
+h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,4vw,47px);margin:8px 0 25px;color:#ffe8bc}h2{font-size:22px;margin:0 0 15px;color:#f5dbb1}
+article{display:grid;grid-template-columns:1.04fr 1fr;gap:22px}
+section{padding:24px;border:1px solid #6b635044;border-radius:12px;background:#1a262dee;box-shadow:0 7px 25px #0002}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label,.label{color:#cfd9d8;display:block;margin:10px 0 6px;font-size:14px}input,select,button{color:#f5efdf;font:inherit;border:1px solid #506067;border-radius:6px;min-width:0;background:#111b20;padding:10px 12px;width:100%}input:focus,select:focus,button:focus-visible{outline:2px solid #ddb771;outline-offset:1px}
+button,input[type=color],input[type=file],select{cursor:pointer}button{background:#26363e;width:auto;color:#f8e1bb}button:hover{border-color:#e3ba74;background:#37464b}button.primary{color:#241b13;background:linear-gradient(#ffdc99,#dda760);border:1px solid #ffd391;font-weight:600}button.primary:hover{filter:brightness(1.09)}
+button:disabled{opacity:.48;cursor:default}input[type=color]{height:44px;width:49px;padding:4px}small,.hint,p{color:#b3c5c6;font-size:13px}p{margin:9px 0}hr{border:0;border-top:1px solid #35454b;margin:22px 0}.row,.actions{display:flex;align-items:center;gap:9px}.actions{flex-wrap:wrap;margin-top:12px}.row button{padding:8px 12px}span.meter{float:right;font-size:12px;color:#abd4c4}.meter.err,#msg.err{color:#ffac90}#msg{min-height:32px;margin:12px 0 14px}#panel{border:1px solid #746450;background:linear-gradient(125deg,#151413,#0d0f11);padding:14px 12px 14px 10px;display:grid;grid-template-columns:21% minmax(0,1fr);align-items:center;gap:11px;box-shadow:inset 0 0 0 3px #11161a,0 6px 12px #0003}img{width:100%;display:block}#panel div div{white-space:nowrap;line-height:1.48;font-family:Georgia,serif;font-weight:600;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 2px #000}#first{color:#fff;font-family:Consolas,monospace!important}#file{padding:7px;line-height:1.4;font-size:13px}::file-selector-button{border:1px solid #7d7565;border-radius:4px;color:#f6dbb3;background:#293b40;padding:7px 10px;cursor:pointer;margin-right:10px}#result{color:#9fe0c8;overflow-wrap:anywhere}
+.tokens button{padding:4px 8px;margin:3px 4px 3px 0;font:13px monospace}#reset{border:0;background:none;color:#b8c5c7;padding:8px}.tag{color:#deb478;font-size:11px;letter-spacing:1px}
+@media(max-width:850px){article{grid-template-columns:1fr}main{max-width:610px;padding:22px 14px}section{padding:17px}#panel{gap:7px}}
+</style></head>
+<body><main><header>RUNEFALL &nbsp; / &nbsp; JAVA EDITION</header><h1>Packgenerator</h1>
+<article><section>
+<h2>1 &nbsp; Dateiname</h2>
+<div class="r"><div><label for="name">Name</label><input id="name" maxlength="64"></div><div><label for="mc">Minecraft-Version</label><input id="mc" maxlength="24"></div><div><label for="size">Auflösung</label><select id="size"><option value="512">512×</option><option value="256">256×</option><option value="128">128×</option><option value="64">64×</option></select></div><div><label for="version">Packversion</label><input id="version" maxlength="32"></div></div>
+<p>Die erste Zeile ist der ZIP-Name. Die Angaben ändern nur die Beschriftung.</p>
+<hr><h2>2 &amp; 3 &nbsp; Beschreibung</h2>
+<div class="row"><select id="preset" aria-label="Vorlage"><option>Runefall</option><option>Redstone</option><option>Zwergenhallen</option><option>Fantasy</option><option>Technisch</option><option>Eigener Text</option></select><button id="roll">Zufall</button></div>
+<label for="line2"><span class="meter" id="width2"></span>Zeile 2</label>
+<div class="row"><input id="line2" maxlength="100"><input type="color" id="gold" aria-label="Farbe Zeile 2"></div>
+<label for="line3"><span class="meter" id="width3"></span>Zeile 3</label>
+<div class="row"><input id="line3" maxlength="100"><input type="color" id="teal" aria-label="Farbe Zeile 3"></div>
+<p>Platzhalter in die zuletzt gewählte Zeile einsetzen</p>
+<div class="tokens"><button>{name}</button><button>{mc}</button><button>{size}</button><button>{version}</button></div>
+</section>
+<section>
+<h2>Vorschau</h2>
+<div id="panel"><img alt="Runefall-Wappen" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
+<p id="msg" aria-live="polite"></p>
+<p>Die Breitenprüfung berücksichtigt die Standardschrift und die Runefall-Schrift von Java 26.3. Das Schriftbild der Vorschau ist angenähert.</p>
+<hr><h2>Pack speichern</h2>
+<label for="file">Vorhandene Runefall-ZIP wählen</label><input id="file" type="file" accept=".zip,application/zip">
+<p>Die ZIP bleibt auf deinem Gerät. Beim Export entsteht eine neue Datei mit deiner Beschreibung. Die Originaldatei bleibt erhalten.</p>
+<div class="actions"><button id="save" class="primary" disabled>ZIP erstellen</button><button id="meta">pack.mcmeta</button><button id="reset">Zurücksetzen</button></div>
+<p id="result" aria-live="polite"></p>
+</section></article></main>
+<script>
+const defaults=/*DEFAULTS*/,chars=/*METRICS*/,template=/*TEMPLATE*/
+const $=s=>document.getElementById(s)
+const presets=[[defaults.line2,defaults.line3],['Redstone & Runen','Hebel, Schalter und Magie'],['In den Hallen der Zwerge','Orks vor den Toren'],['World of Minecraft','Wo Stein und Magie erwachen'],['{name} · Java {mc}','{size} · {version} · EMF + ETF']]
+let last=$('line2'),ready=false,working=false
+for(let name of ['line2','line3']){
+ $(name).onfocus=()=>last=$(name)
+ $(name).oninput=()=>$('preset').selectedIndex=5
+}
+function reset(){
+ for(let [k,v] of Object.entries(defaults))$(k).value=v
+ $('preset').selectedIndex=0;$('file').value='';last=$('line2');update()
+}
+function read(){
+ let d=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value.trim()]))
+ d.size+='x'
+ let text=k=>d[k].replace(/\{(name|mc|version|size)\}/g,(m,s)=>d[s])
+ return {d,title:[d.name,d.mc,d.size,d.version].join('-')+'.zip',a:text('line2'),b:text('line3')}
+}
+function width(s){return Math.max(...[0,1].map(i=>[...s].reduce((a,c)=>a+(chars[c]?.[i]??9),0)))}
+function fit(){
+ let el=$('copy')
+ for(let line of el.children){
+  line.style.fontSize=Math.min(19,el.clientWidth/16)+'px'
+  if(line.scrollWidth>el.clientWidth)line.style.fontSize=parseFloat(line.style.fontSize)*el.clientWidth/line.scrollWidth*.99+'px'
+ }
+}
+function update(){
+ let {d,title,a,b}=read(),ok=true
+ $('result').textContent=''
+ for(let [i,s] of [title,a,b].entries()){
+  let line=$(['first','second','third'][i]);line.textContent=s
+  if(i)line.style.color=i===1?d.gold:d.teal
+  let w=width(s)
+  if(i){let info=$('width'+(i+1));info.textContent=w+' / 151 px';info.classList.toggle('err',w>151)}
+  if(!s||w>151)ok=false
+ }
+ let validName=[d.name,d.version,d.mc].every(v=>v&&!/[\\/:*?"<>|\x00-\x1f]/.test(v))
+ ready=ok&&validName
+ $('msg').className=ready?'':'err'
+ $('msg').textContent=!validName?'Bitte gültige Dateiangaben eintragen.':ready?'Alle drei Zeilen passen. Der Dateiname belegt '+width(title)+' von 151 Pixeln.':'Bitte alle Zeilen ausfüllen und auf maximal 151 Pixel kürzen.'
+ $('save').disabled=!ready||!$('file').files.length||working
+ $('meta').disabled=!ready||working
+ fit()
+}
+function applyPreset(i){
+ if(!presets[i])return
+ $('preset').selectedIndex=i;[$('line2').value,$('line3').value]=presets[i];update()
+}
+$('preset').onchange=()=>applyPreset($('preset').selectedIndex)
+$('roll').onclick=()=>applyPreset(($('preset').selectedIndex+1+Math.floor(Math.random()*(presets.length-1)))%presets.length)
+for(let button of document.querySelectorAll('.tokens button'))button.onclick=()=>{
+ last.setRangeText(button.textContent,last.selectionStart,last.selectionEnd,'end');last.focus();$('preset').selectedIndex=5;update()
+}
+function filesize(name){return name.match(/(?:^|[-_ ])(512|256|128|64)[x×](?=[-_. ]|$)/i)?.[1]}
+$('file').onchange=()=>{let s=filesize($('file').files[0]?.name||'');if(s)$('size').value=s;update()}
+$('reset').onclick=reset
+window.addEventListener('resize',fit)
+document.addEventListener('input',update)
+function describe(source,choice){
+ const {d,a,b}=choice,meta=structuredClone(source)
+ if(!meta?.pack)throw Error('Keine gültige pack.mcmeta.')
+ meta.pack.description={text:a,color:d.gold,extra:[{text:'\n'+b,color:d.teal}]}
+ return new TextEncoder().encode(JSON.stringify(meta,null,2))
+}
+function download(blob,name){
+ let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),120000)
+}
+function crc32(data){
+ let crc=0xffffffff
+ for(let b of data){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ return (crc^0xffffffff)>>>0
+}
+async function repackage(file,choice){
+ // ZIP32. Read only the footer, central directory, and metadata. Other data stays in File slices.
+ const bad=()=>{throw Error('Bitte eine unveränderte Runefall-ZIP mit pack.mcmeta im Hauptordner wählen.')}
+ if(file.size<22||file.size>=4294967295)bad()
+ const part=async(i,n)=>new DataView(await file.slice(i,i+n).arrayBuffer())
+ const footer=await part(file.size-22,22)
+ if(footer.getUint32(0,true)!==0x06054b50||footer.getUint16(20,true)||footer.getUint32(4,true))bad()
+ const count=footer.getUint16(10,true),len=footer.getUint32(12,true),start=footer.getUint32(16,true)
+ if(start+len!==file.size-22||len>24000000)bad()
+ const cd=await part(start,len),entries=[],decoder=new TextDecoder()
+ let cursor=0
+ for(let i=0;i<count;i++){
+  if(cd.getUint32(cursor,true)!==0x02014b50)bad()
+  const n=cd.getUint16(cursor+28,true),offset=cd.getUint32(cursor+42,true)
+  const key=decoder.decode(new Uint8Array(cd.buffer,cursor+46,n))
+  entries.push({key,offset,cursor});cursor+=46+n+cd.getUint16(cursor+30,true)+cd.getUint16(cursor+32,true)
+ }
+ const hits=entries.filter(e=>e.key==='pack.mcmeta')
+ if(hits.length!==1||cursor!==len)bad()
+ const {offset,cursor:j}=hits[0],local=await part(offset,30)
+ if(local.getUint32(0,true)!==0x04034b50||local.getUint16(6,true)&9||cd.getUint16(j+8,true)&9)bad()
+ const method=cd.getUint16(j+10,true),bytes=cd.getUint32(j+20,true),n=local.getUint16(26,true),h=30+n+local.getUint16(28,true)
+ if(n!==11||bytes>65536||cd.getUint32(j+24,true)>65536||![0,8].includes(method))bad()
+ const head=await part(offset,h),dataStart=offset+h
+ if(decoder.decode(new Uint8Array(head.buffer,30,n))!=='pack.mcmeta'||dataStart+bytes>start)bad()
+ let stream=file.slice(dataStart,dataStart+bytes).stream()
+ if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+ const body=new Uint8Array(await new Response(stream).arrayBuffer())
+ if(crc32(body)!==cd.getUint32(j+16,true))bad()
+ const updated=describe(JSON.parse(decoder.decode(body)),choice),delta=updated.length-bytes,crc=crc32(updated)
+ for(let [v,k] of [[head,8],[cd,j+10]]){
+  v.setUint16(k,0,true);v.setUint32(k+6,crc,true);v.setUint32(k+10,updated.length,true);v.setUint32(k+14,updated.length,true)
+ }
+ for(let e of entries)if(e.offset>offset)cd.setUint32(e.cursor+42,e.offset+delta,true)
+ footer.setUint32(16,start+delta,true)
+ return new Blob([file.slice(0,offset),head,updated,file.slice(dataStart+bytes,start),cd,footer],{type:'application/zip'})
+}
+$('save').onclick=async()=>{
+ if(!ready||working)return
+ let choice=read(),file=$('file').files[0],size=filesize(file.name)
+ if(size&&size+'x'!==choice.d.size){$('result').textContent='Die Auflösung der gewählten Datei ist '+size+'×.';return}
+ working=true;update();$('result').textContent='ZIP wird vorbereitet …'
+ let message
+ try{
+  let next=await repackage(file,choice);download(next,choice.title);message='Export gestartet für '+choice.title
+ }catch(e){message=e.message}
+ finally{working=false;update();$('result').textContent=message}
+}
+$('meta').onclick=()=>{if(ready)download(new Blob([describe(template,read())],{type:'application/json'}),'pack.mcmeta')}
+reset()
+</script></body></html>
