@@ -12,6 +12,8 @@ Am Komparator kennzeichnen `=` und `−` den Vergleichs- und den Subtraktionsmod
 
 Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel eine Auflösung aus. Die erste Zeile der Packliste entspricht dem Dateinamen, zum Beispiel `Runefall-26.3-512x-pre10.zip`. Öffne für die beiden Beschreibungszeilen die Datei `Packgenerator.html` aus demselben Ordner im Browser. Wähle deine ZIP, bearbeite die Texte und speichere eine neue ZIP. Die Verarbeitung läuft lokal. In `Redstone.png` siehst du die Modelle in verschiedenen Schaltzuständen.
 
+Klicke in der Generatorvorschau auf ein Wort oder markiere mehrere Wörter in Zeile 2 oder 3. Wähle unter **Wortfarbe** einen Farbpunkt, nutze den Farbwähler oder gib einen Hexwert wie `#66ADFF` ein. Mit **Zeilenfarbe übernehmen** entfernst du die eigene Farbe der Auswahl. Farbige Platzhalter wie `{size}` behalten ihre Farbe, wenn sich ihr Wert ändert.
+
 Mit den bereits erzeugten pre.10-Arbeitsdateien, den pre.9-Archiven in `work/github-pre9/`, der Kiesvorschau und dem lokal installierten Client 26.3 kannst du die Redstone-Modelle neu bauen und alle vier Pakete prüfen. Die Befehle setzen Python mit Pillow, JDK 25 und Node.js voraus.
 
 ```sh

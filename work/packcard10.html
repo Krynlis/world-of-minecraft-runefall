@@ -12,6 +12,24 @@ label,.label{color:#cfd9d8;display:block;margin:10px 0 6px;font-size:14px}input,
 button,input[type=color],input[type=file],select{cursor:pointer}button{background:#26363e;width:auto;color:#f8e1bb}button:hover{border-color:#e3ba74;background:#37464b}button.primary{color:#241b13;background:linear-gradient(#ffdc99,#dda760);border:1px solid #ffd391;font-weight:600}button.primary:hover{filter:brightness(1.09)}
 button:disabled{opacity:.48;cursor:default}input[type=color]{height:44px;width:49px;padding:4px}small,.hint,p{color:#b3c5c6;font-size:13px}p{margin:9px 0}hr{border:0;border-top:1px solid #35454b;margin:22px 0}.row,.actions{display:flex;align-items:center;gap:9px}.actions{flex-wrap:wrap;margin-top:12px}.row button{padding:8px 12px}span.meter{float:right;font-size:12px;color:#abd4c4}.meter.err,#msg.err{color:#ffac90}#msg{min-height:32px;margin:12px 0 14px}#panel{border:1px solid #746450;background:linear-gradient(125deg,#151413,#0d0f11);padding:14px 12px 14px 10px;display:grid;grid-template-columns:21% minmax(0,1fr);align-items:center;gap:11px;box-shadow:inset 0 0 0 3px #11161a,0 6px 12px #0003}img{width:100%;display:block}#panel div div{white-space:nowrap;line-height:1.48;font-family:Georgia,serif;font-weight:600;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 2px #000}#first{color:#fff;font-family:Consolas,monospace!important}#file{padding:7px;line-height:1.4;font-size:13px}::file-selector-button{border:1px solid #7d7565;border-radius:4px;color:#f6dbb3;background:#293b40;padding:7px 10px;cursor:pointer;margin-right:10px}#result{color:#9fe0c8;overflow-wrap:anywhere}
 .tokens button{padding:4px 8px;margin:3px 4px 3px 0;font:13px monospace}#reset{border:0;background:none;color:#b8c5c7;padding:8px}.tag{color:#deb478;font-size:11px;letter-spacing:1px}
+article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
+.word{font:inherit;text-shadow:inherit;vertical-align:baseline;line-height:inherit;padding:0;border:0;border-radius:2px;background:none;white-space:pre}
+.word:hover,.word.chosen,.word:focus-visible{background:#ffdf9626;box-shadow:inset 0 -2px #f4cb82;outline:none}
+.ink{margin:18px 0 0;padding:13px 15px 15px;border:1px solid #415056;border-radius:8px;background:#131f25}
+.ink .row{justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.ink strong{color:#f5dbb1;font-weight:600}.ink #clearInk{font-size:13px;padding:3px 6px;background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#chosen{margin:6px 0 12px;color:#c7d7d8;overflow-wrap:anywhere;min-height:2.96em}
+#palette{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.swatch{flex:none;padding:0;width:25px;height:25px;border:1px solid #ffffff50;border-radius:50%;background:var(--ink);box-shadow:inset 0 1px 3px #ffffff38}
+.swatch:hover{background:var(--ink);filter:brightness(1.12)}
+#palette [aria-pressed=true]{outline:2px solid #fff2cb;outline-offset:2px}
+#palette :focus-visible{outline:2px dashed #fff2cb;outline-offset:2px}
+.customRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.customRow label{margin:0 auto 0 0;font-size:13px}
+#custom{height:32px;width:40px;padding:1px 2px;border-color:#938469}
+#hex{font:14px Consolas,monospace;width:94px;height:32px;padding:5px 9px}
+#hex[aria-invalid=true]{border-color:#ffac90}
+.ink input:disabled{opacity:.5;cursor:default}
 @media(max-width:850px){article{grid-template-columns:1fr}main{max-width:610px;padding:22px 14px}section{padding:17px}#panel{gap:7px}}
 </style></head>
 <body><main><header>RUNEFALL &nbsp; / &nbsp; JAVA EDITION</header><h1>Packgenerator</h1>
@@ -22,15 +40,22 @@ button:disabled{opacity:.48;cursor:default}input[type=color]{height:44px;width:4
 <hr><h2>2 &amp; 3 &nbsp; Beschreibung</h2>
 <div class="row"><select id="preset" aria-label="Vorlage"><option>Runefall</option><option>Redstone</option><option>Zwergenhallen</option><option>Fantasy</option><option>Technisch</option><option>Eigener Text</option></select><button id="roll">Zufall</button></div>
 <label for="line2"><span class="meter" id="width2"></span>Zeile 2</label>
-<div class="row"><input id="line2" maxlength="100"><input type="color" id="gold" aria-label="Farbe Zeile 2"></div>
+<div class="row"><input id="line2" maxlength="100"><input type="color" id="gold" aria-label="Grundfarbe Zeile 2" title="Grundfarbe Zeile 2"></div>
 <label for="line3"><span class="meter" id="width3"></span>Zeile 3</label>
-<div class="row"><input id="line3" maxlength="100"><input type="color" id="teal" aria-label="Farbe Zeile 3"></div>
+<div class="row"><input id="line3" maxlength="100"><input type="color" id="teal" aria-label="Grundfarbe Zeile 3" title="Grundfarbe Zeile 3"></div>
 <p>Platzhalter in die zuletzt gewählte Zeile einsetzen</p>
 <div class="tokens"><button>{name}</button><button>{mc}</button><button>{size}</button><button>{version}</button></div>
 </section>
 <section>
 <h2>Vorschau</h2>
 <div id="panel"><img alt="Runefall-Wappen" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
+<div class="ink" role="group" aria-labelledby="inkLabel">
+<div class="row"><strong id="inkLabel">Wortfarbe</strong><button id="clearInk" disabled>Zeilenfarbe übernehmen</button></div>
+<p id="chosen" aria-live="polite"></p>
+<div id="palette"></div>
+<div class="customRow"><label for="custom">Eigene Farbe</label><input type="color" id="custom" aria-label="Eigene Wortfarbe" disabled>
+<input id="hex" maxlength="7" placeholder="#FFCB61" aria-label="Wortfarbe als Hexwert" spellcheck="false" autocomplete="off" disabled></div>
+</div>
 <p id="msg" aria-live="polite"></p>
 <p>Die Breitenprüfung berücksichtigt die Standardschrift und die Runefall-Schrift von Java 26.3. Das Schriftbild der Vorschau ist angenähert.</p>
 <hr><h2>Pack speichern</h2>
@@ -43,20 +68,134 @@ button:disabled{opacity:.48;cursor:default}input[type=color]{height:44px;width:4
 const defaults=/*DEFAULTS*/,chars=/*METRICS*/,template=/*TEMPLATE*/
 const $=s=>document.getElementById(s)
 const presets=[[defaults.line2,defaults.line3],['Redstone & Runen','Hebel, Schalter und Magie'],['In den Hallen der Zwerge','Orks vor den Toren'],['World of Minecraft','Wo Stein und Magie erwachen'],['{name} · Java {mc}','{size} · {version} · EMF + ETF']]
-let last=$('line2'),ready=false,working=false
-for(let name of ['line2','line3']){
- $(name).onfocus=()=>last=$(name)
- $(name).oninput=()=>$('preset').selectedIndex=5
+// Offsets refer to the unexpanded input, just like selectionStart and selectionEnd.
+const lines=['line2','line3'],baseColors=['gold','teal']
+const token=/\{(name|mc|version|size)\}/g
+function rangeOf(text,start,end){
+ if(start===end)return null
+ for(const m of text.matchAll(token)){
+  const stop=m.index+m[0].length
+  if(start<stop&&end>m.index){start=Math.min(start,m.index);end=Math.max(end,stop)}
+ }
+ while(start<end&&/\s/.test(text[start]))start++
+ while(start<end&&/\s/.test(text[end-1]))end--
+ return start<end?{start,end}:null
 }
+function editInk(old,text,colors,anchor=old.length){
+ // Keep overrides on either side of an edit, even if the same word occurs twice.
+ let a=0,b=old.length,c=text.length
+ while(a<anchor&&a<c&&old[a]===text[a])a++
+ while(b>a&&c>a&&old[b-1]===text[c-1]){b--;c--}
+ let inherited=b>a?colors[a]:colors[a-1]===colors[a]?colors[a]:null
+ if(colors.slice(a,b).some(v=>v!==inherited))inherited=null
+ return [...colors.slice(0,a),...Array(c-a).fill(inherited),...colors.slice(b)]
+}
+function appendRun(runs,text,color){
+ if(!text)return
+ if(runs.at(-1)?.color===color)runs.at(-1).text+=text
+ else runs.push({text,color})
+}
+function formatLine(text,colors,base,d){
+ const words=[],runs=[]
+ // Whole placeholders share one color even if their expansion changes length.
+ for(const m of text.matchAll(/\S+|\s+/g)){
+  const start=m.index,end=start+m[0].length,space=/^\s/.test(m[0])
+  if(space&&(start===0||end===text.length))continue
+  const parts=[]
+  function plain(from,to){
+   for(let i=from;i<to;i++)appendRun(parts,text[i],colors[i]||base)
+  }
+  let cursor=start
+  for(const part of m[0].matchAll(token)){
+   const pos=start+part.index
+   plain(cursor,pos);appendRun(parts,d[part[1]],colors[pos]||base);cursor=pos+part[0].length
+  }
+  plain(cursor,end)
+  words.push({start,end,space,parts})
+  for(const p of parts)appendRun(runs,p.text,p.color)
+ }
+ return {words,runs,text:runs.map(p=>p.text).join('')}
+}
+let last=$('line2'),ready=false,working=false
+let chosen=null,inks=[],previous=[]
+function resetInk(){
+ chosen=null
+ previous=lines.map(k=>$(k).value)
+ inks=previous.map(s=>Array(s.length).fill(null))
+}
+function edited(i,anchor){
+ const text=$(lines[i]).value
+ inks[i]=editInk(previous[i],text,inks[i],anchor)
+ previous[i]=text;chosen=null;$('preset').selectedIndex=5
+}
+for(const [i,name] of lines.entries()){
+ const field=$(name)
+ let anchor
+ field.onfocus=()=>last=field
+ field.onbeforeinput=()=>anchor=field.selectionStart
+ field.oninput=()=>{edited(i,anchor);anchor=undefined}
+ function selectText(){
+  if(document.activeElement!==field)return
+  last=field
+  const r=rangeOf(field.value,field.selectionStart,field.selectionEnd)
+  chosen=r?{i,...r}:null
+  showSelection()
+ }
+ field.onselect=field.onclick=field.onkeyup=selectText
+}
+function showSelection(){
+ const field=chosen&&$(lines[chosen.i])
+ const colors=chosen?inks[chosen.i].slice(chosen.start,chosen.end):[]
+ const current=colors.length&&colors.every(v=>v===colors[0])?colors[0]:null
+ for(const item of document.querySelectorAll('.word')){
+  item.classList.toggle('chosen',!!chosen&&chosen.i===+item.dataset.line&&chosen.start<+item.dataset.end&&chosen.end>+item.dataset.start)
+ }
+ $('chosen').textContent=chosen?'Zeile '+(chosen.i+2)+' · „'+field.value.slice(chosen.start,chosen.end)+'“':'Klicke in der Vorschau auf ein Wort oder markiere Text in Zeile 2 oder 3.'
+ $('clearInk').disabled=!colors.some(Boolean)
+ $('custom').disabled=$('hex').disabled=!chosen
+ for(const button of document.querySelectorAll('.swatch')){
+  button.disabled=!chosen
+  button.setAttribute('aria-pressed',String(button.dataset.color===current))
+ }
+ const color=current||$(baseColors[chosen?.i??0]).value
+ if(document.activeElement!==$('custom'))$('custom').value=color
+ if(document.activeElement!==$('hex')){
+  $('hex').value=chosen?color.toUpperCase():''
+  $('hex').removeAttribute('aria-invalid')
+ }
+}
+function paint(color){
+ if(!chosen)return
+ inks[chosen.i].fill(color,chosen.start,chosen.end)
+ update()
+}
+const palette={Weiß:'#ffffff',Gold:'#ffcb61',Orange:'#ff984d',Rot:'#ff6464',Rosa:'#ff94ce',Violett:'#c598ff',Blau:'#66adff',Türkis:'#55e1df',Grün:'#89df87'}
+for(const [name,color] of Object.entries(palette)){
+ const button=document.createElement('button')
+ button.className='swatch';button.title=name;button.setAttribute('aria-label',name)
+ button.style.setProperty('--ink',color);button.dataset.color=color
+ button.onclick=()=>paint(color)
+ $('palette').append(button)
+}
+$('custom').oninput=e=>{e.stopPropagation();paint(e.target.value)}
+$('hex').oninput=e=>{
+ e.stopPropagation()
+ const value=e.target.value.trim().replace(/^#/,'')
+ const valid=/^[a-f0-9]{6}$/i.test(value)
+ e.target.setAttribute('aria-invalid',String(!valid))
+ if(valid)paint('#'+value.toLowerCase())
+}
+$('hex').onblur=showSelection
+$('clearInk').onclick=()=>paint(null)
 function reset(){
  for(let [k,v] of Object.entries(defaults))$(k).value=v
- $('preset').selectedIndex=0;$('file').value='';last=$('line2');update()
+ $('preset').selectedIndex=0;$('file').value='';last=$('line2');resetInk();update()
 }
 function read(){
  let d=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value.trim()]))
  d.size+='x'
- let text=k=>d[k].replace(/\{(name|mc|version|size)\}/g,(m,s)=>d[s])
- return {d,title:[d.name,d.mc,d.size,d.version].join('-')+'.zip',a:text('line2'),b:text('line3')}
+ let formatted=lines.map((k,i)=>formatLine($(k).value,inks[i],d[baseColors[i]],d))
+ return {d,title:[d.name,d.mc,d.size,d.version].join('-')+'.zip',formatted}
 }
 function width(s){return Math.max(...[0,1].map(i=>[...s].reduce((a,c)=>a+(chars[c]?.[i]??9),0)))}
 function fit(){
@@ -66,12 +205,28 @@ function fit(){
   if(line.scrollWidth>el.clientWidth)line.style.fontSize=parseFloat(line.style.fontSize)*el.clientWidth/line.scrollWidth*.99+'px'
  }
 }
+function drawLine(line,formatted,i){
+ line.replaceChildren()
+ for(const {start,end,parts,space} of formatted.words){
+  if(space){line.append(parts.map(p=>p.text).join(''));continue}
+  const word=document.createElement('button')
+  word.className='word';word.title='Wort zum Färben auswählen'
+  Object.assign(word.dataset,{line:i,start,end})
+  for(const p of parts){
+   const span=document.createElement('span')
+   span.textContent=p.text;span.style.color=p.color;word.append(span)
+  }
+  word.onclick=()=>{last=$(lines[i]);chosen={i,start,end};showSelection()}
+  line.append(word)
+ }
+}
 function update(){
- let {d,title,a,b}=read(),ok=true
+ let {d,title,formatted}=read(),ok=true
  $('result').textContent=''
- for(let [i,s] of [title,a,b].entries()){
-  let line=$(['first','second','third'][i]);line.textContent=s
-  if(i)line.style.color=i===1?d.gold:d.teal
+ for(let [i,s] of [title,...formatted.map(line=>line.text)].entries()){
+  let line=$(['first','second','third'][i])
+  if(i)drawLine(line,formatted[i-1],i-1)
+  else line.textContent=s
   let w=width(s)
   if(i){let info=$('width'+(i+1));info.textContent=w+' / 151 px';info.classList.toggle('err',w>151)}
   if(!s||w>151)ok=false
@@ -82,16 +237,17 @@ function update(){
  $('msg').textContent=!validName?'Bitte gültige Dateiangaben eintragen.':ready?'Alle drei Zeilen passen. Der Dateiname belegt '+width(title)+' von 151 Pixeln.':'Bitte alle Zeilen ausfüllen und auf maximal 151 Pixel kürzen.'
  $('save').disabled=!ready||!$('file').files.length||working
  $('meta').disabled=!ready||working
- fit()
+ showSelection();fit()
 }
 function applyPreset(i){
  if(!presets[i])return
- $('preset').selectedIndex=i;[$('line2').value,$('line3').value]=presets[i];update()
+ $('preset').selectedIndex=i;[$('line2').value,$('line3').value]=presets[i];resetInk();update()
 }
 $('preset').onchange=()=>applyPreset($('preset').selectedIndex)
 $('roll').onclick=()=>applyPreset(($('preset').selectedIndex+1+Math.floor(Math.random()*(presets.length-1)))%presets.length)
 for(let button of document.querySelectorAll('.tokens button'))button.onclick=()=>{
- last.setRangeText(button.textContent,last.selectionStart,last.selectionEnd,'end');last.focus();$('preset').selectedIndex=5;update()
+ const start=last.selectionStart
+ last.setRangeText(button.textContent,start,last.selectionEnd,'end');edited(lines.indexOf(last.id),start);last.focus();update()
 }
 function filesize(name){return name.match(/(?:^|[-_ ])(512|256|128|64)[x×](?=[-_. ]|$)/i)?.[1]}
 $('file').onchange=()=>{let s=filesize($('file').files[0]?.name||'');if(s)$('size').value=s;update()}
@@ -99,9 +255,10 @@ $('reset').onclick=reset
 window.addEventListener('resize',fit)
 document.addEventListener('input',update)
 function describe(source,choice){
- const {d,a,b}=choice,meta=structuredClone(source)
+ const [a,b]=choice.formatted,meta=structuredClone(source)
  if(!meta?.pack)throw Error('Keine gültige pack.mcmeta.')
- meta.pack.description={text:a,color:d.gold,extra:[{text:'\n'+b,color:d.teal}]}
+ const [first,...extra]=[...a.runs,...b.runs.map((r,i)=>i?r:{...r,text:'\n'+r.text})]
+ meta.pack.description={...first,extra}
  return new TextEncoder().encode(JSON.stringify(meta,null,2))
 }
 function download(blob,name){

@@ -57,12 +57,34 @@ for size in (512,256,128,64):
 # Exercise browser-independent portions of the exported HTML in Node, using a real pack.
 script=r"""
 const fs=require('fs'),path='../outputs/Pre10-Vorschau/',h=fs.readFileSync(path+'Packgenerator.html','utf8').split('<script>')[1].split('</script>')[0]
-const body=h.slice(0,h.indexOf('let last='))+h.slice(h.indexOf('function width'),h.indexOf('function fit'))+h.slice(h.indexOf('function describe'),h.indexOf("$('save').onclick"))+'\nreturn {repackage,defaults,width,presets}'
-const {repackage,defaults,width,presets}=new Function(body)()
+new Function(h)
+const body=h.slice(0,h.indexOf('let last='))+h.slice(h.indexOf('function width'),h.indexOf('function fit'))+h.slice(h.indexOf('function describe'),h.indexOf("$('save').onclick"))+'\nreturn {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk}'
+const {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk}=new Function(body)()
+const assert=require('node:assert/strict')
 for(let pair of presets)for(let text of pair)if(width(text.replace('{name}','Runefall').replace('{size}','512x').replace('{mc}','26.3').replace('{version}','pre10'))>151)throw Error(text)
+const d={...defaults,size:'64x'},gold=d.gold,teal=d.teal
+const plain={formatted:[formatLine(d.line2,[],gold,d),formatLine(d.line3,[],teal,d)]}
+assert.deepEqual(JSON.parse(new TextDecoder().decode(describe({pack:{}},plain))).pack.description,
+ {text:d.line2,color:gold,extra:[{text:'\n'+d.line3,color:teal}]})
+const line='  Stein und Stein  ',a=Array(line.length).fill(null),blue='#66adff',rose='#cb4579'
+const range=rangeOf(line,11,18)
+assert.deepEqual(range,{start:12,end:17})
+a.fill(rose,range.start,range.end)
+const longer='  Stein, Erz und Stein  ',changed=editInk(line,longer,a,7)
+assert.deepEqual(formatLine(longer,changed,gold,d).runs,[{text:'Stein, Erz und ',color:gold},{text:'Stein',color:rose}])
+assert.deepEqual(editInk(longer,line,changed,7),a)
+assert.equal(rangeOf(line,0,2),null)
+assert.deepEqual(rangeOf('{size} · {mc}',1,4),{start:0,end:6})
+const b=Array(13).fill(null).fill(blue,0,6).fill(rose,9,13)
+const makeSecond=size=>formatLine('{size} · {mc}',b,teal,{...d,size})
+assert.deepEqual(makeSecond('512x').runs,[{text:'512x',color:blue},{text:' · ',color:teal},{text:'26.3',color:rose}])
+assert.equal(makeSecond('64x').text,'64x · 26.3')
+const painted={formatted:[formatLine(longer,changed,gold,d),makeSecond('64x')]}
+assert.equal(width(painted.formatted[0].text),width('Stein, Erz und Stein'))
+assert.deepEqual(formatLine(line,a.fill(null),gold,d).runs,[{text:line.trim(),color:gold}])
 async function test(){
  let file=await fs.openAsBlob(path+'Runefall-26.3-64x-pre10.zip')
- let edited=await repackage(file,{d:defaults,a:'Für die Zwerge',b:'Die Runen leuchten'})
+ let edited=await repackage(file,painted)
  fs.writeFileSync('rev10/pulse/roundtrip.zip',new Uint8Array(await edited.arrayBuffer()))
 }
 test().catch(e=>{console.error(e);process.exitCode=1})
@@ -74,5 +96,9 @@ with ZipFile(output/title(64)) as z,ZipFile(test) as edited:
  assert edited.namelist()==z.namelist()
  for entry in z.infolist():
   if entry.filename!='pack.mcmeta':assert entry.CRC==edited.getinfo(entry.filename).CRC
- assert json.loads(edited.read('pack.mcmeta'))['pack']['description']['text']=='Für die Zwerge'
+ original=json.loads(z.read('pack.mcmeta'))
+ original['pack']['description']={'text':'Stein, Erz und ','color':'#eace92','extra':[
+  {'text':'Stein','color':'#cb4579'},{'text':'\n64x','color':'#66adff'},
+  {'text':' · ','color':'#95b9ac'},{'text':'26.3','color':'#cb4579'}]}
+ assert json.loads(edited.read('pack.mcmeta'))==original
  print('ZIP export OK',len(edited.namelist())-1,'unchanged entries')
