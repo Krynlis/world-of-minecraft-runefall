@@ -1,0 +1,38 @@
+block/iron_chain|Ketten|Eisen und alle vier Kupferstufen nutzen die beiden schmalen Streifen des Modells. Die Vorschau zeigt nur diese Streifen.
+block/melon_stem|Melonen und Kürbisse|Die obere Hälfte der Stängel trägt nun auch die ersten vier Wachstumsstufen.
+block/shelf_mushroom_stage0|Baumpilze|Hut, Stiel und Schnittkanten sind für beide Wachstumsstufen getrennt belegt.
+trims/entity/humanoid/eye|Materialfarben|Der Ressourcenmanager findet für alle 36 Rüstungsflächen die richtige Palette. Die Ansicht zeigt die ungefärbte Grundform.
+block/redstone_torch_off|Redstone-Fackel|Der dunkle Kopf unterscheidet den ausgeschalteten Zustand vom glühenden.
+item/brewing_stand|Braustand|Die Halter sind offen. Im Inventar erkennt man den Stand an zwei bunten Flaschen.
+block/iron_bars|Gitter und Laternen|Geschlossene Enden der Gitter und durchgehende Bügel an den Laternen.
+item/mangrove_propagule|Mangrovenkeimling|Schmale Wurzel und zwei junge Blätter, auch als freigestelltes Inventarsymbol.
+block/small_dripleaf_stem_top|Tropfblätter und Blüten|Blütenstiele, Tropfblätter und Seegurken haben einzeln angepasste Umrisse.
+item/powder_snow_bucket|Pulverschnee|Eine Haube aus losem Schnee liegt über dem Eimerrand.
+item/tadpole_bucket|Kaulquappe|Die kleine dunkle Kaulquappe hebt sich vom blauen Wasser ab.
+item/popped_chorus_fruit|Früchte und Samen|Die Kannenpflanzenkapsel, die reife Chorusfrucht und die aufgeplatzte Frucht sind klar unterscheidbar.
+block/composter_ready|Komposter|Helle Knochenmehlreste zeigen an, wann sich der Kompost entnehmen lässt.
+entity/wolf/wolf_armor_crackiness_high|Wolfsrüstung|Je nach Schaden an der Rüstung werden die Risse breiter und zahlreicher.
+block/vault_front_ejecting|Tresor und Prüfungs-Spawner|Die Ausgabe öffnet einen Schacht. Bernstein und Türkis unterscheiden die Varianten.
+map/decorations/ocean_monument|Karten|40 verschiedene Wegzeichen und neue Symbole auf den Zielkarten.
+item/dune_armor_trim_smithing_template|Schmiedemuster|Jede der 18 Vorlagen trägt ihr eigenes Zeichen. Es erscheint auch auf der Rüstung.
+item/diamond_nautilus_armor|Tierrüstungen|Pferde, Nautilus und Wölfe haben jeweils eine eigene Rüstungsform.
+item/heartbreak_pottery_sherd|Scherben und Embleme|Herz und Bruchlinie sind getrennt. Auch Wirbel und Windstoß unterscheiden sich auf Bannern und Schilden.
+runes|Schrift|151 ergänzte Zeichen, darunter 89 Runen. Der Ausschnitt zeigt zwölf Runen aus der Zeichentafel.
+entity/zombie_villager/profession/cleric|Zombie-Dorfbewohner|Jeder der 14 Berufe hat ein eigenes Kleidungsstück mit passendem Abzeichen.
+block/oak_hanging_sign|Hängeschilder|Metallglieder und Holzbretter liegen auf getrennten Flächen. Der Schildereditor erhält das Format 24 zu 26.
+block/calibrated_sculk_sensor_amethyst|Sculk und Stroh|Der Sensor hat eine Amethystgruppe. Aussparungen am Kreischer und am Strohbett sind geöffnet.
+block/end_portal_frame_top|Endportal|Der leere Sockel ist dunkel. Erst mit eingesetztem Auge erscheint die grüne Iris.
+block/scaffolding_top|Gerüst und Werkblöcke|Gebundene Bambuspfosten und ein offener Laufboden ersetzen die Leiter. Lesepult und Schleifstein haben eigene Seiten.
+gui/sprites/icon/music_notes|Bewegte Symbole|Ladepunkte, Musiknoten, Testangebot und Ablaufhinweis nutzen alle 19 Einzelbilder.
+block/warped_stem|Lichter und Nether-Stämme|Langsame Lichtwechsel in Laternen und Glutadern an den Stämmen. Hier ist ein Einzelbild zu sehen.
+gui/sprites/container/slot/shield|Ausrüstungsfelder|Eigene Silhouetten für Schild, Tierausrüstung und Vorlagen. Häkchen und Reiter zeigen den Fokus.
+painting/wasteland|Schallplatten und Gemälde|22 verschiedene Plattenetiketten und eine mondhelle Wüstenlandschaft für Wasteland.
+particle/enchanted_hit|Treffer und Warden|Eigene Partikel für Wut, Schaden und Treffer. Herz und Leuchtadern des Wardens belegen getrennte Flächen.
+gui/sprites/hud/crosshair|Fadenkreuz|Vier kurze Spitzen lassen den Zielpunkt frei. Die Angriffsanzeige sitzt darunter.
+block/stonecutter_saw|Steinsäge|Der sichtbare Halbkreis hat die Zähne oben und die Achse auf Höhe der Arbeitsplatte. Hier ist der Ausschnitt des Spielmodells zu sehen.
+item/cake|Kuchen|Erdbeeren, Sahneguss und eine Schicht Konfitüre machen den Kuchen auch als kleines Symbol erkennbar.
+book|Verzauberungsbuch|Ein roter Ledereinband umgibt helle Pergamentseiten. Auch die blätternden Seiten haben eigene Schrift und Siegel.
+crystal|Endkristall|Offene Rahmen mit Goldspitzen und Türkisen lassen den violetten Kern frei. Die drei Flächen sind hier zur Ansicht übereinandergelegt.
+entity/bell/bell_body|Glocke|Das Messingrelief sitzt auf jeder Seite des Glockenkörpers. Der untere Rand bekommt ein eigenes Band.
+wool|Schafe und andere Mobs|Schafe und Lämmer haben ein neues Gesicht ohne festen weißen Wollrand. Die Ansicht zeigt eine braune Einfärbung als Modellskizze.
+hover|Mausfokus|Vier kurze Goldecken liegen innerhalb der 16 × 16 Spielpixel des Gegenstandsfelds. Auch im Bündel bleibt die Mitte frei.

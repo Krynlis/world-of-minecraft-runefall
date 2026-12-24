@@ -6,6 +6,21 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Modelle und Inventar in pre.6
+
+Die vier Ausgaben enthalten die Überarbeitungen der 30 Prüfpunkte und acht weitere Anpassungen. Vier kleine Goldecken markieren das Fach unter dem Mauszeiger. Das Schaf hat eine separate, färbbare Wollschicht. Die Vorschau zeigt Veränderungen an den Grundtexturen von 311 Mobvarianten. Modellteile wie Schnauzen, Augen und Rüstung können sich darüberlegen.
+
+Für den Bau unter Windows werden JDK 25, Python mit Pillow, die lokale Java Edition 26.3 und die Schriften für die ergänzten Runen benötigt. Die vier gesicherten pre.5-Pakete liegen mit ihren Prüfsummen in `work/github-pre5/`. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`. Die Programme verarbeiten eigene Grafiken. Der Mobtest vergleicht die Deckung der Modellflächen mit dem lokalen Client.
+
+```sh
+python work/renew.py
+python work/gallery6.py
+cd work
+python mobcheck.py 512 256 128 64
+```
+
+In jedem ZIP ordnet `Aenderungen.tsv` die überarbeiteten Dateien den 38 Einträgen in [guide6.txt](work/guide6.txt) zu. Nach einem vollständigen Bau erzeugt `python work/renew.py --assemble` die Pakete aus den vorhandenen Masterdateien erneut. Der Offline-Vergleich stellt Texturausschnitte und vereinfachte Modellansichten dar. Im Spiel können sich Beleuchtung und Perspektive unterscheiden.
+
 ## Werkzeuge und Einrichtung in pre.5
 
 52 Gegenstände nutzen in der Hand 64 dreidimensionale Modelle. Dazu zählen sechs Werkzeug- und Waffenarten in sieben Materialien sowie zehn weitere Gegenstände. Die Auswahl der Modelle für Angel, Bogen, Armbrust und Pinsel berücksichtigt den jeweiligen Einsatz. Die bisherigen Symbole bleiben im Inventar sichtbar.

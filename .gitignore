@@ -10,6 +10,17 @@
 !/work/
 /work/*
 !/work/*.java
+!/work/renew.py
+!/work/mobcheck.py
+!/work/gallery6.py
+!/work/guide6.txt
+!/work/letters6.txt
+!/work/loot6.png
+!/work/loot6.txt
+!/work/relic6.png
+!/work/relic6.txt
+!/work/waste6.png
+!/work/waste6.txt
 !/work/arsenal.py
 !/work/atelier.html
 !/work/viewer.py
