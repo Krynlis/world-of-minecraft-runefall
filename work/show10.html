@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runefall · Modellwerkstatt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9dfcd;background:#10171d;font:16px/1.5 system-ui,sans-serif}main{max-width:1090px;margin:3vh auto;padding:24px}header{font-weight:600;letter-spacing:.18em;color:#eac18a;font-size:12px;margin-bottom:12px}h1{font:500 clamp(31px,5vw,47px) Georgia,serif;margin:10px 0 25px;color:#ffe5ba}
+article{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(255px,1fr);border:1px solid #625645;background:#172027;border-radius:12px;overflow:hidden}canvas{width:100%;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse,#38454a,#192830 55%,#111b20)}canvas:active{cursor:grabbing}aside{padding:26px;align-self:center}h2{font:500 27px/1.2 Georgia;margin:17px 0}label{color:#c3d1cd;display:block;margin:15px 0 6px;font-size:14px}select,button{background:#26353d;color:inherit;padding:10px 12px;border:1px solid #515e62;border-radius:6px;font:inherit;cursor:pointer}select,input[type=range]{width:100%;accent-color:#e6bc7e}button{margin:9px 5px 0 0}button:hover,select:hover{border-color:#e3ba7f}button[aria-pressed=true]{color:#ffdc9d;border-color:#ab834d;background:#443728}p{color:#afc0c3;font-size:14px}small{color:#e1b976}footer{margin-top:16px;font-size:14px;color:#b1bfbd}button:focus-visible,select:focus-visible{outline:2px solid #e8c485}
+@media(max-width:720px){article{display:block}main{padding:14px;margin:0 auto}aside{padding:18px}h1{margin-bottom:14px}canvas{max-height:47vh;object-fit:contain}}
+</style>
+<main><header>WORLD OF MINECRAFT &nbsp; / &nbsp; RUNEFALL &nbsp; · &nbsp; PRE.10</header>
+<h1>Modellwerkstatt</h1>
+<article><canvas width="620" height="620" id="view" aria-label="Drehbare Modellansicht"></canvas><aside>
+<small id="group"></small><h2 id="title"></h2>
+<label for="object">Modell</label><select id="object"></select>
+<label for="yaw">Blickwinkel</label><input id="yaw" type="range" min="-180" max="180" value="18">
+<div id="controls"><button id="walk" aria-pressed="false">Laufen</button><button id="pause">Pause</button><button id="face" aria-pressed="false">Kopf</button></div>
+<p id="info"></p><button id="front">Frontal</button><button id="side">Profil</button><button id="back">Rücken</button></aside></article>
+<footer>Zum Drehen am Modell ziehen. Diese lokale Ansicht verwendet die Geometrie und Texturen des 256×-Pakets. Die Animationen laufen mit simulierten Bewegungswerten. Licht, Ausrüstung und Berufskleidung können im Spiel abweichen.</footer>
+</main><script>
+const models=/*objects*/,png=/*images*/
+/*scene*/
+const el=id=>document.getElementById(id),select=el('object'),view=el('view'),ctx=view.getContext('2d')
+let selected='villager',tex=null,drag=null,tilt=6,clock=0,walking=false,paused=false,head=false,last=0,dirty=true
+for(const category of ['Dorf','Gegner','Ausrüstung']){
+ let opt=document.createElement('optgroup');opt.label=category
+ for(let [k,d] of Object.entries(models))if(d.type===category)opt.append(new Option(d.name+'  ·  '+k,k))
+ select.append(opt)
+}
+function change(){
+ let k=selected=select.value,d=models[k],pic=new Image()
+ el('title').textContent=d.name
+ el('group').textContent=d.type.toUpperCase()+'   /   '+k
+ el('controls').hidden=!tracks[k]
+ el('info').textContent=tracks[k]?'Ganzkörpermodell mit beweglichen Gelenken.':d.type==='Gegner'?'Kopfstudie ohne Ausrüstung.':'Handmodell mit '+d.mesh.submodels.length+' Quadern.'
+ head=false;el('face').ariaPressed='false';tex=null
+ pic.onload=()=>{
+  if(k!==selected)return
+  let c=document.createElement('canvas'),s=c.getContext('2d')
+  c.width=pic.width;c.height=pic.height;s.drawImage(pic,0,0)
+  tex=s.getImageData(0,0,c.width,c.height);dirty=true
+ }
+ pic.src='data:image/png;base64,'+png[d.skin]
+}
+select.onchange=change;change()
+el('yaw').oninput=()=>dirty=true
+el('walk').onclick=()=>{walking=!walking;el('walk').ariaPressed=String(walking);dirty=true}
+el('pause').onclick=()=>{paused=!paused;el('pause').textContent=paused?'Abspielen':'Pause'}
+el('face').onclick=()=>{head=!head;el('face').ariaPressed=String(head);dirty=true}
+for(let [id,a] of Object.entries({front:0,side:90,back:180}))el(id).onclick=()=>{el('yaw').value=a;tilt=2;dirty=true}
+view.onpointerdown=e=>{drag=[e.clientX,e.clientY];view.setPointerCapture(e.pointerId)}
+view.onpointerup=view.onpointercancel=()=>drag=null
+view.onpointermove=e=>{if(!drag)return;el('yaw').value=(Number(el('yaw').value)+(e.clientX-drag[0])*.65+540)%360-180;tilt=clamp(tilt+(e.clientY-drag[1])*.45,-70,70);drag=[e.clientX,e.clientY];dirty=true}
+function draw(t){
+ let anim=tracks[selected]&&!paused
+ if(tex&&(dirty||anim&&t-last>45)){
+  if(anim)clock+=Math.min(2,(t-last)*.02)
+  last=t;dirty=false
+  ctx.putImageData(new ImageData(preview(selected,tex,620,+el('yaw').value,tilt,clock,walking?.82:0,head),620,620),0,0)
+ }
+ requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw)
+</script></html>
