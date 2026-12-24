@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runefall · Atelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e3ddcf;background:radial-gradient(ellipse at 30% 20%,#193033,transparent 58%),#0b141a;font:16px/1.5 'Segoe UI',sans-serif;min-height:100vh}
+main{width:min(1120px,93%);margin:auto;padding:3.3vh 0 2vh}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:22px Georgia;letter-spacing:5px;text-transform:uppercase;display:flex;gap:15px;align-items:center;color:#e6c78a}
+header{margin-bottom:3vh}header small,footer,p{color:#9cb7b5;font-size:14px}section{display:grid;grid-template-columns:1fr 315px;border:1px solid #6b604b;border-radius:12px;box-shadow:0 24px 64px #010a0b55;overflow:hidden}
+article{position:relative;background:radial-gradient(ellipse at 48% 49%,#384c52,#1b303a 54%,#14232d);display:flex;min-width:0;align-items:center;justify-content:center;min-height:485px;height:min(75vh,750px)}
+article:before{content:'';position:absolute;inset:18px;border:1px solid #caae6d52;pointer-events:none}
+svg.dial{width:78%;height:78%;position:absolute;opacity:.29;pointer-events:none}
+canvas{z-index:1;cursor:grab;width:100%;height:100%;touch-action:none;filter:drop-shadow(3px 14px 14px #06141c75)}canvas:active{cursor:grabbing}
+aside{padding:30px 28px;background:linear-gradient(130deg,#19262c,#111b22);border-left:1px solid #6b604b}
+h1{font:32px Georgia;color:#f2dfb6;margin:4px 0 27px;overflow-wrap:anywhere}label,.subtitle{display:block;color:#ceaf74;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+label{margin-top:19px}select,button{background:#12202a;border:1px solid #646152;color:#e5ddcb;border-radius:6px;padding:10px 12px;font:inherit;min-width:0}select{width:100%;cursor:pointer}select:focus-visible,canvas:focus-visible,button:focus-visible{outline:2px solid #d5ab64}
+button{cursor:pointer;flex:1;font-size:14px}button:hover,button[aria-pressed=true]{color:#ffdc95;border-color:#c49c59;background:#2c332f}input{width:100%;accent-color:#e0bb78;cursor:pointer;margin:0}aside .row{margin-top:21px;gap:8px}p{margin:22px 0 0}footer{margin-top:2.2vh;font-size:13px}
+#step{min-height:16px}#part{font-size:12px;color:#acc3c1}#counter{position:absolute;bottom:29px;left:34px;letter-spacing:2px;color:#d0bc93;font-size:11px}
+@media(max-width:760px){section{display:block}main{padding-top:16px}article{min-height:280px;height:48vh}aside{border-left:0;border-top:1px solid #6b604b;padding:19px}h1{margin-bottom:9px;font-size:25px}label{margin-top:11px}header{margin-bottom:14px}.brand{font-size:18px}aside .row{margin-top:10px}p{margin-top:11px}}
+</style></head>
+<body><main><header><div class="brand"><svg width="35" height="42" viewBox="0 0 40 48" fill="none" stroke="#d4ab66" stroke-width="1.5" aria-hidden="true"><path d="M20 2L38 23 20 46 2 23Z M8 8L20 16 32 8M9 39L20 32 31 39"/><path fill="#90cdc0" d="M20 10L23 21 32 24 23 27 20 38 17 27 8 24 17 21Z"/></svg>Runefall</div><small>Atelier &nbsp;·&nbsp; Java 26.3 &nbsp; / &nbsp; 2.0 pre.5</small></header>
+<section><article>
+<svg class="dial" viewBox="0 0 600 600" fill="none" stroke="#bca677" aria-hidden="true"><circle cx="300" cy="300" r="278"/><circle cx="300" cy="300" r="271" stroke-dasharray="1 9" stroke-width="5"/><circle cx="300" cy="300" r="250" opacity=".58"/><path d="M300 4l7 18-7 18-7-18zM300 596l7-18-7-18-7 18zM4 300l18-7 18 7-18 7zM596 300l-18-7-18 7 18 7z"/></svg>
+<canvas id="screen" tabindex="0" aria-label="Drehbare Modellansicht, mit Pfeiltasten oder Maus drehen"></canvas>
+<span id="counter"></span></article>
+<aside><span class="subtitle" id="category">Werkstatt</span><h1 id="heading">Spitzhacke</h1>
+<label for="kind">Motiv</label><select id="kind"></select>
+<div id="materialBox"><label id="materialLabel" for="material">Material</label><select id="material"></select></div>
+<div id="step" hidden><label for="stage">Zustand</label><select id="stage"></select></div>
+<label for="zoom" class="row"><span>Größe</span> <span id="part">100 %</span></label>
+<input id="zoom" type="range" min="60" max="200" value="100" step="5">
+<div class="row"><button id="turn" aria-pressed="false">Drehen</button><button id="reset">Zurücksetzen</button></div>
+<p>Ziehen oder die Pfeiltasten nutzen, um das Modell zu drehen. Mit dem Mausrad vergrößerst du die Ansicht.</p></aside></section>
+<footer><span>52 Gegenstände · 64 Handmodelle · 16 Kissenfarben</span><span>Lokale Vorschau mit eigener Beleuchtung</span></footer>
+</main><script>
+"use strict";
+const DB=/*DATA*/null;
+const RAD=Math.PI/180;
+function rot(p,a,b,angle){
+    if(!angle)return p;
+    const c=Math.cos(angle*RAD),s=Math.sin(angle*RAD),x=p[a],y=p[b];
+    p[a]=x*c-y*s;p[b]=x*s+y*c;return p
+}
+// Each visible face is an orthographic parallelogram. Rasterize directly in UV space.
+const faceCorners={south:[6,7,4],north:[3,2,1],up:[2,3,6],down:[4,5,0],east:[7,3,5],west:[2,6,0]};
+function geometry(parts){
+    let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],panels=[];
+    for(const obj of parts){
+        let xyz=[],r=obj.rotation;
+        for(let i=0;i<8;i++){
+            let p=obj.from.map((v,k)=>(i&(1<<k))?obj.to[k]:v);
+            if(r){
+                const axis='xyz'.indexOf(r.axis);
+                p=rot(p.map((x,k)=>x-r.origin[k]),(axis+1)%3,(axis+2)%3,r.angle).map((x,k)=>x+r.origin[k])
+            }
+            xyz.push(p);
+            for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],p[k]);hi[k]=Math.max(hi[k],p[k])}
+        }
+        for(const [f,v] of Object.entries(obj.faces)){
+            panels.push([obj.tex||'skin',v.uv,faceCorners[f].map(i=>xyz[i])])
+        }
+    }
+    const mid=lo.map((x,k)=>(x+hi[k])/2);
+    return {panels,mid,span:Math.max(...hi.map((x,k)=>x-lo[k]))}
+}
+function draw(mesh,maps,W,H,pitch,yaw,zoom,out){
+    const scale=Math.min(W,H)*(mesh.panels.length<24 ? .634 : .731)*zoom/mesh.span;
+    const depth=new Float32Array(W*H).fill(-1e5);
+    function project(v){
+        const p=rot(rot(v.map((x,k)=>(x-mesh.mid[k])*scale),2,0,yaw),1,2,pitch);
+        return [W*.5+p[0],H*.5-p[1],p[2]]
+    }
+    out.fill(0);
+    for(const [slot,uv,tri] of mesh.panels){
+        const img=maps[slot],src=img.pixels,n=img.width;
+        const [[x0,y0,z0],[x1,y1,z1],[x2,y2,z2]]=tri.map(project);
+        const ux=x1-x0,uy=y1-y0,uz=z1-z0,vx=x2-x0,vy=y2-y0,vz=z2-z0;
+        const det=ux*vy-uy*vx;
+        if(det<.001)continue;
+        const nx=uy*vz-uz*vy,ny=ux*vz-uz*vx;
+        const lum=.64+.48*Math.max(0,(-.39*nx+.72*ny+.57*det)/Math.hypot(nx,ny,det));
+        const lx=Math.max(0,Math.floor(Math.min(x0,x1,x2,x1+vx))),hx=Math.min(W,Math.ceil(Math.max(x0,x1,x2,x1+vx)));
+        const ly=Math.max(0,Math.floor(Math.min(y0,y1,y2,y1+vy))),hy=Math.min(H,Math.ceil(Math.max(y0,y1,y2,y1+vy)));
+        const [u0,v0,u1,v1]=uv.map(x=>x*n/16);
+        for(let y=ly;y<hy;y++)for(let x=lx;x<hx;x++){
+            const du=((x+.5-x0)*vy-(y+.5-y0)*vx)/det;
+            if(du<0||du>=1)continue;
+            const dv=((y+.5-y0)*ux-(x+.5-x0)*uy)/det;
+            if(dv<0||dv>=1)continue;
+            const z=z0+du*uz+dv*vz,ix=y*W+x;
+            if(z<=depth[ix])continue;
+            const pos=4*(Math.min(n-1,(v0+(v1-v0)*dv)|0)*n+Math.min(n-1,(u0+(u1-u0)*du)|0));
+            if(src[pos+3]<128)continue;
+            depth[ix]=z;
+            for(let j=0;j<3;j++)out[ix*4+j]=src[pos+j]*lum;
+            out[ix*4+3]=255;
+        }
+    }
+}
+// UI
+const $=id=>document.getElementById(id);
+const canvas=$('screen'),ctx=canvas.getContext('2d'),kind=$('kind'),material=$('material'),stage=$('stage'),zoom=$('zoom');
+let yaw,pitch,mesh,maps,version=0,auto=false,pressed=false,cached={},tick=0;
+function loadImg(key){
+    return cached[key]??=new Promise((resolve,reject)=>{
+        const i=new Image();
+        i.onload=()=>{const c=document.createElement('canvas'),n=i.width;c.width=n;c.height=n;const g=c.getContext('2d');
+        g.drawImage(i,0,0);resolve({width:n,pixels:g.getImageData(0,0,n,n).data})};
+        i.onerror=reject;i.src='data:image/png;base64,'+DB.imgs[key]
+    })
+}
+function render(){
+    if(!mesh)return;
+    const box=canvas.getBoundingClientRect(),factor=Math.min(1.7,1240/Math.max(1,box.width,box.height));
+    const W=Math.max(1,Math.round(box.width*factor)),H=Math.max(1,Math.round(box.height*factor));
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+    const frame=ctx.createImageData(W,H);
+    draw(mesh,maps,W,H,pitch,yaw,zoom.value/100,frame.data);ctx.putImageData(frame,0,0);
+    $('part').textContent=zoom.value+' %'
+}
+function schedule(){if(!tick)tick=requestAnimationFrame(()=>{tick=0;render()})}
+function populate(el,list){el.replaceChildren(...list.map(t=>new Option(t,t)))}
+function setPlaying(yes){
+    if(yes===auto)return;
+    auto=yes;$('turn').setAttribute('aria-pressed',String(auto));$('turn').textContent=auto?'Anhalten':'Drehen';
+    if(auto){let last=performance.now();function animate(t){if(!auto)return; yaw+=(t-last)*.024;last=t;render();requestAnimationFrame(animate)}requestAnimationFrame(animate)}
+}
+function reset(){setPlaying(false);[,pitch,yaw]=DB.groups[kind.value];zoom.value=100;schedule()}
+async function selectModel(){
+    const job=++version,variants=DB.groups[kind.value][0][material.value];
+    const [key,slots]=variants[stage.selectedIndex]||variants[0];
+    const geo=geometry(DB.models[key]),textures={};
+    await Promise.all([...new Set(geo.panels.map(f=>f[0]))].map(async id=>textures[id]=await loadImg(slots[id]||id)));
+    if(job!==version)return;
+    mesh=geo;maps=textures;
+    $('counter').textContent=(material.options.length>1?material.value.toUpperCase()+'  /  ':'')+kind.value.toUpperCase();
+    schedule()
+}
+function choose(){
+    const label=kind.value,[opts]=DB.groups[label],k=Object.keys(opts);
+    const previous=material.value;
+    $('heading').textContent=label;
+    const extra=kind.selectedIndex>=16;
+    $('category').textContent=extra?'Einrichtung':'Handmodell';
+    $('materialLabel').textContent=extra?'Variante':'Material';
+    populate(material,k);$('materialBox').hidden=k.length<2;
+    const preferred={Sitzkissen:'Rot',Bettwäsche:'Blau',Doppeltruhe:'Winterfest',Shulkerkiste:'Violett'};
+    material.value=k.includes(previous)?previous:preferred[label]||(k.includes('Netherit')?'Netherit':k[0]);
+    const labels={Bogen:['Ruhe','Ansetzen','Halb gespannt','Gespannt'],Armbrust:['Ruhe','Ansetzen','Halb gespannt','Gespannt','Pfeil','Rakete'],Angel:['Eingeholt','Ausgeworfen'],Pinsel:['Ruhe','Ansetzen','Bürsten','Absetzen']};
+    populate(stage,labels[label]||['Ruhe']);$('step').hidden=!labels[label];reset();selectModel()
+}
+populate(kind,Object.keys(DB.groups));kind.onchange=choose;material.onchange=stage.onchange=selectModel;
+zoom.oninput=schedule;$('turn').onclick=()=>setPlaying(!auto);$('reset').onclick=reset;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pressed=true;setPlaying(false)};
+canvas.onpointermove=e=>{if(pressed){yaw+=e.movementX*.5;pitch=Math.max(-90,Math.min(90,pitch+e.movementY*.5));schedule()}};
+canvas.onlostpointercapture=canvas.onpointerup=()=>pressed=false;
+canvas.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();yaw+=d[0];pitch+=d[1];schedule()}};
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom.value=+zoom.value-5*Math.sign(e.deltaY);schedule()},{passive:false});
+new ResizeObserver(schedule).observe(canvas);choose();
+</script></body></html>

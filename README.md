@@ -6,6 +6,21 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Werkzeuge und Einrichtung in pre.5
+
+52 Gegenstände nutzen in der Hand 64 dreidimensionale Modelle. Dazu zählen sechs Werkzeug- und Waffenarten in sieben Materialien sowie zehn weitere Gegenstände. Die Auswahl der Modelle für Angel, Bogen, Armbrust und Pinsel berücksichtigt den jeweiligen Einsatz. Die bisherigen Symbole bleiben im Inventar sichtbar.
+
+Die Truhen erhalten ruhigere Oberflächen und einen gemeinsamen Rand an Deckel und Unterteil. Die Weihnachtsausführung hat tannengrüne Flächen, rote Bänder und einen Messingverschluss. Bei Shulkerkisten ergänzen sich die Aussparungen der beiden Hälften. Die 16 Sitzkissen haben einen eigenen Bezug mit umlaufender Naht und passende Symbole. Alle 16 Bettfarben erhalten helle Leinenkissen.
+
+Für den Bau mit JDK 25 und Python 3.12 werden die ZIPs von [pre.4](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.4) benötigt.
+
+```sh
+gh release download v2.0.0-pre.4 --repo Krynlis/world-of-minecraft-runefall --pattern "Runefall-26.3-*.zip" --dir work/github-pre4
+python work/arsenal.py
+```
+
+In `outputs/` entstehen vier eigenständige Pakete und die drehbare Offline-Vorschau `Runefall - Atelier.html`. Sie nutzt die Handmodelle aus dem Paket. Die Möbel zeigt sie vereinfacht im geschlossenen Zustand mit eigener Beleuchtung. Für jede Auflösung prüft `CheckSeams.java` die Übergänge an Truhen, die Deckkraft der Shulkerflächen und die Transparenz der Kissen-Symbole. Das Programm erwartet die Pfade der fertigen ZIPs als Argumente. Der optionale Test `ModelCheck.java` benötigt die lokalen Bibliotheken der Java Edition 26.3 und das Verzeichnis mit den generierten Modelldaten.
+
 ## Materialabgleich und Spitzhacken in pre.4
 
 62 Blocktexturen sind an ihre jeweilige Materialfamilie angeglichen. Die Gravuren erhalten Farbe und Struktur des Baustoffs. Die [Änderungsliste](work/adjustments.tsv) nennt für jede geänderte Textur das Referenzmaterial. Alle sieben Spitzhacken werden aus einer 1.254 × 1.254 Pixel großen Vorlage berechnet. In der Ego-Perspektive entfällt die Extrusion der Pixelkanten.

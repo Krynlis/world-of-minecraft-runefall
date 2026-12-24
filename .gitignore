@@ -10,6 +10,12 @@
 !/work/
 /work/*
 !/work/*.java
+!/work/arsenal.py
+!/work/atelier.html
+!/work/viewer.py
+!/work/toolsmith.py
+!/work/pillow-source.png
+!/work/pillow-source.txt
 !/work/refresh.py
 !/work/refine.py
 !/work/comparison.py
