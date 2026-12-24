@@ -55,6 +55,16 @@ def build(n):
  tmp=rev/f'ready-{n}.zip';target=out/packcard10.title(n)
  edits={};kept={};stone(n,edits)
  edits.update(redstone10.generate())
+ for key in (rev/'finish/list.txt').read_text().splitlines():
+  edits[tex+key+'.png']=(rev/'finish'/str(n)/(key+'.png')).read_bytes()
+  if key.startswith('item/runefall/cutout/'):
+   item=key.rsplit('/',1)[1]
+   model=dict(parent='minecraft:item/generated',textures=dict(layer0='minecraft:'+key))
+   if item=='hanging_roots':
+    model['display']={'firstperson_righthand':dict(rotation=[0,-90,26],translation=[1,0,1.1],scale=[.68]*3)}
+   if item=='sculk_vein':
+    edits[tex+key+'.png.mcmeta']=encode(dict(animation=dict(frametime=5,interpolate=False)))
+   edits[root+'models/item/'+item+'.json']=encode(model)
  for f in (rev/'pulse/icons.txt').read_text().splitlines():
   assert (rev/'pulse'/str(n)/('block' if f=='redstone_torch_off' else 'item')/(f+'.png')).exists()
  layer=rev/'pulse'/str(n)
@@ -91,7 +101,9 @@ def build(n):
   edits['pack.mcmeta']=encode(cfg)
   txt=z.read('Liesmich.txt').decode()
   heading='\n'.join(packcard10.render_lines(cfg['pack']['description']))
-  txt=heading+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
+  txt=heading+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Werkstationen, Pflanzen, Symbole und Gemälde wurden überarbeitet.
+Das farblose Runensiegel gilt auch für transparente Blöcke.
+Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
 Komparator, Verstärker, Hebel, Fackel und Stolperdrahthaken haben neue Modelle.
 Die Schaltzeichen auf dem Komparator zeigen Vergleich (=) und Subtraktion (−).
 Voelker.tsv zeigt die Zuordnung der Gegner und Varianten zu ihren Entwürfen.
@@ -137,6 +149,8 @@ if __name__=='__main__':
   run(sys.executable,'frontier10.py')
   run('java','@rev9/cp.args','CheckPets','rev10/clans/cem')
   for n in sizes:run('java','@rev9/cp.args','ClanSkins',f'github-pre9/Runefall-26.3-{n}x.zip',f'rev10/clans/{n}')
+ run('javac','-encoding','UTF-8','Base.java','Finery10.java','Bloom10.java')
+ run('java','-Xmx1400m','Finery10')
  rows=[build(n) for n in sizes]
  (out/'SHA256SUMS').write_text('\n'.join(sorted(rows))+'\n')
  print('\n'.join(rows))

@@ -24,6 +24,10 @@ Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel 
 
 Klicke in der Generatorvorschau auf ein Wort oder markiere mehrere Wörter in Zeile 2 oder 3. Wähle unter **Wortfarbe** einen Farbpunkt, nutze den Farbwähler oder gib einen Hexwert wie `#66ADFF` ein. Mit **Zeilenfarbe übernehmen** entfernst du die eigene Farbe der Auswahl. Farbige Platzhalter wie `{size}` behalten ihre Farbe, wenn sich ihr Wert ändert.
 
+### Feinschliff für pre.10
+
+Werkstationen haben erkennbare Ein- und Ausgänge. Die Kannenpflanze durchläuft vier sichtbare Wachstumsstufen. Das Runensiegel hat auch auf transparenten Blöcken dieselbe Kontur. 76 Inventarmodelle verwenden eigene Texturen, damit ihre Kanten scharf bleiben und die Transparenz der platzierten Blöcke erhalten bleibt. Die drei neuen Gemälde liegen als Originale in `work/gallery-art/`.
+
 Mit den bereits erzeugten pre.10-Arbeitsdateien, den pre.9-Archiven in `work/github-pre9/`, der Kiesvorschau und dem lokal installierten Client 26.3 kannst du die Redstone-Modelle neu bauen und alle vier Pakete prüfen. Die Befehle setzen Python mit Pillow, JDK 25 und Node.js voraus.
 
 ```sh
@@ -32,7 +36,10 @@ python redstone10.py
 python preview10.py --assemble
 python signalcheck10.py
 python check10.py
+python audit10.py
 ```
+
+`audit10.py` liest die vier fertigen ZIPs und vergleicht ihre Texturpfade und Modellverweise mit der lokalen Java Edition 26.3. Es prüft außerdem Animationen, Rüstungsfarben, Augenmasken und die Deckkraft der Items. Liegt die vorige 128×-ZIP in `outputs/Archiv/Pre10-vor-Feinschliff/`, entsteht der interaktive Vergleich `outputs/Pre10-Vorschau/Feinschliff.html`. Er zeigt die Texturen vor dem Auflegen auf das Modell. Die Darstellung in Bewegung und das Zusammenspiel mit anderen Mods lassen sich erst im Spiel beurteilen.
 
 ## Orks, Amboss und Runensiegel in pre.9
 

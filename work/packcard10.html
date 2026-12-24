@@ -78,8 +78,11 @@ function presetLine(parts,d,oldParts=[],oldColors=[]){
  const colors=chunks.flatMap((chunk,i)=>{
   const prev=oldParts[i],start=offset
   offset+=prev?.length||0
-  // Keep the other words' overrides when a linked field changes.
-  return chunk===prev?oldColors.slice(start,offset):Array(chunk.length).fill(parts[i][1])
+  // Preserve a manually chosen version color across edits to the version number.
+  const prior=oldColors.slice(start,offset)
+  if(chunk===prev)return prior
+  const uniform=prior.length&&prior.every(value=>value===prior[0])
+  return Array(chunk.length).fill(uniform?prior[0]:parts[i][1])
  })
  return {chunks,colors,text:chunks.join('')}
 }
@@ -147,7 +150,7 @@ function edited(i,anchor){
 for(const [i,name] of lines.entries()){
  const field=$(name)
  let anchor
- field.onfocus=()=>last=field
+ field.onfocus=()=>{last=field;selectText()}
  field.onbeforeinput=()=>anchor=field.selectionStart
  field.oninput=()=>{edited(i,anchor);anchor=undefined}
  function selectText(){
@@ -236,7 +239,11 @@ function drawLine(line,formatted,i){
    const span=document.createElement('span')
    span.textContent=p.text;span.style.color=p.color;word.append(span)
   }
-  word.onclick=()=>{last=$(lines[i]);chosen={i,start,end};showSelection()}
+  word.onclick=()=>{
+   last=$(lines[i]);chosen={i,start,end}
+   last.setSelectionRange(start,end)
+   showSelection()
+  }
   line.append(word)
  }
 }
@@ -256,7 +263,10 @@ function update(){
  const longTitle=width(title)>151
  $('msg').className=!ready?'err':longTitle?'warn':''
  $('msg').textContent=!validName?'Bitte gültige Dateiangaben eintragen.':!ok?'Fülle beide Beschreibungszeilen aus und kürze sie auf jeweils höchstens 151 Pixel.':longTitle?'Beide Beschreibungszeilen passen. Minecraft kann den ZIP-Namen mit „…“ abkürzen. Die Datei behält ihren vollständigen Namen.':'Alle drei Zeilen passen.'
- $('save').disabled=!ready||!$('file').files.length||working
+ const file=$('file').files[0],sourceSize=filesize(file?.name||'')
+ const mismatch=sourceSize&&sourceSize+'x'!==d.size
+ if(mismatch)$('result').textContent='Diese ZIP hat '+sourceSize+'×. Wähle die passende Auflösung oder eine andere ZIP.'
+ $('save').disabled=!ready||!file||!!mismatch||working
  $('meta').disabled=!ready||working
  showSelection();fit()
 }
@@ -275,8 +285,12 @@ for(const key of ['name','mc'])$(key).oninput=()=>{
 $('preset').onchange=()=>applyPreset($('preset').selectedIndex)
 $('roll').onclick=()=>applyPreset(($('preset').selectedIndex+1+Math.floor(Math.random()*(presets.length-1)))%presets.length)
 for(let button of document.querySelectorAll('.tokens button'))button.onclick=()=>{
- const start=last.selectionStart
- last.setRangeText(button.textContent,start,last.selectionEnd,'end');edited(lines.indexOf(last.id),start);last.focus();update()
+ const start=chosen?.start??last.selectionStart,end=chosen?.end??last.selectionEnd
+ if(last.value.length-(end-start)+button.textContent.length>last.maxLength){
+  $('result').textContent='Für den Platzhalter ist die Zeile zu lang.'
+  return
+ }
+ last.setRangeText(button.textContent,start,end,'end');edited(lines.indexOf(last.id),start);last.focus();update()
 }
 function filesize(name){return name.match(/(?:^|[-_ ])(512|256|128|64)[x×](?=[-_. ]|$)/i)?.[1]}
 $('file').onchange=()=>{let s=filesize($('file').files[0]?.name||'');if(s)$('size').value=s;update()}

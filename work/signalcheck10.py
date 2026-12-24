@@ -83,6 +83,8 @@ const linked=presetLine(presets[0][0],{...d,mc:'26.3.1'},head.chunks,head.colors
 assert.equal(linked.text,'World of Minecraft - 26.3.1')
 assert.equal(linked.colors[0],'#123456')
 assert.equal(linked.colors.at(-1),'#ff6464')
+linked.colors.fill('#0fa9bc',linked.text.lastIndexOf(' ')+1)
+assert.equal(presetLine(presets[0][0],d,linked.chunks,linked.colors).colors.at(-1),'#0fa9bc')
 const line='  Stein und Stein  ',a=Array(line.length).fill(null),blue='#66adff',rose='#cb4579'
 const range=rangeOf(line,11,18)
 assert.deepEqual(range,{start:12,end:17})
