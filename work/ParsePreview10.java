@@ -5,6 +5,7 @@ import java.util.zip.*;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.server.packs.*;
 import net.minecraft.server.packs.repository.*;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
@@ -18,10 +19,21 @@ import net.minecraft.resources.Identifier;
 public class ParsePreview10{
 public static void main(String[] args)throws Exception{
  net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();net.minecraft.client.ClientBootstrap.bootstrap();
- var ops=net.minecraft.resources.RegistryOps.create(JsonOps.INSTANCE,net.minecraft.data.registries.VanillaRegistries.createWorldLookup()); for(int n:new int[]{512,256,128,64}){
- Path path=Path.of("../outputs/Pre10-Vorschau/Runefall-26.3-"+n+"x-pre10.zip");
+ var ops=net.minecraft.resources.RegistryOps.create(JsonOps.INSTANCE,net.minecraft.data.registries.VanillaRegistries.createWorldLookup());
+ Path folder=Path.of("../outputs/Pre10-Vorschau");
+ var names=Files.readAllLines(folder.resolve("SHA256SUMS")).stream().map(s->s.split("  ",2)[1]).toList();
+ if(names.size()!=4)throw new AssertionError(names);
+ for(int n:new int[]{512,256,128,64}){
+ Path path=folder.resolve(names.stream().filter(s->s.contains("-"+n+"x-")).findFirst().orElseThrow());
  var pk=Pack.readMetaAndCreate(new PackLocationInfo("file/"+path.getFileName(),Component.literal(path.getFileName().toString()),PackSource.DEFAULT,Optional.empty()),new FilePackResources.FileResourcesSupplier(path),PackType.CLIENT_RESOURCES,new PackSelectionConfig(false,Pack.Position.TOP,false));
  System.out.println(n+" "+pk.getCompatibility());
+ var colors=new ArrayList<String>();
+ pk.getDescription().visit((style,text)->{
+  if(!text.isEmpty())colors.add(String.format("#%06x",style.getColor().getValue()&0xffffff)+text);
+  return Optional.empty();
+ },Style.EMPTY);
+ if(!colors.equals(List.of("#ffcb61World of Minecraft","#ffffff - ","#ff646426.3","#95b9ac\nBattle of Steve","#ffffff - ","#ff94ceBy Krynlis")))throw new AssertionError(colors);
+ System.out.println("Pack description OK: "+colors);
  int[] count=new int[5];
  try(var zip=new ZipFile(path.toFile())){
   for(var f:zip.stream().filter(e->e.getName().endsWith(".json")||e.getName().endsWith(".png.mcmeta")).toList()){

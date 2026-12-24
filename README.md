@@ -2,15 +2,25 @@
   <img src="work/build/pack.png" width="144" alt="Wappen von Runefall">
 </p>
 
-# World of Minecraft – Runefall
+# World of Minecraft
 
-Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
+Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. World of Minecraft verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
-## Redstone in der lokalen Vorschau auf pre.10
+## Battle of Steve – lokale Vorschau auf pre.10
+
+Der Generator und die vier ZIPs verwenden ab pre.10 dasselbe Schema. Die erste Zeile ist der Dateiname im Format `Name-MCVersion-Auflösung-TexturepackVersion.zip`. Minecraft kann ihn in der Liste mit „…“ abkürzen. Die zwei Beschreibungszeilen in `pack.mcmeta` bleiben davon unabhängig.
+
+```text
+World of Minecraft-26.3-512x-pre10.zip
+World of Minecraft - 26.3
+Battle of Steve - By Krynlis
+```
+
+Der Name ist goldfarben, die Minecraft-Version rot, der Untertitel mintgrün und die Autorenangabe rosa. Die beiden Trennstriche sind weiß. **Zurücksetzen** stellt die Vorlage mit diesen Farben wieder her.
 
 Am Komparator kennzeichnen `=` und `−` den Vergleichs- und den Subtraktionsmodus. Beim Verstärker zeigen Striche die Verzögerung von einem bis vier Ticks an. Ein Querriegel markiert die Sperre. Auch Hebel, Redstone-Fackel und Stolperdrahthaken haben neue Modelle. Die Redstone-Modelle funktionieren ohne Mods.
 
-Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel eine Auflösung aus. Die erste Zeile der Packliste entspricht dem Dateinamen, zum Beispiel `Runefall-26.3-512x-pre10.zip`. Öffne für die beiden Beschreibungszeilen die Datei `Packgenerator.html` aus demselben Ordner im Browser. Wähle deine ZIP, bearbeite die Texte und speichere eine neue ZIP. Die Verarbeitung läuft lokal. In `Redstone.png` siehst du die Modelle in verschiedenen Schaltzuständen.
+Die vier ZIPs liegen nach dem Bau in `outputs/Pre10-Vorschau/`. Wähle im Spiel eine Auflösung aus. Öffne für die beiden Beschreibungszeilen die Datei `Packgenerator.html` aus demselben Ordner im Browser. Wähle deine ZIP, bearbeite die Texte und speichere eine neue ZIP. Die Verarbeitung läuft lokal. In `Redstone.png` siehst du die Modelle in verschiedenen Schaltzuständen.
 
 Klicke in der Generatorvorschau auf ein Wort oder markiere mehrere Wörter in Zeile 2 oder 3. Wähle unter **Wortfarbe** einen Farbpunkt, nutze den Farbwähler oder gib einen Hexwert wie `#66ADFF` ein. Mit **Zeilenfarbe übernehmen** entfernst du die eigene Farbe der Auswahl. Farbige Platzhalter wie `{size}` behalten ihre Farbe, wenn sich ihr Wert ändert.
 

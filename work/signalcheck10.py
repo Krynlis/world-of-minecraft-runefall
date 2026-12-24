@@ -3,7 +3,7 @@ import json,os,subprocess,io
 from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
-from packcard10 import output,title,description,metrics,width
+from packcard10 import output,title,description,metrics,width,render_lines
 from redstone10 import generate,prefix
 os.chdir(Path(__file__).parent)
 expected=generate()
@@ -20,7 +20,10 @@ for size in (512,256,128,64):
    return im
   desc=json.loads(pack.read('pack.mcmeta'))['pack']['description']
   assert desc==description(size)
-  assert max(width(s,chars) for s in (title(size),desc['text'],desc['extra'][0]['text'][1:]))<=151
+  assert title(size)==f'World of Minecraft-26.3-{size}x-pre10.zip'
+  assert render_lines(desc)==['World of Minecraft - 26.3','Battle of Steve - By Krynlis']
+  assert max(width(s,chars) for s in render_lines(desc))<=151
+  assert pack.read('Liesmich.txt').decode().splitlines()[:2]==render_lines(desc)
   count=0
   for k in ('lever','comparator','repeater','redstone_torch','redstone_wall_torch','tripwire_hook','observer'):
    states=json.loads(mc.read(prefix+'blockstates/'+k+'.json'))['variants']
@@ -58,14 +61,28 @@ for size in (512,256,128,64):
 script=r"""
 const fs=require('fs'),path='../outputs/Pre10-Vorschau/',h=fs.readFileSync(path+'Packgenerator.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(h)
-const body=h.slice(0,h.indexOf('let last='))+h.slice(h.indexOf('function width'),h.indexOf('function fit'))+h.slice(h.indexOf('function describe'),h.indexOf("$('save').onclick"))+'\nreturn {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk}'
-const {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk}=new Function(body)()
+const body=h.slice(0,h.indexOf('let last='))+h.slice(h.indexOf('function width'),h.indexOf('function fit'))+h.slice(h.indexOf('function describe'),h.indexOf("$('save').onclick"))+'\nreturn {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk,presetLine,fileTitle,template}'
+const {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk,presetLine,fileTitle,template}=new Function(body)()
 const assert=require('node:assert/strict')
-for(let pair of presets)for(let text of pair)if(width(text.replace('{name}','Runefall').replace('{size}','512x').replace('{mc}','26.3').replace('{version}','pre10'))>151)throw Error(text)
 const d={...defaults,size:'64x'},gold=d.gold,teal=d.teal
-const plain={formatted:[formatLine(d.line2,[],gold,d),formatLine(d.line3,[],teal,d)]}
-assert.deepEqual(JSON.parse(new TextDecoder().decode(describe({pack:{}},plain))).pack.description,
- {text:d.line2,color:gold,extra:[{text:'\n'+d.line3,color:teal}]})
+for(const size of [64,128,256,512])assert.equal(fileTitle({...d,size:size+'x'}),'World of Minecraft-26.3-'+size+'x-pre10.zip')
+const cards=presets.map(pair=>pair.map((parts,i)=>{
+ const {text,colors}=presetLine(parts,d)
+ const rendered=formatLine(text,colors,i?teal:gold,d)
+ assert.ok(width(rendered.text)<=151)
+ return rendered
+}))
+for(const [second,third] of cards){
+ assert.equal(second.text,'World of Minecraft - 26.3')
+ assert.ok(third.text.endsWith(' - By Krynlis'))
+}
+assert.deepEqual(JSON.parse(new TextDecoder().decode(describe({pack:{}},{formatted:cards[0]}))).pack.description,template.pack.description)
+const head=presetLine(presets[0][0],d)
+head.colors.fill('#123456',0,5)
+const linked=presetLine(presets[0][0],{...d,mc:'26.3.1'},head.chunks,head.colors)
+assert.equal(linked.text,'World of Minecraft - 26.3.1')
+assert.equal(linked.colors[0],'#123456')
+assert.equal(linked.colors.at(-1),'#ff6464')
 const line='  Stein und Stein  ',a=Array(line.length).fill(null),blue='#66adff',rose='#cb4579'
 const range=rangeOf(line,11,18)
 assert.deepEqual(range,{start:12,end:17})
@@ -83,7 +100,7 @@ const painted={formatted:[formatLine(longer,changed,gold,d),makeSecond('64x')]}
 assert.equal(width(painted.formatted[0].text),width('Stein, Erz und Stein'))
 assert.deepEqual(formatLine(line,a.fill(null),gold,d).runs,[{text:line.trim(),color:gold}])
 async function test(){
- let file=await fs.openAsBlob(path+'Runefall-26.3-64x-pre10.zip')
+ let file=await fs.openAsBlob(path+fileTitle(d))
  let edited=await repackage(file,painted)
  fs.writeFileSync('rev10/pulse/roundtrip.zip',new Uint8Array(await edited.arrayBuffer()))
 }
@@ -97,7 +114,7 @@ with ZipFile(output/title(64)) as z,ZipFile(test) as edited:
  for entry in z.infolist():
   if entry.filename!='pack.mcmeta':assert entry.CRC==edited.getinfo(entry.filename).CRC
  original=json.loads(z.read('pack.mcmeta'))
- original['pack']['description']={'text':'Stein, Erz und ','color':'#eace92','extra':[
+ original['pack']['description']={'text':'Stein, Erz und ','color':'#ffcb61','extra':[
   {'text':'Stein','color':'#cb4579'},{'text':'\n64x','color':'#66adff'},
   {'text':' · ','color':'#95b9ac'},{'text':'26.3','color':'#cb4579'}]}
  assert json.loads(edited.read('pack.mcmeta'))==original

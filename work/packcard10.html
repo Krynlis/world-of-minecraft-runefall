@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runefall · Packgenerator</title>
+<title>World of Minecraft · Packgenerator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% 0%,#283d41 0,#111d23 48%,#101418 95%);color:#e8e4d8;font:15px/1.48 "Segoe UI",sans-serif}main{max-width:1090px;margin:auto;padding:5vh 26px 34px}
 header{display:flex;align-items:center;gap:15px;color:#edc482;font-weight:600;letter-spacing:3px;font-size:12px}header:after{flex:1;content:"";height:1px;background:linear-gradient(90deg,#a2814e77,transparent)}
@@ -27,18 +27,19 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 .customRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .customRow label{margin:0 auto 0 0;font-size:13px}
 #custom{height:32px;width:40px;padding:1px 2px;border-color:#938469}
+#msg.warn{color:#ffcb83}
 #hex{font:14px Consolas,monospace;width:94px;height:32px;padding:5px 9px}
 #hex[aria-invalid=true]{border-color:#ffac90}
 .ink input:disabled{opacity:.5;cursor:default}
 @media(max-width:850px){article{grid-template-columns:1fr}main{max-width:610px;padding:22px 14px}section{padding:17px}#panel{gap:7px}}
 </style></head>
-<body><main><header>RUNEFALL &nbsp; / &nbsp; JAVA EDITION</header><h1>Packgenerator</h1>
+<body><main><header>WORLD OF MINECRAFT &nbsp; / &nbsp; JAVA EDITION</header><h1>Packgenerator</h1>
 <article><section>
 <h2>1 &nbsp; Dateiname</h2>
 <div class="r"><div><label for="name">Name</label><input id="name" maxlength="64"></div><div><label for="mc">Minecraft-Version</label><input id="mc" maxlength="24"></div><div><label for="size">Auflösung</label><select id="size"><option value="512">512×</option><option value="256">256×</option><option value="128">128×</option><option value="64">64×</option></select></div><div><label for="version">Packversion</label><input id="version" maxlength="32"></div></div>
-<p>Die erste Zeile ist der ZIP-Name. Die Angaben ändern nur die Beschriftung.</p>
+<p>Die erste Zeile ist der ZIP-Name. Name und Minecraft-Version werden automatisch in Zeile 2 übernommen, bis du den Text dort selbst änderst.</p>
 <hr><h2>2 &amp; 3 &nbsp; Beschreibung</h2>
-<div class="row"><select id="preset" aria-label="Vorlage"><option>Runefall</option><option>Redstone</option><option>Zwergenhallen</option><option>Fantasy</option><option>Technisch</option><option>Eigener Text</option></select><button id="roll">Zufall</button></div>
+<div class="row"><select id="preset" aria-label="Vorlage"></select><button id="roll">Zufall</button></div>
 <label for="line2"><span class="meter" id="width2"></span>Zeile 2</label>
 <div class="row"><input id="line2" maxlength="100"><input type="color" id="gold" aria-label="Grundfarbe Zeile 2" title="Grundfarbe Zeile 2"></div>
 <label for="line3"><span class="meter" id="width3"></span>Zeile 3</label>
@@ -48,7 +49,7 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 </section>
 <section>
 <h2>Vorschau</h2>
-<div id="panel"><img alt="Runefall-Wappen" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
+<div id="panel"><img alt="World of Minecraft" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
 <div class="ink" role="group" aria-labelledby="inkLabel">
 <div class="row"><strong id="inkLabel">Wortfarbe</strong><button id="clearInk" disabled>Zeilenfarbe übernehmen</button></div>
 <p id="chosen" aria-live="polite"></p>
@@ -59,7 +60,7 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 <p id="msg" aria-live="polite"></p>
 <p>Die Breitenprüfung berücksichtigt die Standardschrift und die Runefall-Schrift von Java 26.3. Das Schriftbild der Vorschau ist angenähert.</p>
 <hr><h2>Pack speichern</h2>
-<label for="file">Vorhandene Runefall-ZIP wählen</label><input id="file" type="file" accept=".zip,application/zip">
+<label for="file">Vorhandenes Ressourcenpaket wählen</label><input id="file" type="file" accept=".zip,application/zip">
 <p>Die ZIP bleibt auf deinem Gerät. Beim Export entsteht eine neue Datei mit deiner Beschreibung. Die Originaldatei bleibt erhalten.</p>
 <div class="actions"><button id="save" class="primary" disabled>ZIP erstellen</button><button id="meta">pack.mcmeta</button><button id="reset">Zurücksetzen</button></div>
 <p id="result" aria-live="polite"></p>
@@ -67,10 +68,22 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 <script>
 const defaults=/*DEFAULTS*/,chars=/*METRICS*/,template=/*TEMPLATE*/
 const $=s=>document.getElementById(s)
-const presets=[[defaults.line2,defaults.line3],['Redstone & Runen','Hebel, Schalter und Magie'],['In den Hallen der Zwerge','Orks vor den Toren'],['World of Minecraft','Wo Stein und Magie erwachen'],['{name} · Java {mc}','{size} · {version} · EMF + ETF']]
+const presets=/*PRESETS*/
 // Offsets refer to the unexpanded input, just like selectionStart and selectionEnd.
 const lines=['line2','line3'],baseColors=['gold','teal']
 const token=/\{(name|mc|version|size)\}/g
+function presetLine(parts,d,oldParts=[],oldColors=[]){
+ const chunks=parts.map(([text])=>text.replace(token,(_,key)=>d[key]))
+ let offset=0
+ const colors=chunks.flatMap((chunk,i)=>{
+  const prev=oldParts[i],start=offset
+  offset+=prev?.length||0
+  // Keep the other words' overrides when a linked field changes.
+  return chunk===prev?oldColors.slice(start,offset):Array(chunk.length).fill(parts[i][1])
+ })
+ return {chunks,colors,text:chunks.join('')}
+}
+function fileTitle(d){return [d.name,d.mc,d.size,d.version].join('-')+'.zip'}
 function rangeOf(text,start,end){
  if(start===end)return null
  for(const m of text.matchAll(token)){
@@ -117,16 +130,19 @@ function formatLine(text,colors,base,d){
  return {words,runs,text:runs.map(p=>p.text).join('')}
 }
 let last=$('line2'),ready=false,working=false
-let chosen=null,inks=[],previous=[]
-function resetInk(){
- chosen=null
- previous=lines.map(k=>$(k).value)
- inks=previous.map(s=>Array(s.length).fill(null))
+let chosen=null,inks=[],previous=[],headerChunks=null
+for(const [,subtitle] of presets)$('preset').add(new Option(subtitle[0][0]))
+$('preset').add(new Option('Eigener Text'))
+function setLine(i,line){
+ $(lines[i]).value=previous[i]=line.text
+ inks[i]=line.colors
+ if(!i)headerChunks=line.chunks
 }
 function edited(i,anchor){
  const text=$(lines[i]).value
  inks[i]=editInk(previous[i],text,inks[i],anchor)
- previous[i]=text;chosen=null;$('preset').selectedIndex=5
+ if(!i)headerChunks=null
+ previous[i]=text;chosen=null;$('preset').selectedIndex=presets.length
 }
 for(const [i,name] of lines.entries()){
  const field=$(name)
@@ -189,13 +205,17 @@ $('hex').onblur=showSelection
 $('clearInk').onclick=()=>paint(null)
 function reset(){
  for(let [k,v] of Object.entries(defaults))$(k).value=v
- $('preset').selectedIndex=0;$('file').value='';last=$('line2');resetInk();update()
+ $('file').value='';last=$('line2');applyPreset(0)
 }
-function read(){
+function fields(){
  let d=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value.trim()]))
  d.size+='x'
+ return d
+}
+function read(){
+ const d=fields()
  let formatted=lines.map((k,i)=>formatLine($(k).value,inks[i],d[baseColors[i]],d))
- return {d,title:[d.name,d.mc,d.size,d.version].join('-')+'.zip',formatted}
+ return {d,title:fileTitle(d),formatted}
 }
 function width(s){return Math.max(...[0,1].map(i=>[...s].reduce((a,c)=>a+(chars[c]?.[i]??9),0)))}
 function fit(){
@@ -229,19 +249,28 @@ function update(){
   else line.textContent=s
   let w=width(s)
   if(i){let info=$('width'+(i+1));info.textContent=w+' / 151 px';info.classList.toggle('err',w>151)}
-  if(!s||w>151)ok=false
+  if(i&&(!s||w>151))ok=false
  }
  let validName=[d.name,d.version,d.mc].every(v=>v&&!/[\\/:*?"<>|\x00-\x1f]/.test(v))
  ready=ok&&validName
- $('msg').className=ready?'':'err'
- $('msg').textContent=!validName?'Bitte gültige Dateiangaben eintragen.':ready?'Alle drei Zeilen passen. Der Dateiname belegt '+width(title)+' von 151 Pixeln.':'Bitte alle Zeilen ausfüllen und auf maximal 151 Pixel kürzen.'
+ const longTitle=width(title)>151
+ $('msg').className=!ready?'err':longTitle?'warn':''
+ $('msg').textContent=!validName?'Bitte gültige Dateiangaben eintragen.':!ok?'Fülle beide Beschreibungszeilen aus und kürze sie auf jeweils höchstens 151 Pixel.':longTitle?'Beide Beschreibungszeilen passen. Minecraft kann den ZIP-Namen mit „…“ abkürzen. Die Datei behält ihren vollständigen Namen.':'Alle drei Zeilen passen.'
  $('save').disabled=!ready||!$('file').files.length||working
  $('meta').disabled=!ready||working
  showSelection();fit()
 }
 function applyPreset(i){
  if(!presets[i])return
- $('preset').selectedIndex=i;[$('line2').value,$('line3').value]=presets[i];resetInk();update()
+ $('preset').selectedIndex=i;chosen=null
+ const d=fields()
+ presets[i].forEach((parts,n)=>setLine(n,presetLine(parts,d)))
+ update()
+}
+for(const key of ['name','mc'])$(key).oninput=()=>{
+ if(!headerChunks)return
+ if(chosen?.i===0)chosen=null
+ setLine(0,presetLine(presets[0][0],fields(),headerChunks,inks[0]))
 }
 $('preset').onchange=()=>applyPreset($('preset').selectedIndex)
 $('roll').onclick=()=>applyPreset(($('preset').selectedIndex+1+Math.floor(Math.random()*(presets.length-1)))%presets.length)
@@ -272,7 +301,7 @@ function crc32(data){
 }
 async function repackage(file,choice){
  // ZIP32. Read only the footer, central directory, and metadata. Other data stays in File slices.
- const bad=()=>{throw Error('Bitte eine unveränderte Runefall-ZIP mit pack.mcmeta im Hauptordner wählen.')}
+ const bad=()=>{throw Error('Bitte eine Ressourcenpaket-ZIP mit pack.mcmeta im Hauptordner wählen.')}
  if(file.size<22||file.size>=4294967295)bad()
  const part=async(i,n)=>new DataView(await file.slice(i,i+n).arrayBuffer())
  const footer=await part(file.size-22,22)

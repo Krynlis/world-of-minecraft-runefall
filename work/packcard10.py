@@ -5,13 +5,26 @@ from PIL import Image
 import base64,json,io,os,re
 here=Path(__file__).resolve().parent
 output=here.parent/'outputs/Pre10-Vorschau'
-defaults={'name':'Runefall','mc':'26.3','version':'pre10','size':'512','line2':'World of Minecraft','line3':'3D-Modelle mit EMF & ETF','gold':'#eace92','teal':'#95b9ac'}
+defaults={'name':'World of Minecraft','mc':'26.3','version':'pre10','size':'512','gold':'#ffcb61','teal':'#95b9ac'}
+# These same segments drive the pack build and the offline editor, including reset.
+# None follows the line's base color so the name and subtitle remain editable.
+separator=(' - ','#ffffff')
+presets=[
+ [[('{name}',None),separator,('{mc}','#ff6464')],
+  [(subtitle,None),separator,('By Krynlis','#ff94ce')]]
+ for subtitle in ('Battle of Steve','Redstone','Zwergenhallen','Runenmagie','EMF + ETF')
+]
 def title(n,d=defaults):return f"{d['name']}-{d['mc']}-{n}x-{d['version']}.zip"
 def description(n,d=defaults):
- def text(k):
-  values={**d,'size':str(n)+'x'}
-  return re.sub(r'\{(name|mc|version|size)\}',lambda m:values[m[1]],d[k].strip())
- return {'text':text('line2'),'color':d['gold'],'extra':[{'text':'\n'+text('line3'),'color':d['teal']}]}
+ values={**d,'size':str(n)+'x'}
+ runs=[]
+ for i,parts in enumerate(presets[0]):
+  for j,(text,color) in enumerate(parts):
+   content=re.sub(r'\{(name|mc|version|size)\}',lambda m:values[m[1]],text)
+   runs.append({'text':('\n' if i and not j else '')+content,'color':color or d[('gold','teal')[i]]})
+ return {**runs[0],'extra':runs[1:]}
+def render_lines(desc):
+ return (desc['text']+''.join(part['text'] for part in desc['extra'])).split('\n')
 def metrics():
  mc=Path(os.environ['APPDATA'])/'.minecraft'
  with ZipFile(mc/'versions/26.3/26.3.jar') as jar,ZipFile(here.parent/'outputs/Kiesvorschau/Runefall-Kies-26.3-128x.zip') as pack:
@@ -37,12 +50,14 @@ def build():
  chars,icon,meta=metrics()
  output.mkdir(parents=True,exist_ok=True)
  page=(here/'packcard10.html').read_text(encoding='utf-8')
- for key,obj in [('METRICS',chars),('DEFAULTS',defaults),('TEMPLATE',meta)]:
-  page=page.replace('/*'+key+'*/',json.dumps(obj,ensure_ascii=True))
+ meta['pack']['description']=description(int(defaults['size']))
+ for key,obj in [('METRICS',chars),('DEFAULTS',defaults),('TEMPLATE',meta),('PRESETS',presets)]:
+  page=page.replace('/*'+key+'*/',json.dumps(obj,ensure_ascii=True).replace('<',r'\u003c'))
  (output/'Packgenerator.html').write_text(page.replace('LOGO64',icon),encoding='utf-8')
  for n in (64,128,256,512):
   d=description(n)
-  widths=[width(t,chars) for t in (title(n),d['text'],d['extra'][0]['text'][1:])]
+  widths=[width(t,chars) for t in [title(n),*render_lines(d)]]
   print(title(n),widths)
-  assert max(widths)<=151
+  # Minecraft truncates the separate ZIP title, only the description can wrap.
+  assert len(widths)==3 and max(widths[1:])<=151
 if __name__=='__main__':build()

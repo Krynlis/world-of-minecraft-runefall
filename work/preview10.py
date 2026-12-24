@@ -90,7 +90,8 @@ def build(n):
   cfg['pack']['description']=packcard10.description(n)
   edits['pack.mcmeta']=encode(cfg)
   txt=z.read('Liesmich.txt').decode()
-  txt=txt.splitlines()[0]+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
+  heading='\n'.join(packcard10.render_lines(cfg['pack']['description']))
+  txt=heading+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Dorfbewohner, Kinder und der fahrende Händler sind animierte Zwerge.
 Komparator, Verstärker, Hebel, Fackel und Stolperdrahthaken haben neue Modelle.
 Die Schaltzeichen auf dem Komparator zeigen Vergleich (=) und Subtraktion (−).
 Voelker.tsv zeigt die Zuordnung der Gegner und Varianten zu ihren Entwürfen.
