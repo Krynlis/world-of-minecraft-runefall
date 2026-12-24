@@ -1,0 +1,66 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runefall · Tiermodelle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101921;color:#e3ddcf;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:4vh auto}header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label{font:600 .75rem/1.6 system-ui,sans-serif;letter-spacing:.135em;text-transform:uppercase;color:#bba579}
+h1,h2{font:400 2.45rem/1.2 Georgia,serif;color:#f1ddaf;margin:.28em 0 .45em}h2{font-size:1.75rem}
+article{display:grid;grid-template-columns:1.8fr 1fr;border:1px solid #78654a;background:#19262e;box-shadow:0 12px 50px #0003}
+section{padding:25px 32px}figure{display:grid;place-items:center;margin:0;background:radial-gradient(closest-side,#476361,#213337 70%,#14222b);position:relative;overflow:hidden}
+canvas{width:100%;max-width:720px;aspect-ratio:1;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+select,button{color:#e6decb;background:#111b23;font:inherit;border:1px solid #50605d;border-radius:4px;padding:.52rem .68rem}
+select{display:block;width:100%;margin:5px 0 14px}button:hover,select:hover{border-color:#e2bf78}button{cursor:pointer;flex:1}
+footer,p{color:#aac2c2;font-size:.94rem}footer{margin:15px 0}code{color:#dbc295}
+input{display:block;width:100%;accent-color:#cdc095;margin:10px 0 21px}
+figcaption{position:absolute;bottom:15px;color:#a6bab5;font-size:.88rem;pointer-events:none}
+@media(max-width:800px){article{display:block}main{margin:15px auto}section{padding:18px}figcaption{bottom:4px;font-size:.8rem}h1{font-size:1.9rem}}
+</style>
+<main><header><div><small>World of Minecraft · Runefall</small><h1>Tiermodelle</h1></div><small>Java 26.3 &nbsp; / &nbsp; 97 Varianten</small></header>
+<article><figure><canvas id="view" width="720" height="720" aria-label="Drehbare Ansicht der neuen Modellteile"></canvas><figcaption>Zum Drehen ziehen</figcaption></figure>
+<section><small id="number"></small><h2 id="title"></h2>
+<label for="pet">Tier</label><select id="pet"></select>
+<label for="coat">Farbvariante</label><select id="coat"></select>
+<label for="bone">Körperteil</label><select id="bone"></select>
+<label for="size">Zoom</label><input id="size" type="range" min="60" max="200" value="100">
+<div class="actions"><button id="front">Frontal</button><button id="angle">Schräg</button><button id="side">Profil</button></div>
+<p id="info"></p><code id="file"></code></section></article>
+<footer>Die Vorschau zeigt einen Modellteil in Ruhestellung. Licht und Texturauflösung können im Spiel abweichen.</footer>
+</main><script>
+/*RENDER*/
+const models=/*MODELS*/,skins=/*SKINS*/, el=id=>document.getElementById(id)
+const select=el('pet'),coat=el('coat'),bone=el('bone'),zoom=el('size'),view=el('view'),ctx=view.getContext('2d')
+let yaw=30,pitch=13,skin,drag,frame
+const model=()=>models[select.value]
+const fill=(node,items)=>node.replaceChildren(...items.map(([v,t])=>new Option(t,v)))
+fill(select,Object.entries(models).sort((a,b)=>a[1].title.localeCompare(b[1].title,'de')).map(([k,m])=>[k,m.title]))
+function render(){
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>{
+  if(!skin)return
+  let mesh=model().parts[+bone.value],sz=drag?384:800
+  el('info').textContent=mesh.attach?'Die farbigen Teile ergänzen das Modell. Die graublaue Hilfsform markiert die Befestigung am Körper.':'Der Kopf wurde vollständig neu modelliert.'
+  view.width=view.height=sz
+  ctx.putImageData(new ImageData(portrait(mesh,skin,sz,sz,yaw,pitch,zoom.value/100),sz,sz),0,0)
+ })
+}
+async function loadSkin(){
+ let img=new Image(),key=coat.value;skin=null;img.src='data:image/png;base64,'+skins[key]
+ await img.decode();if(coat.value!==key)return
+ let tmp=document.createElement('canvas'); tmp.width=img.width; tmp.height=img.height
+ let c=tmp.getContext('2d');c.drawImage(img,0,0);skin=c.getImageData(0,0,tmp.width,tmp.height);render()
+}
+function choose(){
+ const m=model()
+ el('number').textContent=m.count+' Elemente insgesamt'
+ el('title').textContent=m.title;el('file').textContent=m.file
+ fill(coat,m.skins.map(k=>[k,k.split('/').pop().replace('_baby','').replaceAll('_',' ')]))
+ fill(bone,m.parts.map((a,i)=>[i,a.label]))
+ zoom.value=100;loadSkin()
+}
+select.value='warm_cow';select.onchange=choose;coat.onchange=loadSkin;bone.onchange=render;zoom.oninput=render
+for(let [id,a,b] of [['front',0,0],['side',90,0],['angle',30,13]])el(id).onclick=()=>{yaw=a;pitch=b;render()}
+view.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];view.setPointerCapture(e.pointerId)}
+view.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.48;pitch=Math.max(-89,Math.min(89,drag[3]+(e.clientY-drag[1])*.45));render()}}
+view.onlostpointercapture=()=>{drag=null;render()}
+choose()
+</script></html>

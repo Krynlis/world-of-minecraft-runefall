@@ -10,6 +10,14 @@
 !/work/
 /work/*
 !/work/*.java
+!/work/animals7.txt
+!/work/bindings7.tsv
+!/work/menagerie.py
+!/work/check7.py
+!/work/beasts7.py
+!/work/portraits7.html
+!/work/portraits7.js
+!/work/viewer7.py
 !/work/renew.py
 !/work/mobcheck.py
 !/work/gallery6.py

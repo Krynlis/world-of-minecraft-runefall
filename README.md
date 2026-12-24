@@ -6,6 +6,21 @@
 
 Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. Runefall verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
+## Tiermodelle in pre.7
+
+Für die zusätzlichen 3D-Modelle werden **Entity Model Features** und **Entity Texture Features** benötigt. Ohne diese Mods verwendet Minecraft seine Standardgeometrie mit Runefall-Texturen. Die vier Ausgaben enthalten dieselben Modelle. Die Tabelle `Tiermodelle.tsv` in jedem Paket ordnet 97 Modellvarianten den verwendeten JEM-Dateien, Gelenken und 244 Grundtexturen zu.
+
+Kühe, Mooshrooms, Schweine, Katzen, Ozelots, Pandas und Eisbären bekommen neu modellierte Köpfe. Bei den anderen Tieren folgen die neuen Teile den vorhandenen Gelenken. Das gilt etwa für die Flossen der Fische und den Panzer des eingerollten Gürteltiers. Die Offline-Vorschau zeigt die tatsächlichen neuen Teile einzeln. Eine graublaue Hilfsform deutet bei Ergänzungen die Befestigung an.
+
+Die Programme verwenden JDK 25, Python 3.12 mit Pillow, die lokale Installation von Minecraft Java 26.3 unter Windows, Fabric Loader, EMF 3.3.17 und ETF 7.2.11. Für den Bau werden die vier pre.6-Archive im Verzeichnis `work/github-pre6/` mit `SHA256SUMS` und dem Namensschema `Runefall-26.3-512x.zip` erwartet.
+
+```sh
+python work/beasts7.py
+python work/viewer7.py
+```
+
+Der Test prüft die Geometrie in Ruhestellung, die UV-Flächen, die vorbereiteten EMF-Teile und die Archive. Animierte Posen und das Zusammenspiel mit anderen Mods erfordern einen Test im Spiel.
+
 ## Modelle und Inventar in pre.6
 
 Die vier Ausgaben enthalten die Überarbeitungen der 30 Prüfpunkte und acht weitere Anpassungen. Vier kleine Goldecken markieren das Fach unter dem Mauszeiger. Das Schaf hat eine separate, färbbare Wollschicht. Die Vorschau zeigt Veränderungen an den Grundtexturen von 311 Mobvarianten. Modellteile wie Schnauzen, Augen und Rüstung können sich darüberlegen.
