@@ -1,4 +1,4 @@
-"""Runefall forge. All three original block meshes share the same vanilla state and item references."""
+"""World of Minecraft: Battle of Steve forge. All three original block meshes share the same vanilla state and item references."""
 from pathlib import Path
 import json,os,itertools
 os.chdir(Path(__file__).parent)

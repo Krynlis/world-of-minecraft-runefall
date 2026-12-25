@@ -15,7 +15,7 @@ class GravelProof{
  }
  public static void main(String[] args)throws Exception{
   ImageIO.setUseCache(false);
-  try(var old=new ZipFile("github-pre9/Runefall-26.3-256x.zip");var z=new ZipFile("../outputs/Kiesvorschau/Runefall-Kies-26.3-256x.zip")){
+  try(var old=new ZipFile("github-pre9/Runefall-26.3-256x.zip");var z=new ZipFile("../outputs/Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-256x.zip")){
    var out=new BufferedImage(1096,898,BufferedImage.TYPE_INT_RGB);
    var g=out.createGraphics();
    g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -31,7 +31,7 @@ class GravelProof{
    for(int i=0;i<4;i++){
     g.drawImage(get(z,"suspicious_gravel_"+i),24+264*i,631,null);
    }
-   g.dispose();ImageIO.write(out,"png",Path.of("../outputs/Runefall - Schotter.png").toFile());
+   g.dispose();ImageIO.write(out,"png",Path.of("../outputs/World of Minecraft - Battle of Steve - Schotter.png").toFile());
   }
  }
 }

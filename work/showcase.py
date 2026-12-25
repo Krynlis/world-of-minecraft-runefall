@@ -14,10 +14,10 @@ def load(path):
         for k in 'crosshair food_full food_half food_empty food_full_hunger food_half_hunger food_empty_hunger'.split():add('gui/sprites/hud/'+k)
         d['logo']=uri(z.read('pack.png'))
     return d
-resources=[load('github-release/Runefall-26.3-128x.zip'),load('../outputs/World of Minecraft - Runefall - 128x.zip')]
+resources=[load('github-release/Runefall-26.3-128x.zip'),load('../outputs/World of Minecraft - Battle of Steve - 128x.zip')]
 page="""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runefall · Texturvergleich</title>
+<title>World of Minecraft: Battle of Steve · Texturvergleich</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101718;color:#f4e3bf;font:15px/1.5 system-ui,sans-serif}
 main{width:min(1010px,94%);margin:clamp(16px,5vh,68px) auto}
@@ -40,7 +40,7 @@ label{color:#d9d3c4;display:flex;align-items:center;gap:8px}input{accent-color:#
 #tray span{display:block}footer{margin-top:24px;color:#aab8b3;font-size:13px}
 @media(max-width:600px){button{padding:7px 10px;font-size:13px}#tray{grid-template-columns:repeat(4,1fr);gap:14px}#tray div{font-size:12px}#tray img{width:65%}nav{gap:8px}header{gap:16px}}
 </style></head><body>
-<main><header><div class="row"><img id="crest" alt=""><div><small>WORLD OF MINECRAFT</small><h1>Runefall</h1></div></div>
+<main><header><div class="row"><img id="crest" alt=""><div><small>Texturvergleich</small><h1>World of Minecraft: Battle of Steve</h1></div></div>
 <div class="switch" id="version"><button>Vorher</button><button>Aktuell</button></div></header>
 <nav><div class="switch" id="scene"><button>Von oben</button><button>Steinbruch</button><button>Holzbau</button><button>Feldweg</button></div>
 <label><input type="checkbox" id="hunger"> Hunger-Effekt</label></nav>
@@ -85,4 +85,4 @@ let div=document.createElement('div'),name=document.createElement('span');name.t
 for(let id of ['version','scene'])Array.from(el(id).children).forEach((b,n)=>b.onclick=()=>{if(id==='version')version=n;else scene=n;paint()});
 el('hunger').onchange=food;el('value').oninput=food;paint();
 </script></body></html>"""
-Path('../outputs/Runefall - Vergleich.html').write_text(page.replace('ASSETS',json.dumps(resources)),encoding='utf-8')
+Path('../outputs/World of Minecraft - Battle of Steve - Vergleich.html').write_text(page.replace('ASSETS',json.dumps(resources)),encoding='utf-8')

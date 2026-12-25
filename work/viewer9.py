@@ -112,6 +112,6 @@ html=html.replace('zoom.value=100;loadSkin()', 'yaw=m.parts[0].forge?-62:28; pit
 html=html.replace('Tiermodelle','Schmiede und Mobs').replace('>Tier<','>Modell<').replace('97 Varianten',str(len(models))+' Ansichten').replace('warm_cow','zombie')
 html=html.replace("mesh.attach?'Die farbigen Teile ergänzen das Modell. Die graublaue Hilfsform markiert die Befestigung am Körper.'","mesh.forge?'Der Amboss hat eine eigene Form für jede Schadensstufe.':mesh.attach?'Neue Teile auf einer vereinfachten Grundform. Weitere Ebenen wie Berufskleidung oder Rüstung sind ausgeblendet.'")
 html=html.replace('/*RENDER*/',Path('portraits7.js').read_text(encoding='utf-8-sig')).replace('/*MODELS*/',json.dumps(models,separators=(',',':'))).replace('/*SKINS*/',json.dumps(images,separators=(',',':')))
-path=Path('../outputs/Runefall - Schmiede und Mobs.html')
+path=Path('../outputs/World of Minecraft - Battle of Steve - Schmiede und Mobs.html')
 path.write_text(html,encoding='utf-8')
 print(path,len(models),len(images),len(html))

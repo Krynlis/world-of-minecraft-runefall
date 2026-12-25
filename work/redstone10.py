@@ -1,4 +1,4 @@
-"""Runefall signal devices. Only block and item models, no world logic or custom renderer."""
+"""World of Minecraft: Battle of Steve signal devices. Only block and item models, no world logic or custom renderer."""
 from pathlib import Path
 import math,json,subprocess
 from itertools import product

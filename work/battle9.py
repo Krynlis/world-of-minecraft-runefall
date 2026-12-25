@@ -1,4 +1,4 @@
-"""Assemble Runefall pre.9 from the four complete, verified pre.8 archives."""
+"""Build World of Minecraft: Battle of Steve pre.9 from the four complete, verified pre.8 archives."""
 from pathlib import Path
 import os,json,sys
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
@@ -121,7 +121,7 @@ Achter Zwischenstand''')
          'Liesmich.txt':txt.encode(),'Texturen.tsv':('\n'.join([rows[0]]+sorted(rows[1:]))+'\n').encode()}
 
 def build(n,models,table):
- dest=out/f'World of Minecraft - Runefall - {n}x.zip'
+ dest=out/f'World of Minecraft - Battle of Steve - {n}x.zip'
  part=root/f'pack-{n}.zip'
  with ZipFile(source(n)) as z:
   edits=images(n,z)|models

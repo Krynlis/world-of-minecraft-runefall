@@ -72,6 +72,6 @@ class Regalia extends Ui {
  d.drawImage(l,10,0,1004,151,null);d.dispose();put("gui/title/minecraft",main);put("gui/title/minceraft",main);
  BufferedImage sub=img(512,64);d=ctx(sub);
  box(d,0,0,512,54,grad(0,54,0x19233b,0x1e3d63,0x091124));rim(d,0,0,512,54,6,0xc88836);for(int x:new int[]{4,480})facet(d,x,13,28,28,0x38d3ed);
- center(d,"ECHOES OF THE OVERWORLD",serif(33),256,39,437,col(0xffe18a));d.dispose();put("gui/title/edition",sub);}
+ center(d,"BATTLE OF STEVE",serif(33),256,39,437,col(0xffe18a));d.dispose();put("gui/title/edition",sub);}
  public static void main(String[] args)throws Exception{init();n=readTiles("nature","","4","5");k=readTiles("castle","01245678bc","a","");relics();outfits();lanterns();identity();}
 }

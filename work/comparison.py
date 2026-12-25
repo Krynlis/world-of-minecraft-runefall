@@ -6,8 +6,8 @@ from io import BytesIO
 root=Path(__file__).parent.resolve()
 dest=root.parent/'outputs'
 old=ZipFile(root/'github-pre3'/'Runefall-26.3-128x.zip')
-now=ZipFile(dest/'World of Minecraft - Runefall - 128x.zip')
-small=ZipFile(dest/'World of Minecraft - Runefall - 64x.zip')
+now=ZipFile(dest/'World of Minecraft - Battle of Steve - 128x.zip')
+small=ZipFile(dest/'World of Minecraft - Battle of Steve - 64x.zip')
 def readtable(p):
     with p.open(encoding='utf-8-sig',newline='') as h:
         return list(csv.DictReader(h,delimiter='\t'))
@@ -36,7 +36,7 @@ for m,name in zip(tools,toolnames):
 for s in (old,now,small):s.close()
 page="""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runefall · Materialvergleich</title>
+<title>World of Minecraft: Battle of Steve · Materialvergleich</title>
 <style>
 :root{color-scheme:dark;--paper:#efe5cb;--dim:#b3beb9;--gold:#e7bf7c;--rule:#3b4b4c;--bg:#111a1d}
 *{box-sizing:border-box}body{margin:0;background:#10171a;color:var(--paper);font:15px/1.5 system-ui,sans-serif}
@@ -61,13 +61,13 @@ footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:14px;font-si
 #paging{margin-top:16px;justify-content:center}.rgb:empty{display:none}
 @media(min-width:850px){#preview{max-width:970px;margin-left:auto;margin-right:auto}#preview.two{max-width:625px}}@media(max-width:610px){.selector,nav{gap:5px}input,button{padding:7px;font-size:13px}#search{width:100%}#grid{grid-template-columns:repeat(3,1fr)}figure small,.rgb{font-size:10px!important}figcaption{font-size:12px}}
 </style></head>
-<body><main><header><b>Runefall</b><span>Java 26.3 &nbsp; / &nbsp; pre.3 ↔ pre.4</span></header>
+<body><main><header><b>World of Minecraft: Battle of Steve</b><span>Java 26.3 &nbsp; / &nbsp; pre.3 ↔ pre.4</span></header>
 <section id="focus"><div class="title"><div><div class="kicker" id="category"></div><h1 id="label"></h1></div>
 <div class="selector"><button id="pattern" aria-pressed="false">Als Fläche</button><button id="back" aria-label="Zurück">←</button><button id="next" aria-label="Weiter">→</button></div></div>
 <div id="preview"></div></section>
 <nav><div class="selector" id="filters"><button>Dekorstein &amp; Metall</button><button>Alle Änderungen</button><button>Spitzhacken</button><button>Alle Blöcke</button></div><input id="search" type="search" aria-label="Suche" placeholder="Material oder Textur-ID suchen"></nav>
 <div id="count"></div><div id="grid"></div><div id="paging" class="selector"></div>
-<footer>Originaltexturen aus Runefall. Die 62 überarbeiteten Blocktexturen, ihre Referenzen und die sieben Spitzhacken werden in 128× angezeigt. Für die übrigen Motive wird 64× verwendet. Angezeigt wird jeweils das erste Bild ohne Spielbeleuchtung, Biomfärbung und Zauberschimmer. RGB steht für die mittlere Farbe der sichtbaren Bildteile in 128×. Die Prüfung umfasst alle vier Auflösungen.</footer>
+<footer>Originaltexturen aus World of Minecraft: Battle of Steve. Die 62 überarbeiteten Blocktexturen, ihre Referenzen und die sieben Spitzhacken werden in 128× angezeigt. Für die übrigen Motive wird 64× verwendet. Angezeigt wird jeweils das erste Bild ohne Spielbeleuchtung, Biomfärbung und Zauberschimmer. RGB steht für die mittlere Farbe der sichtbaren Bildteile in 128×. Die Prüfung umfasst alle vier Auflösungen.</footer>
 </main><script>
 const tiles=SPRITES,pretty=TITLES,order=PRIORITY;
 const id=x=>document.getElementById(x);
@@ -128,5 +128,5 @@ Array.from(id('filters').children).forEach((b,i)=>b.onclick=()=>{mode=i;page=0;i
 id('search').oninput=()=>{page=0;redraw()};view(active);redraw();
 </script></body></html>"""
 page=page.replace('TITLES',json.dumps(pretty)).replace('PRIORITY',json.dumps(main+['netherite_pickaxe'])).replace('SPRITES',json.dumps(sprites,separators=(',',':')))
-(dest/'Runefall - Blockvergleich.html').write_text(page,encoding='utf-8')
+(dest/'World of Minecraft - Battle of Steve - Blockvergleich.html').write_text(page,encoding='utf-8')
 

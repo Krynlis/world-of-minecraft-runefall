@@ -255,6 +255,6 @@ class Recast extends Forge {
             var entries=zip.stream().filter(e->e.getName().endsWith(".png")).toList();
             workers.submit(()->entries.parallelStream().forEach(e->bake(zip,e,cutout,target,size))).get();
         }
-        System.out.println("Runefall "+size+"x");
+        System.out.println("World of Minecraft: Battle of Steve "+size+"x");
     }
 }

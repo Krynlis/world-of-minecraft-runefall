@@ -434,9 +434,10 @@ class Finery10 extends Base {
  }
  public static void main(String[] args)throws Exception{
   ImageIO.setUseCache(false);
-  for(int n:new int[]{64,128,256,512})inputs.put(n,new ZipFile("../outputs/Kiesvorschau/Runefall-Kies-26.3-"+n+"x.zip"));
+  for(int n:new int[]{64,128,256,512})inputs.put(n,new ZipFile("../outputs/Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-"+n+"x.zip"));
   try{
    mechanism();bench();interfaceArt();gear();fx();Bloom10.garden();inventory();
+   sprite("gui/title/edition",BattleOfSteve.edition());
    Files.write(folder.resolve("list.txt"),keys);System.out.println(keys.size()+" material and interface corrections per scale");
   }finally{for(var input:inputs.values())input.close();}
  }

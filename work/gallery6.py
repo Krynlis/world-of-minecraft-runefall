@@ -8,7 +8,7 @@ subprocess.run(['javac','-encoding','UTF-8','Gallery6.java'],check=True)
 subprocess.run(['java','-Xmx1g','Gallery6'],check=True)
 def thumb(s):
  return ['data:image/png;base64,'+base64.b64encode((root/d/(s+'.png')).read_bytes()).decode() for d in ['prev','now']]
-with ZipFile('../outputs/World of Minecraft - Runefall - 256x.zip') as z:
+with ZipFile('../outputs/World of Minecraft - Battle of Steve - 256x.zip') as z:
  changed={k.removesuffix('.png'):int(n) for n,k in [s.split('\t') for s in z.read('Aenderungen.tsv').decode().splitlines()[1:]] if k.endswith('.png')}
 cards=[]
 for i,row in enumerate(Path('guide6.txt').read_text(encoding='utf-8-sig').splitlines(),1):
@@ -19,7 +19,7 @@ for row in (root/'heads.txt').read_text().splitlines():
  n,key,model=row.split('\t');heads.append([model,key,key in changed,*thumb('m'+n)])
 assert len(heads)==311 and len(cards)==38
 page="""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runefall · Änderungen in pre.6</title>
+<title>World of Minecraft: Battle of Steve · Änderungen in pre.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111119;color:#faf1de;font:16px/1.53 system-ui,sans-serif}
 main{width:min(1190px,93%);margin:0 auto 72px}header{padding:42px 0 25px;border-bottom:1px solid #504033;display:flex;align-items:center;gap:26px}header>img{width:114px;height:114px;object-fit:contain}
@@ -37,8 +37,8 @@ figcaption{padding:5px 10px;font-size:12px;font-weight:600;letter-spacing:.04em;
 dialog{background:#211e2c;color:inherit;width:min(750px,96%);border:1px solid #957853;padding:26px;border-radius:14px}dialog::backdrop{background:#070611dc}dialog figure img{height:min(40vw,40vh)}dialog button{float:right}dialog .pair{cursor:default;margin-top:22px}
 @media(max-width:680px){nav{position:static}input{width:100%}header>img{width:68px;height:68px}header{gap:12px}button{font-size:14px;padding:8px 11px}figure img{height:134px}h2{font-size:21px}}
 </style>
-<main><header><img src="CREST_SRC" alt=""><div><small>World of Minecraft &nbsp; / &nbsp; Java 26.3</small>
-<h1>Runefall <span style="color:#e0bb7a">pre.6</span></h1><p>Vier Auflösungen · 30 Prüfpunkte · acht Ergänzungen</p></div></header>
+<main><header><img src="CREST_SRC" alt=""><div><small>Minecraft Java 26.3</small>
+<h1>World of Minecraft: Battle of Steve <span style="color:#e0bb7a">pre.6</span></h1><p>Vier Auflösungen · 30 Prüfpunkte · acht Ergänzungen</p></div></header>
 <nav><button data-tab="0">Zuletzt gemeldet</button><button data-tab="1">Prüfliste · 30</button><button data-tab="2">Gesichter · 311</button><input id="filter" type="search" placeholder="Vergleich durchsuchen" aria-label="Suche"></nav>
 <p id="note"></p><section id="grid"></section>
 <dialog id="zoom"><button onclick="this.parentNode.close()">Schließen</button><div id="detail"></div></dialog>
@@ -69,5 +69,5 @@ function show(t){
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>show(i));input.oninput=()=>show(tab);show(0);
 </script></html>"""
 page=page.replace('CREST_SRC','data:image/png;base64,'+base64.b64encode(Path('build/pack.png').read_bytes()).decode()).replace('CARD_DATA',json.dumps(cards)).replace('HEAD_DATA',json.dumps(heads))
-Path('../outputs/Runefall - Vergleich pre.6.html').write_text(page,encoding='utf-8')
+Path('../outputs/World of Minecraft - Battle of Steve - Vergleich pre.6.html').write_text(page,encoding='utf-8')
 print(len(cards),len(heads),len(page))

@@ -1,4 +1,4 @@
-"""Runefall pre.9. Local-space custom models for the remaining Java 26.3 mobs."""
+"""World of Minecraft: Battle of Steve pre.9. Local-space custom models for the remaining Java 26.3 mobs."""
 from pathlib import Path
 from collections import defaultdict, Counter
 from math import *

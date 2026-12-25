@@ -6,7 +6,7 @@ import java.io.*;
 import com.google.gson.Gson;
 import traben.entity_model_features.models.EMFModelMappings;
 
-/** Joint names, pivots, and bounding extents for fitting Runefall parts to the installed client. */
+/** Joint names, pivots, and bounding extents for fitting World of Minecraft: Battle of Steve parts to the installed client. */
 class Rig{
  static final Gson gson=new Gson();
  static float[] pose(ModelPart m){return new float[]{m.x,m.y,m.z,m.xRot,m.yRot,m.zRot,m.xScale,m.yScale,m.zScale};}

@@ -5,29 +5,43 @@ from PIL import Image
 import base64,json,io,os,re
 here=Path(__file__).resolve().parent
 output=here.parent/'outputs/Pre10-Vorschau'
-defaults={'name':'World of Minecraft','mc':'26.3','version':'pre10','size':'512','gold':'#ffcb61','teal':'#95b9ac'}
+brand='World of Minecraft: Battle of Steve'
+def rebrand_legacy(text):
+ # Historical GitHub archives still have the original headings and resource paths.
+ return (text.replace('World of Minecraft – Runefall',brand)
+             .replace('WORLD OF MINECRAFT – RUNEFALL',brand)
+             .replace('den Runefall-Texturen','den Texturen des Pakets')
+             .replace('Runefall',brand))
+
+defaults={'name':brand,'mc':'26.3','version':'pre10','size':'512','gold':'#ffcb61','teal':'#95b9ac'}
 # These same segments drive the pack build and the offline editor, including reset.
 # None follows the line's base color so the name and subtitle remain editable.
 separator=(' - ','#ffffff')
 presets=[
- [[('{name}',None),separator,('{mc}','#ff6464')],
+ [[('{mc}','#ff6464'),separator,('{head}',None)],
   [(subtitle,None),separator,('By Krynlis','#ff94ce')]]
- for subtitle in ('Battle of Steve','Redstone','Zwergenhallen','Runenmagie','EMF + ETF')
+ for subtitle in ('{subtitle}','Redstone','Zwergenhallen','Runenmagie','EMF + ETF')
 ]
-def title(n,d=defaults):return f"{d['name']}-{d['mc']}-{n}x-{d['version']}.zip"
+def title(n,d=defaults):
+ name=re.sub(r'\s*:\s*',' - ',d['name'])
+ return f"{name}-{d['mc']}-{n}x-{d['version']}.zip"
+def archived(directory,n):
+ current=directory/title(n)
+ return current if current.exists() else directory/f'World of Minecraft-26.3-{n}x-pre10.zip'
 def description(n,d=defaults):
- values={**d,'size':str(n)+'x'}
+ main,colon,sub=d['name'].partition(':')
+ values={**d,'size':str(n)+'x','head':main.strip()+colon,'subtitle':sub.strip() or 'Battle of Steve'}
  runs=[]
  for i,parts in enumerate(presets[0]):
   for j,(text,color) in enumerate(parts):
-   content=re.sub(r'\{(name|mc|version|size)\}',lambda m:values[m[1]],text)
+   content=re.sub(r'\{(name|mc|version|size|head|subtitle)\}',lambda m:values[m[1]],text)
    runs.append({'text':('\n' if i and not j else '')+content,'color':color or d[('gold','teal')[i]]})
  return {**runs[0],'extra':runs[1:]}
 def render_lines(desc):
  return (desc['text']+''.join(part['text'] for part in desc['extra'])).split('\n')
 def metrics():
  mc=Path(os.environ['APPDATA'])/'.minecraft'
- with ZipFile(mc/'versions/26.3/26.3.jar') as jar,ZipFile(here.parent/'outputs/Kiesvorschau/Runefall-Kies-26.3-128x.zip') as pack:
+ with ZipFile(mc/'versions/26.3/26.3.jar') as jar,ZipFile(here.parent/'outputs/Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-128x.zip') as pack:
   metrics={' ':[4,4]}
   for spec in json.loads(jar.read('assets/minecraft/font/include/default.json'))['providers']:
    if not spec.get('file','').endswith('.png'):continue

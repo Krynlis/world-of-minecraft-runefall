@@ -45,7 +45,7 @@ class Gallery9 extends Urgent {
      d.drawString(titles[i],cx-d.getFontMetrics().stringWidth(titles[i])/2,y-26);
      box(d,cx-w/2,y-1,w,1,0x533f34);
     }
-    d.dispose();write("../outputs/Runefall - Schmiede und Mobs",im);
+    d.dispose();write("../outputs/World of Minecraft - Battle of Steve - Schmiede und Mobs",im);
   }
  }
 }

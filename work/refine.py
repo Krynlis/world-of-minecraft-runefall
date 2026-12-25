@@ -10,7 +10,7 @@ tex='assets/minecraft/textures/'
 def pack(size, src, adjust, folder, target):
     edits={f.relative_to(folder).as_posix():f for f in folder.rglob('*') if f.is_file()}
     target.parent.mkdir(exist_ok=True,parents=True)
-    name=f'World of Minecraft - Runefall - {size}x.zip'
+    name=f'World of Minecraft - Battle of Steve - {size}x.zip'
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         result=Path(tmp)/name
         with ZipFile(src) as old,ZipFile(result,'w',allowZip64=True) as new:

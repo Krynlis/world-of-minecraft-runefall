@@ -1,4 +1,4 @@
-"""Runefall pre.7. Procedural CEM geometry in the local coordinates of each animated joint."""
+"""World of Minecraft: Battle of Steve pre.7. Procedural CEM geometry in the local coordinates of each animated joint."""
 from pathlib import Path
 from collections import defaultdict, Counter
 import math,json,os,sys,subprocess

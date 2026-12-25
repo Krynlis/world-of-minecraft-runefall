@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>World of Minecraft · Packgenerator</title>
+<title>World of Minecraft: Battle of Steve · Packgenerator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% 0%,#283d41 0,#111d23 48%,#101418 95%);color:#e8e4d8;font:15px/1.48 "Segoe UI",sans-serif}main{max-width:1090px;margin:auto;padding:5vh 26px 34px}
 header{display:flex;align-items:center;gap:15px;color:#edc482;font-weight:600;letter-spacing:3px;font-size:12px}header:after{flex:1;content:"";height:1px;background:linear-gradient(90deg,#a2814e77,transparent)}
 h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,4vw,47px);margin:8px 0 25px;color:#ffe8bc}h2{font-size:22px;margin:0 0 15px;color:#f5dbb1}
 article{display:grid;grid-template-columns:1.04fr 1fr;gap:22px}
 section{padding:24px;border:1px solid #6b635044;border-radius:12px;background:#1a262dee;box-shadow:0 7px 25px #0002}
-.r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.r>div:first-child{grid-column:1/-1}@media(max-width:500px){.r{grid-template-columns:1fr}}
 label,.label{color:#cfd9d8;display:block;margin:10px 0 6px;font-size:14px}input,select,button{color:#f5efdf;font:inherit;border:1px solid #506067;border-radius:6px;min-width:0;background:#111b20;padding:10px 12px;width:100%}input:focus,select:focus,button:focus-visible{outline:2px solid #ddb771;outline-offset:1px}
 button,input[type=color],input[type=file],select{cursor:pointer}button{background:#26363e;width:auto;color:#f8e1bb}button:hover{border-color:#e3ba74;background:#37464b}button.primary{color:#241b13;background:linear-gradient(#ffdc99,#dda760);border:1px solid #ffd391;font-weight:600}button.primary:hover{filter:brightness(1.09)}
 button:disabled{opacity:.48;cursor:default}input[type=color]{height:44px;width:49px;padding:4px}small,.hint,p{color:#b3c5c6;font-size:13px}p{margin:9px 0}hr{border:0;border-top:1px solid #35454b;margin:22px 0}.row,.actions{display:flex;align-items:center;gap:9px}.actions{flex-wrap:wrap;margin-top:12px}.row button{padding:8px 12px}span.meter{float:right;font-size:12px;color:#abd4c4}.meter.err,#msg.err{color:#ffac90}#msg{min-height:32px;margin:12px 0 14px}#panel{border:1px solid #746450;background:linear-gradient(125deg,#151413,#0d0f11);padding:14px 12px 14px 10px;display:grid;grid-template-columns:21% minmax(0,1fr);align-items:center;gap:11px;box-shadow:inset 0 0 0 3px #11161a,0 6px 12px #0003}img{width:100%;display:block}#panel div div{white-space:nowrap;line-height:1.48;font-family:Georgia,serif;font-weight:600;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 2px #000}#first{color:#fff;font-family:Consolas,monospace!important}#file{padding:7px;line-height:1.4;font-size:13px}::file-selector-button{border:1px solid #7d7565;border-radius:4px;color:#f6dbb3;background:#293b40;padding:7px 10px;cursor:pointer;margin-right:10px}#result{color:#9fe0c8;overflow-wrap:anywhere}
@@ -33,11 +33,11 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 .ink input:disabled{opacity:.5;cursor:default}
 @media(max-width:850px){article{grid-template-columns:1fr}main{max-width:610px;padding:22px 14px}section{padding:17px}#panel{gap:7px}}
 </style></head>
-<body><main><header>WORLD OF MINECRAFT &nbsp; / &nbsp; JAVA EDITION</header><h1>Packgenerator</h1>
+<body><main><header>World of Minecraft: Battle of Steve &nbsp; / &nbsp; Java Edition</header><h1>Packgenerator</h1>
 <article><section>
 <h2>1 &nbsp; Dateiname</h2>
 <div class="r"><div><label for="name">Name</label><input id="name" maxlength="64"></div><div><label for="mc">Minecraft-Version</label><input id="mc" maxlength="24"></div><div><label for="size">Auflösung</label><select id="size"><option value="512">512×</option><option value="256">256×</option><option value="128">128×</option><option value="64">64×</option></select></div><div><label for="version">Packversion</label><input id="version" maxlength="32"></div></div>
-<p>Die erste Zeile ist der ZIP-Name. Name und Minecraft-Version werden automatisch in Zeile 2 übernommen, bis du den Text dort selbst änderst.</p>
+<p>Der Dateiname verwendet einen Bindestrich anstelle des Doppelpunkts. Die Standardvorlage verteilt den Titel auf beide Beschreibungszeilen. Du kannst jede Zeile einzeln bearbeiten.</p>
 <hr><h2>2 &amp; 3 &nbsp; Beschreibung</h2>
 <div class="row"><select id="preset" aria-label="Vorlage"></select><button id="roll">Zufall</button></div>
 <label for="line2"><span class="meter" id="width2"></span>Zeile 2</label>
@@ -49,7 +49,7 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 </section>
 <section>
 <h2>Vorschau</h2>
-<div id="panel"><img alt="World of Minecraft" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
+<div id="panel"><img alt="World of Minecraft: Battle of Steve" src="data:image/png;base64,LOGO64"><div id="copy"><div id="first"></div><div id="second"></div><div id="third"></div></div></div>
 <div class="ink" role="group" aria-labelledby="inkLabel">
 <div class="row"><strong id="inkLabel">Wortfarbe</strong><button id="clearInk" disabled>Zeilenfarbe übernehmen</button></div>
 <p id="chosen" aria-live="polite"></p>
@@ -58,7 +58,7 @@ article>*{min-width:0}#copy #second,#copy #third{white-space:pre}
 <input id="hex" maxlength="7" placeholder="#FFCB61" aria-label="Wortfarbe als Hexwert" spellcheck="false" autocomplete="off" disabled></div>
 </div>
 <p id="msg" aria-live="polite"></p>
-<p>Die Breitenprüfung berücksichtigt die Standardschrift und die Runefall-Schrift von Java 26.3. Das Schriftbild der Vorschau ist angenähert.</p>
+<p>Die Breitenprüfung berücksichtigt die Standardschrift und die Schrift des Pakets für Java 26.3. Das Schriftbild der Vorschau ist angenähert.</p>
 <hr><h2>Pack speichern</h2>
 <label for="file">Vorhandenes Ressourcenpaket wählen</label><input id="file" type="file" accept=".zip,application/zip">
 <p>Die ZIP bleibt auf deinem Gerät. Beim Export entsteht eine neue Datei mit deiner Beschreibung. Die Originaldatei bleibt erhalten.</p>
@@ -73,7 +73,9 @@ const presets=/*PRESETS*/
 const lines=['line2','line3'],baseColors=['gold','teal']
 const token=/\{(name|mc|version|size)\}/g
 function presetLine(parts,d,oldParts=[],oldColors=[]){
- const chunks=parts.map(([text])=>text.replace(token,(_,key)=>d[key]))
+ const [main,...rest]=d.name.split(':')
+ const values={...d,head:main.trim()+(rest.length?':':''),subtitle:rest.join(':').trim()||'Battle of Steve'}
+ const chunks=parts.map(([text])=>text.replace(/\{(name|head|subtitle|mc|version|size)\}/g,(_,key)=>values[key]))
  let offset=0
  const colors=chunks.flatMap((chunk,i)=>{
   const prev=oldParts[i],start=offset
@@ -86,7 +88,7 @@ function presetLine(parts,d,oldParts=[],oldColors=[]){
  })
  return {chunks,colors,text:chunks.join('')}
 }
-function fileTitle(d){return [d.name,d.mc,d.size,d.version].join('-')+'.zip'}
+function fileTitle(d){return [d.name.replace(/\s*:\s*/g,' - '),d.mc,d.size,d.version].join('-')+'.zip'}
 function rangeOf(text,start,end){
  if(start===end)return null
  for(const m of text.matchAll(token)){
@@ -133,18 +135,18 @@ function formatLine(text,colors,base,d){
  return {words,runs,text:runs.map(p=>p.text).join('')}
 }
 let last=$('line2'),ready=false,working=false
-let chosen=null,inks=[],previous=[],headerChunks=null
-for(const [,subtitle] of presets)$('preset').add(new Option(subtitle[0][0]))
+let chosen=null,inks=[],previous=[],linkedChunks=[],activePreset=0
+for(const [,subtitle] of presets)$('preset').add(new Option(presetLine(subtitle,defaults).chunks[0]))
 $('preset').add(new Option('Eigener Text'))
 function setLine(i,line){
  $(lines[i]).value=previous[i]=line.text
  inks[i]=line.colors
- if(!i)headerChunks=line.chunks
+ linkedChunks[i]=line.chunks
 }
 function edited(i,anchor){
  const text=$(lines[i]).value
  inks[i]=editInk(previous[i],text,inks[i],anchor)
- if(!i)headerChunks=null
+ linkedChunks[i]=null
  previous[i]=text;chosen=null;$('preset').selectedIndex=presets.length
 }
 for(const [i,name] of lines.entries()){
@@ -258,7 +260,7 @@ function update(){
   if(i){let info=$('width'+(i+1));info.textContent=w+' / 151 px';info.classList.toggle('err',w>151)}
   if(i&&(!s||w>151))ok=false
  }
- let validName=[d.name,d.version,d.mc].every(v=>v&&!/[\\/:*?"<>|\x00-\x1f]/.test(v))
+ let validName=[d.name.replaceAll(':',''),d.version,d.mc].every(v=>v.trim()&&!/[\\/:*?"<>|\x00-\x1f]/.test(v))
  ready=ok&&validName
  const longTitle=width(title)>151
  $('msg').className=!ready?'err':longTitle?'warn':''
@@ -272,15 +274,18 @@ function update(){
 }
 function applyPreset(i){
  if(!presets[i])return
- $('preset').selectedIndex=i;chosen=null
+ activePreset=i;$('preset').selectedIndex=i;chosen=null
  const d=fields()
  presets[i].forEach((parts,n)=>setLine(n,presetLine(parts,d)))
  update()
 }
 for(const key of ['name','mc'])$(key).oninput=()=>{
- if(!headerChunks)return
- if(chosen?.i===0)chosen=null
- setLine(0,presetLine(presets[0][0],fields(),headerChunks,inks[0]))
+ const d=fields()
+ presets[activePreset].forEach((parts,i)=>{
+  if(!linkedChunks[i])return
+  if(chosen?.i===i)chosen=null
+  setLine(i,presetLine(parts,d,linkedChunks[i],inks[i]))
+ })
 }
 $('preset').onchange=()=>applyPreset($('preset').selectedIndex)
 $('roll').onclick=()=>applyPreset(($('preset').selectedIndex+1+Math.floor(Math.random()*(presets.length-1)))%presets.length)

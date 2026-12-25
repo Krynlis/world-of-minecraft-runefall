@@ -80,6 +80,6 @@ class Vista extends Regalia {
  g.drawImage(cut(tex("gui/title/minecraft"),0,0,1024,154),286,42,1228,185,null);
  center(g,"E C H O E S   O F   T H E   O V E R W O R L D",serif(36),900,270,823,col(0xfde5ac));
  for(int x:new int[]{381,1419}){line(g,x-68,256,x+68,256,2,0xd3984b);facet(g,x-19,241,38,30,0xf2c078);facet(g,x-11,246,22,20,0x4bddf4);}
- beltPreview();outline();g.dispose();write("../outputs/Echoes of the Overworld - Vorschau",scene);write("./preview",resize(scene,1080,834));}
+ beltPreview();outline();g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Basis - Vorschau",scene);write("./preview",resize(scene,1080,834));}
  public static void main(String[] args)throws Exception {init();show();}
 }

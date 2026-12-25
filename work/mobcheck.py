@@ -18,7 +18,7 @@ def frac(a,uv):
 def check(n):
  before=not n
  faces={s.split('\t')[1] for s in Path('rev6/faces.tsv').read_text().splitlines()}
- z=ZipFile('github-pre5/Runefall-26.3-512x.zip' if before else f'../outputs/World of Minecraft - Runefall - {n}x.zip')
+ z=ZipFile('github-pre5/Runefall-26.3-512x.zip' if before else f'../outputs/World of Minecraft - Battle of Steve - {n}x.zip')
  rows=set();out={};comp=Counter();total=0
  for row in Path('rev6/mobmap.txt').read_text().splitlines():
   k,m,t=row.split('\t');file=p+k+'.png'

@@ -1,4 +1,4 @@
-"""Build the four Runefall pre.6 packages using unmodified pre.5 archives as inputs."""
+"""Build the four World of Minecraft: Battle of Steve pre.6 packages using unmodified pre.5 archives as inputs."""
 from pathlib import Path
 import hashlib,subprocess,sys,struct,json,os
 from zipfile import ZipFile,ZIP_DEFLATED
@@ -23,13 +23,13 @@ def build(n):
  inputs=source(n);root=stage/str(n)
  assert checksum(inputs) in (inputs.parent/'SHA256SUMS').read_text()
  subprocess.run(['java','-Djava.util.concurrent.ForkJoinPool.common.parallelism=4','-Xmx1500m','Scale6',inputs,stage/'master',root,str(n)],check=True)
- result=stage/f'build-{n}.zip';target=out/f'World of Minecraft - Runefall - {n}x.zip'
+ result=stage/f'build-{n}.zip';target=out/f'World of Minecraft - Battle of Steve - {n}x.zip'
  edits={f.relative_to(stage/'master').as_posix():root/f.relative_to(stage/'master') for f in (stage/'master').rglob('*') if f.is_file()}
  with ZipFile(inputs) as old,ZipFile(result,'w',allowZip64=True) as new:
   def read(k):return old.read(k).decode('utf-8-sig')
   def text(k,s):new.writestr(k,s,compress_type=ZIP_DEFLATED)
   data=json.loads(read('pack.mcmeta'))
-  data['pack']['description']['extra'][0]['text']='\nJava 26.3  •  Runefall  •  2.0 pre.6'
+  data['pack']['description']['extra'][0]['text']='\nJava 26.3  •  World of Minecraft: Battle of Steve  •  2.0 pre.6'
   text('pack.mcmeta',json.dumps(data,ensure_ascii=False))
   notes=read('Liesmich.txt').replace('Version 2.0 pre.5','Version 2.0 pre.6')
   notes=notes.replace('Fünfter Zwischenstand','''Sechster Zwischenstand

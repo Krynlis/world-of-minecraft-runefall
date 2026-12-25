@@ -87,6 +87,6 @@ for k,val in index.items():
   images[t]=base64.b64encode((R/n/'assets/minecraft/textures'/(t+'.png')).read_bytes()).decode()
 html=Path('portraits7.html').read_text(encoding='utf-8-sig')
 html=html.replace('/*RENDER*/',Path('portraits7.js').read_text(encoding='utf-8-sig')).replace('/*MODELS*/',json.dumps(models,separators=(',',':'))).replace('/*SKINS*/',json.dumps(images,separators=(',',':')))
-path=Path('../outputs/Runefall - Tiermodelle.html')
+path=Path('../outputs/World of Minecraft - Battle of Steve - Tiermodelle.html')
 path.write_text(html,encoding='utf-8')
 print(path,len(models),len(images),len(html))

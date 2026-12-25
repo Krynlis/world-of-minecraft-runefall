@@ -4,7 +4,7 @@ import java.nio.file.*;
 import java.util.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
-/** Runefall gravel. Synthesize a periodic material with matching samples at every block boundary.
+/** World of Minecraft: Battle of Steve gravel. Synthesize a periodic material with matching samples at every block boundary.
  *  Coordinates refer to the material field, independent of the selected atlas resolution. */
 public class Ballast {
  static final int N=1024,R=61,A=80,B=512,C=N-A;

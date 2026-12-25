@@ -40,7 +40,7 @@ def asset(j,k):
 data=dict(cards=cards,atlas=[asset(j,k) for j,k in enumerate(names)],gravel=[])
 src=zipfile.ZipFile('github-pre9/Runefall-26.3-128x.zip')
 for n in sizes:
- with zipfile.ZipFile(out/f'Kiesvorschau/Runefall-Kies-26.3-{n}x.zip') as z:
+ with zipfile.ZipFile(out/f'Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-{n}x.zip') as z:
   assert len(z.namelist())==4739
   if n==256:
    with zipfile.ZipFile('github-pre9/Runefall-26.3-256x.zip') as old:
@@ -53,6 +53,6 @@ for j in big:
  if k.startswith(('block/','item/','gui/sprites/','particle/','entity/','painting/')):
   data['atlas'][j][1]=png(src.read('assets/minecraft/textures/'+k))
 template=Path('review10.html').read_text(encoding='utf-8')
-f=out/'Runefall - Pruefliste pre.10.html'
+f=out/'World of Minecraft - Battle of Steve - Pruefliste pre.10.html'
 f.write_text(template.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))),encoding='utf-8')
 print(f,len(cards),len(names),len(big),f.stat().st_size)

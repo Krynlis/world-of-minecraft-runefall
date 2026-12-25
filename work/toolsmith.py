@@ -1,4 +1,4 @@
-"""Runefall 26.3. Sculpted in-hand meshes and independent view/state routing."""
+"""World of Minecraft: Battle of Steve 26.3. Sculpted in-hand meshes and independent view/state routing."""
 from pathlib import Path
 from math import hypot, degrees, atan2, cos, sin, pi
 import json

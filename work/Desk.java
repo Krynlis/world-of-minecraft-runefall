@@ -7,7 +7,7 @@ import java.io.*;
 import java.util.zip.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
-/** Standalone layout proof. Uses Runefall art and sample inventory entries. */
+/** Standalone layout proof. Uses World of Minecraft: Battle of Steve art and sample inventory entries. */
 class Desk extends Vellum {
  static Graphics2D g;
  static BufferedImage art(String k)throws Exception{
@@ -30,8 +30,8 @@ class Desk extends Vellum {
  static void sheet8()throws Exception{
     var im=img(1400,112+7*286);g=ctx(im);
     box(g,0,0,1400,im.getHeight(),grad(0,im.getHeight(),0x231b23,0x151720));int i=0;
-    text8("RUNEFALL     /     Pergament",34,49,26,0xf2d295);
-    rule(g,485,41,869);
+    text8("World of Minecraft: Battle of Steve     /     Pergament",34,49,26,0xf2d295);
+    rule(g,855,41,499);
     String[] labels=("Amboss|Leuchtfeuer|Schmelzofen|Braustand|Kartentisch|Werker|Werkbank|Kreativ · Inventar|Kreativ · Suche|Kreativ · Gegenstände|Werfer|Zaubertisch|Ofen|Spielmodus|Truhe|Schleifstein|Trichter|Pferd|Inventar|Webstuhl|Nautilus|Shulkerkiste|Schmiedetisch|Räucherofen|Steinsäge|Handel|Rezeptbuch|Fortschritte").split("[|]");
     var panels=new ArrayList<>(changed.keySet().stream().filter(k->k.startsWith("gui/container/")).toList());
     panels.add("gui/recipe_book");panels.add("gui/advancements/window");
@@ -47,14 +47,14 @@ class Desk extends Vellum {
       text8(labels[i],mid-g.getFontMetrics().stringWidth(labels[i])/2,line+249,17,0xeed394);
       i++;
     }
-    g.dispose();write("../outputs/Runefall - Menues",im);
+    g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Menues",im);
  }
  static void showcase()throws Exception{
     var im=img(1160,796);g=ctx(im);
     box(g,0,0,1160,796,grad(0,796,0x231b23,0x11151c,0x201820));
-    text8("RUNEFALL",38,55,26,0xf2d295);
+    text8("World of Minecraft: Battle of Steve",38,55,26,0xf2d295);
     text8("Pergament",949,55,26,0xf2d295);
-    rule(g,235,45,685);
+    rule(g,650,45,270);
     String[] belt={"iron_sword","diamond_pickaxe","iron_axe","iron_shovel","bread","apple","bucket","torch","book"};
     for(int i=0;i<2;i++){
       g.translate(36+560*i,89);
@@ -82,7 +82,7 @@ class Desk extends Vellum {
     for(int j=0;j<9;j++)if(!belt[j].equals("torch"))icon(belt[j],228+80*j,673,64);
     sample(S+"hud/experience_bar_background",216,629,728,20);
     g.setClip(216,629,441,20);sample(S+"hud/experience_bar_progress",216,629,728,20);g.setClip(null);
-    g.dispose();write("../outputs/Runefall - Pergament",im);
+    g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Pergament",im);
  }
  public static void main(String[] args)throws Exception{
     init(args);

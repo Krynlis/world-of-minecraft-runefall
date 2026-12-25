@@ -14,7 +14,7 @@ import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 class Check {
  public static void main(String[] args) throws Exception {
  net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();
- Path file=Path.of("../outputs/World of Minecraft - Echoes of the Overworld.zip");
+ Path file=Path.of("../outputs/World of Minecraft - Battle of Steve - Basis.zip");
  PackType type=PackType.CLIENT_RESOURCES;
  Pack pack=Pack.readMetaAndCreate(new PackLocationInfo("file/"+file.getFileName(),Component.literal(file.getFileName().toString()),PackSource.DEFAULT,Optional.empty()),new FilePackResources.FileResourcesSupplier(file),type,new PackSelectionConfig(false,Pack.Position.TOP,false));
  System.out.println("Minecraft Java 26.3: "+pack.getDescription().getString()+" / "+pack.getCompatibility());

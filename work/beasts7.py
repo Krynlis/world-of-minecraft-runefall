@@ -1,4 +1,4 @@
-"""Build the four Runefall pre.7 resource packs using a local Java 26.3 installation."""
+"""Build the four World of Minecraft: Battle of Steve pre.7 resource packs using a local Java 26.3 installation."""
 from pathlib import Path
 import hashlib,json,os,sys,subprocess
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
@@ -36,7 +36,7 @@ def generate():
  for n in sizes:java('Coats',source(n),stage/n)
  run(sys.executable,'check7.py',*sizes)
 def build(n,index,models,table):
- dest=out/f'World of Minecraft - Runefall - {n}x.zip'
+ dest=out/f'World of Minecraft - Battle of Steve - {n}x.zip'
  part=stage/f'pack-{n}.zip'
  changes={f'assets/minecraft/textures/{t}.png':(stage/n/f'assets/minecraft/textures/{t}.png') for v in index.values() for t in v['skins']}
  assert len(changes)==244
@@ -45,7 +45,7 @@ def build(n,index,models,table):
   cfg['pack']['description']['extra'][0]['text']='\nJava 26.3  •  Tiermodelle mit EMF  •  2.0 pre.7'
   txt=z.read('Liesmich.txt').decode().replace('Version 2.0 pre.6','Version 2.0 pre.7')
   txt=txt.replace('Eine Installation der ersten Ausgabe, Mods oder Shader sind nicht erforderlich.',
-   'Für die neuen Tiermodelle brauchst du Entity Model Features (EMF) und\nEntity Texture Features (ETF). Ohne diese Mods bleiben die Standardmodelle\nmit den Runefall-Texturen sichtbar. Shader sind optional.')
+   'Für die neuen Tiermodelle brauchst du Entity Model Features (EMF) und\nEntity Texture Features (ETF). Ohne diese Mods bleiben die Standardmodelle\nmit den Texturen des Pakets sichtbar. Shader sind optional.')
   txt=txt.replace('Sechster Zwischenstand','''Siebter Zwischenstand
 Die Tiere erhalten neue 3D-Formen. Kuh, Mooshroom, Schwein, Katze,
 Ozelot, Panda und Eisbär haben neu modellierte Köpfe. Viele weitere

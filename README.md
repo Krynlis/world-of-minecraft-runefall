@@ -1,22 +1,28 @@
 <p align="center">
-  <img src="work/build/pack.png" width="144" alt="Wappen von Runefall">
+  <img src="work/build/pack.png" width="144" alt="Wappen von World of Minecraft: Battle of Steve">
 </p>
 
-# World of Minecraft
+# World of Minecraft: Battle of Steve
 
-Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3**. World of Minecraft verbindet bemalte Oberflächen, Leder und Metallbeschläge mit farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
+Ein Fantasy-Ressourcenpaket für **Minecraft Java Edition 26.3** mit bemalten Oberflächen, Leder, Metallbeschlägen, farbigen Edelsteinen, einer eigenen Benutzeroberfläche und hochaufgelöster Serifenschrift.
 
-## Battle of Steve – lokale Vorschau auf pre.10
+## [Download für pre.10](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/tag/v2.0.0-pre.10)
+
+[64×](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/download/v2.0.0-pre.10/World-of-Minecraft-Battle-of-Steve-26.3-64x-pre10.zip) · [128×](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/download/v2.0.0-pre.10/World-of-Minecraft-Battle-of-Steve-26.3-128x-pre10.zip) · [256×](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/download/v2.0.0-pre.10/World-of-Minecraft-Battle-of-Steve-26.3-256x-pre10.zip) · [512×](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/download/v2.0.0-pre.10/World-of-Minecraft-Battle-of-Steve-26.3-512x-pre10.zip) · [Gemäldegalerie](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/download/v2.0.0-pre.10/Battle-of-Steve-Galerie.html)
+
+Wähle eine Auflösung und lege die ZIP ungeöffnet in den Ordner `resourcepacks`. Aktiviere sie unter **Optionen → Ressourcenpakete**. Für zusätzliche Mobmodelle und Animationen brauchst du **Entity Model Features (EMF)** und **Entity Texture Features (ETF)**.
+
+### Paketname und Generator
 
 Der Generator und die vier ZIPs verwenden ab pre.10 dasselbe Schema. Die erste Zeile ist der Dateiname im Format `Name-MCVersion-Auflösung-TexturepackVersion.zip`. Minecraft kann ihn in der Liste mit „…“ abkürzen. Die zwei Beschreibungszeilen in `pack.mcmeta` bleiben davon unabhängig.
 
 ```text
-World of Minecraft-26.3-512x-pre10.zip
-World of Minecraft - 26.3
+World of Minecraft - Battle of Steve-26.3-512x-pre10.zip
+26.3 - World of Minecraft:
 Battle of Steve - By Krynlis
 ```
 
-Der Name ist goldfarben, die Minecraft-Version rot, der Untertitel mintgrün und die Autorenangabe rosa. Die beiden Trennstriche sind weiß. **Zurücksetzen** stellt die Vorlage mit diesen Farben wieder her.
+In Dateinamen ersetzt ein Bindestrich den Doppelpunkt. Die ZIPs auf GitHub verwenden auch für Leerzeichen Bindestriche. Die Minecraft-Version ist rot, der Haupttitel goldfarben, der Untertitel mintgrün und die Autorenangabe rosa. Die beiden Trennstriche sind weiß. **Zurücksetzen** stellt die Vorlage mit diesen Farben wieder her.
 
 Am Komparator kennzeichnen `=` und `−` den Vergleichs- und den Subtraktionsmodus. Beim Verstärker zeigen Striche die Verzögerung von einem bis vier Ticks an. Ein Querriegel markiert die Sperre. Auch Hebel, Redstone-Fackel und Stolperdrahthaken haben neue Modelle. Die Redstone-Modelle funktionieren ohne Mods.
 
@@ -59,13 +65,13 @@ Zombies bekommen neu modellierte Orkköpfe mit Hauern und kräftigen Brauen. Die
 
 Der Amboss hat ein zulaufendes Horn, eine Stahlbahn und drei Formen mit unterschiedlichen Schäden an den Kanten. Beim Abbau entsteht ein Runensiegel, von dem sich Risse bis zum Blockrand ausbreiten. Alle zehn Stufen sind in Grautönen gezeichnet. Der Block bestimmt die sichtbare Farbe. Amboss und Runensiegel funktionieren ohne Mods.
 
-Für den Bau unter Windows werden JDK 25, Python 3.12 mit Pillow, Node.js, die lokale Installation von Minecraft Java 26.3 mit Fabric, EMF und ETF sowie die vier pre.8-Archive und die zugehörige `SHA256SUMS` in `work/github-pre8/` benötigt. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`.
+Für den Bau unter Windows werden JDK 25, Python 3.12 mit Pillow, Node.js, die lokale Installation von Minecraft Java 26.3 mit Fabric, EMF und ETF sowie die vier pre.8-Archive und die zugehörige `SHA256SUMS` in `work/github-pre8/` benötigt. Verwende die ursprünglichen Archivnamen.
 
 ```sh
-python work/runefall9.py
+python work/battle9.py
 ```
 
-In `outputs/` entstehen die vier Pakete und die drehbare Vorschau `Runefall - Schmiede und Mobs.html`. Sie zeigt die neuen Teile in Ruhestellung. Rüstungen, Berufskleidung und Animationen können die Ansicht im Spiel verändern.
+In `outputs/` entstehen die vier Pakete und die drehbare Vorschau `World of Minecraft - Battle of Steve - Schmiede und Mobs.html`. Sie zeigt die neuen Teile in Ruhestellung. Rüstungen, Berufskleidung und Animationen können die Ansicht im Spiel verändern.
 
 ## Pergament in pre.8
 
@@ -73,7 +79,7 @@ Das Pergament des Rezeptbuchs bildet den Hintergrund aller 26 Inventar- und Werk
 
 Jede Auflösung enthält die Tiermodelle aus pre.7. Für diese Modelle müssen EMF und ETF installiert sein. Die Benutzeroberfläche funktioniert auch ohne Mods. Die Datei `HUD.tsv` in jedem ZIP listet die 198 aktualisierten GUI-Texturen auf.
 
-Für den Bau mit JDK 25 und Python 3.12 mit Pillow werden die vier vollständigen pre.7-Archive und ihre Prüfsummen in `work/github-pre7/` benötigt. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`. Der Befehl erzeugt die vier eigenständigen ZIPs, eine Übersicht der Menüs und eine Vorschau mit Beispielinventar. Die Auflösungsangabe bezieht sich auf die Welttexturen. GUI-Sprites behalten in allen Ausgaben dieselben Pixelmaße.
+Für den Bau mit JDK 25 und Python 3.12 mit Pillow werden die vier vollständigen pre.7-Archive und ihre Prüfsummen in `work/github-pre7/` benötigt. Verwende die ursprünglichen Archivnamen. Der Befehl erzeugt die vier eigenständigen ZIPs, eine Übersicht der Menüs und eine Vorschau mit Beispielinventar. Die Auflösungsangabe bezieht sich auf die Welttexturen. GUI-Sprites behalten in allen Ausgaben dieselben Pixelmaße.
 
 ```sh
 python work/parchment8.py
@@ -81,11 +87,11 @@ python work/parchment8.py
 
 ## Tiermodelle in pre.7
 
-Für die zusätzlichen 3D-Modelle werden **Entity Model Features** und **Entity Texture Features** benötigt. Ohne diese Mods verwendet Minecraft seine Standardgeometrie mit Runefall-Texturen. Die vier Ausgaben enthalten dieselben Modelle. Die Tabelle `Tiermodelle.tsv` in jedem Paket ordnet 97 Modellvarianten den verwendeten JEM-Dateien, Gelenken und 244 Grundtexturen zu.
+Für die zusätzlichen 3D-Modelle werden **Entity Model Features** und **Entity Texture Features** benötigt. Ohne diese Mods verwendet Minecraft seine Standardgeometrie mit den Texturen des Pakets. Die vier Ausgaben enthalten dieselben Modelle. Die Tabelle `Tiermodelle.tsv` in jedem Paket ordnet 97 Modellvarianten den verwendeten JEM-Dateien, Gelenken und 244 Grundtexturen zu.
 
 Kühe, Mooshrooms, Schweine, Katzen, Ozelots, Pandas und Eisbären bekommen neu modellierte Köpfe. Bei den anderen Tieren folgen die neuen Teile den vorhandenen Gelenken. Das gilt etwa für die Flossen der Fische und den Panzer des eingerollten Gürteltiers. Die Offline-Vorschau zeigt die tatsächlichen neuen Teile einzeln. Eine graublaue Hilfsform deutet bei Ergänzungen die Befestigung an.
 
-Die Programme verwenden JDK 25, Python 3.12 mit Pillow, die lokale Installation von Minecraft Java 26.3 unter Windows, Fabric Loader, EMF 3.3.17 und ETF 7.2.11. Für den Bau werden die vier pre.6-Archive im Verzeichnis `work/github-pre6/` mit `SHA256SUMS` und dem Namensschema `Runefall-26.3-512x.zip` erwartet.
+Die Programme verwenden JDK 25, Python 3.12 mit Pillow, die lokale Installation von Minecraft Java 26.3 unter Windows, Fabric Loader, EMF 3.3.17 und ETF 7.2.11. Für den Bau werden die vier pre.6-Archive im Verzeichnis `work/github-pre6/` mit `SHA256SUMS` und den ursprünglichen Archivnamen erwartet.
 
 ```sh
 python work/beasts7.py
@@ -98,7 +104,7 @@ Der Test prüft die Geometrie in Ruhestellung, die UV-Flächen, die vorbereitete
 
 Die vier Ausgaben enthalten die Überarbeitungen der 30 Prüfpunkte und acht weitere Anpassungen. Vier kleine Goldecken markieren das Fach unter dem Mauszeiger. Das Schaf hat eine separate, färbbare Wollschicht. Die Vorschau zeigt Veränderungen an den Grundtexturen von 311 Mobvarianten. Modellteile wie Schnauzen, Augen und Rüstung können sich darüberlegen.
 
-Für den Bau unter Windows werden JDK 25, Python mit Pillow, die lokale Java Edition 26.3 und die Schriften für die ergänzten Runen benötigt. Die vier gesicherten pre.5-Pakete liegen mit ihren Prüfsummen in `work/github-pre5/`. Die Dateinamen folgen dem Muster `Runefall-26.3-512x.zip`. Die Programme verarbeiten eigene Grafiken. Der Mobtest vergleicht die Deckung der Modellflächen mit dem lokalen Client.
+Für den Bau unter Windows werden JDK 25, Python mit Pillow, die lokale Java Edition 26.3 und die Schriften für die ergänzten Runen benötigt. Die vier gesicherten pre.5-Pakete liegen mit ihren Prüfsummen in `work/github-pre5/`. Verwende die ursprünglichen Archivnamen. Die Programme verarbeiten eigene Grafiken. Der Mobtest vergleicht die Deckung der Modellflächen mit dem lokalen Client.
 
 ```sh
 python work/renew.py
@@ -115,27 +121,27 @@ In jedem ZIP ordnet `Aenderungen.tsv` die überarbeiteten Dateien den 38 Einträ
 
 Die Truhen erhalten ruhigere Oberflächen und einen gemeinsamen Rand an Deckel und Unterteil. Die Weihnachtsausführung hat tannengrüne Flächen, rote Bänder und einen Messingverschluss. Bei Shulkerkisten ergänzen sich die Aussparungen der beiden Hälften. Die 16 Sitzkissen haben einen eigenen Bezug mit umlaufender Naht und passende Symbole. Alle 16 Bettfarben erhalten helle Leinenkissen.
 
-Für den Bau mit JDK 25 und Python 3.12 werden die ZIPs von [pre.4](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.4) benötigt.
+Für den Bau mit JDK 25 und Python 3.12 werden die ZIPs von [pre.4](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/tag/v2.0.0-pre.4) benötigt.
 
 ```sh
-gh release download v2.0.0-pre.4 --repo Krynlis/world-of-minecraft-runefall --pattern "Runefall-26.3-*.zip" --dir work/github-pre4
+gh release download v2.0.0-pre.4 --repo Krynlis/world-of-minecraft-battle-of-steve --pattern "*-26.3-*.zip" --dir work/github-pre4
 python work/arsenal.py
 ```
 
-In `outputs/` entstehen vier eigenständige Pakete und die drehbare Offline-Vorschau `Runefall - Atelier.html`. Sie nutzt die Handmodelle aus dem Paket. Die Möbel zeigt sie vereinfacht im geschlossenen Zustand mit eigener Beleuchtung. Für jede Auflösung prüft `CheckSeams.java` die Übergänge an Truhen, die Deckkraft der Shulkerflächen und die Transparenz der Kissen-Symbole. Das Programm erwartet die Pfade der fertigen ZIPs als Argumente. Der optionale Test `ModelCheck.java` benötigt die lokalen Bibliotheken der Java Edition 26.3 und das Verzeichnis mit den generierten Modelldaten.
+In `outputs/` entstehen vier eigenständige Pakete und die drehbare Offline-Vorschau `World of Minecraft - Battle of Steve - Atelier.html`. Sie nutzt die Handmodelle aus dem Paket. Die Möbel zeigt sie vereinfacht im geschlossenen Zustand mit eigener Beleuchtung. Für jede Auflösung prüft `CheckSeams.java` die Übergänge an Truhen, die Deckkraft der Shulkerflächen und die Transparenz der Kissen-Symbole. Das Programm erwartet die Pfade der fertigen ZIPs als Argumente. Der optionale Test `ModelCheck.java` benötigt die lokalen Bibliotheken der Java Edition 26.3 und das Verzeichnis mit den generierten Modelldaten.
 
 ## Materialabgleich und Spitzhacken in pre.4
 
 62 Blocktexturen sind an ihre jeweilige Materialfamilie angeglichen. Die Gravuren erhalten Farbe und Struktur des Baustoffs. Die [Änderungsliste](work/adjustments.tsv) nennt für jede geänderte Textur das Referenzmaterial. Alle sieben Spitzhacken werden aus einer 1.254 × 1.254 Pixel großen Vorlage berechnet. In der Ego-Perspektive entfällt die Extrusion der Pixelkanten.
 
-Zum Erstellen der vier Pakete mit JDK 25 und Python 3.12 dienen die vier ZIPs von [pre.3](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.3) als Ausgangspunkt.
+Zum Erstellen der vier Pakete mit JDK 25 und Python 3.12 dienen die vier ZIPs von [pre.3](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/tag/v2.0.0-pre.3) als Ausgangspunkt.
 
 ```sh
-gh release download v2.0.0-pre.3 --repo Krynlis/world-of-minecraft-runefall --pattern "Runefall-26.3-*.zip" --dir work/github-pre3
+gh release download v2.0.0-pre.3 --repo Krynlis/world-of-minecraft-battle-of-steve --pattern "*-26.3-*.zip" --dir work/github-pre3
 python work/refine.py
 ```
 
-Die erzeugten ZIPs in `outputs/` ersetzen gleichnamige Ausgaben. Für die Blockübersicht erst `BlockSurvey.java` im Ordner `work/` kompilieren, dann für den 128×-Stand `java BlockSurvey survey-pre4 "../outputs/World of Minecraft - Runefall - 128x.zip"` und `python comparison.py` ausführen.
+Die erzeugten ZIPs in `outputs/` ersetzen gleichnamige Ausgaben. Für die Blockübersicht erst `BlockSurvey.java` im Ordner `work/` kompilieren, dann für den 128×-Stand `java BlockSurvey survey-pre4 "../outputs/World of Minecraft - Battle of Steve - 128x.zip"` und `python comparison.py` ausführen.
 
 ## Neue Gestaltung im dritten Zwischenstand
 
@@ -153,9 +159,9 @@ Die Hungeranzeige zeigt Brotlaibe. Beim Hunger-Effekt färben sie sich olivgrün
 
 ## Downloads
 
-Der [erste öffentliche Zwischenstand](https://github.com/Krynlis/world-of-minecraft-runefall/releases/tag/v2.0.0-pre.1) ist die Basis für die neuere Gestaltung in diesem Quellcode. Die dort abgelegten ZIPs zeigen noch das ursprüngliche HUD.
+Der [erste öffentliche Zwischenstand](https://github.com/Krynlis/world-of-minecraft-battle-of-steve/releases/tag/v2.0.0-pre.1) ist die Basis für die neuere Gestaltung in diesem Quellcode. Die dort abgelegten ZIPs zeigen noch das ursprüngliche HUD.
 
-Wähle die ZIP einer Auflösung, lege sie ungeöffnet in `resourcepacks` und aktiviere sie unter **Optionen → Ressourcenpakete**. Deaktiviere andere Ausgaben von Runefall. Die automatisch erzeugten Quellcode-Archive sind für die Entwicklung gedacht.
+Wähle die ZIP einer Auflösung, lege sie ungeöffnet in `resourcepacks` und aktiviere sie unter **Optionen → Ressourcenpakete**. Deaktiviere andere Ausgaben des Pakets. Die automatisch erzeugten Quellcode-Archive sind für die Entwicklung gedacht.
 
 | Variante | Einsatz |
 | --- | --- |
@@ -180,16 +186,16 @@ Für ausgewählte Mobs sind zusätzliche Leuchttexturen mit [Entity Texture Feat
 
 - `work/` enthält die Java2D-Generatoren, Bildvorlagen, Hilfsskripte und Gestaltungsnotizen. Die Bildvorlagen entstanden mit Unterstützung von OpenAI-Bildgenerierung.
 - `index.tsv`, `layout.tsv` und `cells_*.txt` enthalten die Grundlagen für Pfade, Modellflächen und Schriftbelegungen.
-- `Scale.java` erzeugt die Auflösungen. `Runefall.java`, `Books.java` und `Glow.java` gestalten Schrift, Buchvarianten und Leuchteffekte.
-- `assemble.py` erstellt die Zwischenpakete unter dem früheren Arbeitstitel. `release.py` setzt die fertigen Runefall-Pakete zusammen.
-- `SHA256SUMS` gehört zu den vier Release-Dateien des jeweiligen Stands.
+- `Scale.java` erzeugt die Auflösungen. `BattleOfSteve.java`, `Books.java` und `Glow.java` gestalten Schrift, Buchvarianten und Leuchteffekte.
+- `assemble.py` erstellt die Zwischenpakete mit dem Zusatz „Basis“. `release.py` setzt die fertigen Pakete zusammen.
+- `SHA256SUMS` enthält die Prüfsummen der umbenannten GitHub-Downloads von pre.10 einschließlich der Galerie.
 
 ### Dritten Zwischenstand aus dem ersten erstellen
 
 Das Update benötigt JDK 25 und Python 3.12 mit Standardbibliothek. Die folgenden Befehle im Projektstamm laden mit der GitHub CLI das 128×-Basispaket herunter und erzeugen die neue ZIP in `outputs/`.
 
 ```sh
-gh release download v2.0.0-pre.1 --repo Krynlis/world-of-minecraft-runefall --pattern Runefall-26.3-128x.zip --dir work/github-release
+gh release download v2.0.0-pre.1 --repo Krynlis/world-of-minecraft-battle-of-steve --pattern "*-26.3-128x.zip" --dir work/github-release
 python work/refresh.py 128
 ```
 

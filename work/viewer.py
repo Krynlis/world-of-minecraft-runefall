@@ -1,4 +1,4 @@
-"""Bundle the actual Runefall models and a small software renderer for offline use."""
+"""Bundle the actual World of Minecraft: Battle of Steve models and a small software renderer for offline use."""
 from pathlib import Path
 import base64, json
 from zipfile import ZipFile
@@ -98,4 +98,4 @@ def build(root,src,out):
     template=(HERE/'atelier.html').read_text(encoding='utf-8-sig')
     out.write_text(template.replace('/*DATA*/null',json.dumps(obj,ensure_ascii=False,separators=(',',':'))),encoding='utf-8')
     print(out.name,out.stat().st_size)
-if __name__=='__main__':build(HERE/'rev5',HERE/'github-pre4/Runefall-26.3-256x.zip',HERE.parent/'outputs/Runefall - Atelier.html')
+if __name__=='__main__':build(HERE/'rev5',HERE/'github-pre4/Runefall-26.3-256x.zip',HERE.parent/'outputs/World of Minecraft - Battle of Steve - Atelier.html')

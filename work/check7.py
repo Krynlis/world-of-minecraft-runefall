@@ -1,4 +1,4 @@
-"""Static joint contact and atlas checks for Runefall models."""
+"""Static joint contact and atlas checks for World of Minecraft: Battle of Steve models."""
 from menagerie import *
 from cem import connected
 def atlases(n):

@@ -1,4 +1,4 @@
-"""Build the four standalone Runefall pre.5 packs from pre.4."""
+"""Build the four standalone World of Minecraft: Battle of Steve pre.5 packs from pre.4."""
 import argparse, json, struct, tempfile, subprocess, hashlib
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -14,7 +14,7 @@ def assemble(size,source,root,out):
     expected={'items/':52,'models/item/':64,'textures/block/':33,'textures/entity/':55,'textures/item/':23}
     for path,count in expected.items():
         assert sum(k.startswith('assets/minecraft/'+path) for k in edits)==count,(path,count)
-    filename=f'World of Minecraft - Runefall - {size}x.zip'
+    filename=f'World of Minecraft - Battle of Steve - {size}x.zip'
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         result=Path(tmp)/filename
         with ZipFile(source) as old,ZipFile(result,'w',allowZip64=True) as new:
@@ -81,6 +81,6 @@ def main():
             toolsmith.produce(root/'common')
         checks=[assemble(n,source(n),root,args.out) for n in SIZES]
         (HERE/'checks-pre5.txt').write_text('\n'.join(checks)+'\n',encoding='utf-8')
-        viewer.build(root,source(256),args.out/'Runefall - Atelier.html')
+        viewer.build(root,source(256),args.out/'World of Minecraft - Battle of Steve - Atelier.html')
 
 if __name__=='__main__':main()

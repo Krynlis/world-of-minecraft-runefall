@@ -9,7 +9,7 @@ import javax.imageio.ImageIO;
 import static java.lang.Math.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-/** Original Runefall colours, normalized per creature and age. */
+/** Original World of Minecraft: Battle of Steve colours, normalized per creature and age. */
 class Sculpt extends Coats {
  static int[] materials(String key,String kind,int v){
    String k=kind.replace("_baby","");

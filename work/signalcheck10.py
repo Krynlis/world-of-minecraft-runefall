@@ -20,10 +20,13 @@ for size in (512,256,128,64):
    return im
   desc=json.loads(pack.read('pack.mcmeta'))['pack']['description']
   assert desc==description(size)
-  assert title(size)==f'World of Minecraft-26.3-{size}x-pre10.zip'
-  assert render_lines(desc)==['World of Minecraft - 26.3','Battle of Steve - By Krynlis']
+  assert title(size)==f'World of Minecraft - Battle of Steve-26.3-{size}x-pre10.zip'
+  assert render_lines(desc)==['26.3 - World of Minecraft:','Battle of Steve - By Krynlis']
   assert max(width(s,chars) for s in render_lines(desc))<=151
-  assert pack.read('Liesmich.txt').decode().splitlines()[:2]==render_lines(desc)
+  for k in ('Liesmich.txt','Gestaltung.txt','Zauberfarben.txt'):
+   text=pack.read(k).decode()
+   assert text.startswith('World of Minecraft: Battle of Steve') and 'Runefall' not in text
+  assert pack.read(prefix+'textures/gui/title/edition.png')==Path('rev10/finish',str(size),'gui/title/edition.png').read_bytes()
   count=0
   for k in ('lever','comparator','repeater','redstone_torch','redstone_wall_torch','tripwire_hook','observer'):
    states=json.loads(mc.read(prefix+'blockstates/'+k+'.json'))['variants']
@@ -65,7 +68,9 @@ const body=h.slice(0,h.indexOf('let last='))+h.slice(h.indexOf('function width')
 const {repackage,defaults,width,presets,describe,formatLine,rangeOf,editInk,presetLine,fileTitle,template}=new Function(body)()
 const assert=require('node:assert/strict')
 const d={...defaults,size:'64x'},gold=d.gold,teal=d.teal
-for(const size of [64,128,256,512])assert.equal(fileTitle({...d,size:size+'x'}),'World of Minecraft-26.3-'+size+'x-pre10.zip')
+for(const size of [64,128,256,512])assert.equal(fileTitle({...d,size:size+'x'}),'World of Minecraft - Battle of Steve-26.3-'+size+'x-pre10.zip')
+assert.equal(fileTitle({...d,name:'Test: Titel'}),'Test - Titel-26.3-64x-pre10.zip')
+assert.equal(presetLine(presets[0][1],{...d,name:'Test: Titel'}).text,'Titel - By Krynlis')
 const cards=presets.map(pair=>pair.map((parts,i)=>{
  const {text,colors}=presetLine(parts,d)
  const rendered=formatLine(text,colors,i?teal:gold,d)
@@ -73,18 +78,18 @@ const cards=presets.map(pair=>pair.map((parts,i)=>{
  return rendered
 }))
 for(const [second,third] of cards){
- assert.equal(second.text,'World of Minecraft - 26.3')
+ assert.equal(second.text,'26.3 - World of Minecraft:')
  assert.ok(third.text.endsWith(' - By Krynlis'))
 }
 assert.deepEqual(JSON.parse(new TextDecoder().decode(describe({pack:{}},{formatted:cards[0]}))).pack.description,template.pack.description)
 const head=presetLine(presets[0][0],d)
-head.colors.fill('#123456',0,5)
+head.colors.fill('#123456',head.text.indexOf('World'),head.text.indexOf('World')+5)
 const linked=presetLine(presets[0][0],{...d,mc:'26.3.1'},head.chunks,head.colors)
-assert.equal(linked.text,'World of Minecraft - 26.3.1')
-assert.equal(linked.colors[0],'#123456')
-assert.equal(linked.colors.at(-1),'#ff6464')
-linked.colors.fill('#0fa9bc',linked.text.lastIndexOf(' ')+1)
-assert.equal(presetLine(presets[0][0],d,linked.chunks,linked.colors).colors.at(-1),'#0fa9bc')
+assert.equal(linked.text,'26.3.1 - World of Minecraft:')
+assert.equal(linked.colors[linked.text.indexOf('World')],'#123456')
+assert.equal(linked.colors[0],'#ff6464')
+linked.colors.fill('#0fa9bc',0,linked.text.indexOf(' '))
+assert.equal(presetLine(presets[0][0],d,linked.chunks,linked.colors).colors[0],'#0fa9bc')
 const line='  Stein und Stein  ',a=Array(line.length).fill(null),blue='#66adff',rose='#cb4579'
 const range=rangeOf(line,11,18)
 assert.deepEqual(range,{start:12,end:17})

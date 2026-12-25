@@ -21,7 +21,7 @@ public class Verify{
  public static void main(String[] args)throws Exception{
  net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();
  for(int size:new int[]{64,128,256,512}){
- Path path=Path.of("../outputs/World of Minecraft - Echoes of the Overworld - "+size+"x.zip");
+ Path path=Path.of("../outputs/World of Minecraft - Battle of Steve - Basis - "+size+"x.zip");
  if(!Files.exists(path)){System.out.println("Missing archive "+size);continue;}
  PackType type=PackType.CLIENT_RESOURCES;
  Pack pack=Pack.readMetaAndCreate(new PackLocationInfo("file/"+path.getFileName(),Component.literal(path.getFileName().toString()),PackSource.DEFAULT,Optional.empty()),new FilePackResources.FileResourcesSupplier(path),type,new PackSelectionConfig(false,Pack.Position.TOP,false));

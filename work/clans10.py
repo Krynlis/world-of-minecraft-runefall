@@ -1,4 +1,4 @@
-"""Runefall. Custom dwarves and the border clans. Coordinates relative to the 26.3 bind pose."""
+"""World of Minecraft: Battle of Steve. Custom dwarves and the border clans. Coordinates relative to the 26.3 bind pose."""
 from legion import *
 from cem import directions
 import menagerie as wild

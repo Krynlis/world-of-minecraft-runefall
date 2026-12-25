@@ -10,7 +10,7 @@ import static java.lang.Math.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-/** Runefall material palette for the additional 3D surfaces. */
+/** World of Minecraft: Battle of Steve material palette for the additional 3D surfaces. */
 class Coats extends Faces {
  static int[] palette(String t, String k, int v){
     String name=t.substring(t.lastIndexOf('/')+1).replace("_baby","");

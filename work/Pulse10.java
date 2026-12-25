@@ -6,7 +6,7 @@ import java.nio.file.*;
 import java.util.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
-/** Runefall signal plates. All paths use block coordinates, +v towards the input. */
+/** World of Minecraft: Battle of Steve signal plates. All paths use block coordinates, +v towards the input. */
 class Pulse10 extends Base {
  static final int ink=0x251d21,iron=0x48515d,brass=0xb17b43,glint=0xf2c681,coal=0x30333e,
  maroon=0x69232a,ruby=0xec3926;

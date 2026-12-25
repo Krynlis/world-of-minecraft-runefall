@@ -32,7 +32,7 @@ public static void main(String[] args)throws Exception{
   if(!text.isEmpty())colors.add(String.format("#%06x",style.getColor().getValue()&0xffffff)+text);
   return Optional.empty();
  },Style.EMPTY);
- if(!colors.equals(List.of("#ffcb61World of Minecraft","#ffffff - ","#ff646426.3","#95b9ac\nBattle of Steve","#ffffff - ","#ff94ceBy Krynlis")))throw new AssertionError(colors);
+ if(!colors.equals(List.of("#ff646426.3","#ffffff - ","#ffcb61World of Minecraft:","#95b9ac\nBattle of Steve","#ffffff - ","#ff94ceBy Krynlis")))throw new AssertionError(colors);
  System.out.println("Pack description OK: "+colors);
  int[] count=new int[5];
  try(var zip=new ZipFile(path.toFile())){

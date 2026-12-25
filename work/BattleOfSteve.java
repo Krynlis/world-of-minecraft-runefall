@@ -7,7 +7,7 @@ import java.util.*;
 import static java.lang.Math.*;
 import java.awt.font.*;
 import java.text.Normalizer;
-class Runefall extends Base {
+class BattleOfSteve extends Base {
  static Font roman=new Font("Palatino Linotype",Font.BOLD,116);
  static final FontRenderContext frc=new FontRenderContext(null,true,true);
  static Shape poly2(double... v){Path2D p=new Path2D.Double();p.moveTo(v[0],v[1]);for(int i=2;i<v.length;i+=2)p.lineTo(v[i],v[i+1]);p.closePath();return p;}
@@ -55,15 +55,29 @@ class Runefall extends Base {
  top=min(h-1-b.getMaxY()*sy,max(1-b.getY()*sy,top));
  AffineTransform t=new AffineTransform();t.translate(i*w+1-b.getX()*sx,j*h+top);t.scale(sx,sy);d.setClip(i*w,j*h,w,h);d.fill(t.createTransformedShape(a));}}
  d.dispose();write("scaled/64/font/"+key,o);}
- static void edition()throws Exception{
+ static BufferedImage edition(){
  BufferedImage o=img(1024,128);Graphics2D d=ctx(o);
  poly(d,0x151220,2,54,78,3,945,3,1021,54,944,109,78,109);
  poly(d,0xe3aa4d,15,54,81,9,942,9,1009,54,942,104,81,104);
  poly(d,0x12223c,30,54,85,15,939,15,995,54,939,98,85,98);
  for(int x:new int[]{101,923}){halo(d,x,55,47,0x0ddfff,118);facet(d,x-43,21,86,68,0xa16a29);facet(d,x-32,29,64,52,0x1de1ff);}
- int[] letters="RUNEFALL".codePoints().toArray();
- for(int i=0;i<letters.length;i++){Area a=letter(letters[i]);var b=a.getBounds2D();AffineTransform t=new AffineTransform();t.translate(215+i*85.0,56);t.scale(.78,.626);t.translate(-b.getCenterX(),-b.getCenterY());Shape sh=t.createTransformedShape(a);
- d.setStroke(new BasicStroke(7,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND));d.setColor(col(0x020817));d.draw(sh);d.setPaint(grad(22,67,0xfffff3,0xffdb77,0xffaa21,0xffe6a3));d.fill(sh);}
- d.dispose();write("scaled/64/gui/title/edition",o);}
- public static void main(String[] args)throws Exception{init();edition();for(String key:new String[]{"ascii","accented","nonlatin_european"})letters(key);}
+ // The existing title art says WORLD OF MINECRAFT. Fit its subtitle between the two gems.
+ var wordmark=new Path2D.Double();
+ double x=0;
+ for(char c:"BATTLE OF STEVE".toCharArray()){
+  if(c==' '){x+=53;continue;}
+  Area glyph=letter(c);
+  var bounds=glyph.getBounds2D();
+  var place=AffineTransform.getTranslateInstance(x-bounds.getMinX(),-bounds.getMinY());
+  wordmark.append(place.createTransformedShape(glyph),false);
+  x+=bounds.getWidth()+15;
+ }
+ var b=wordmark.getBounds2D();
+ var t=AffineTransform.getTranslateInstance(512,56);
+ t.scale(704/b.getWidth(),62/b.getHeight());
+ t.translate(-b.getCenterX(),-b.getCenterY());
+ Shape sh=t.createTransformedShape(wordmark);
+ d.setStroke(new BasicStroke(7,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND));d.setColor(col(0x020817));d.draw(sh);d.setPaint(grad(22,67,0xfffff3,0xffdb77,0xffaa21,0xffe6a3));d.fill(sh);
+ d.dispose();return o;}
+ public static void main(String[] args)throws Exception{init();write("scaled/64/gui/title/edition",edition());for(String key:new String[]{"ascii","accented","nonlatin_european"})letters(key);}
 }

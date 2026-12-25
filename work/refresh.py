@@ -1,4 +1,4 @@
-"""Update a Runefall pre.1 release. Uses only Python's standard library and JDK 25."""
+"""Update a World of Minecraft: Battle of Steve pre.1 release. Uses only Python's standard library and JDK 25."""
 import argparse
 import json
 from pathlib import Path
@@ -69,7 +69,7 @@ def assemble(base, changes, target, size):
                 elif key == 'pack.mcmeta':
                     meta = json.loads(src.read(entry))
                     meta['pack']['description'] = {
-                        'text': f'World of Minecraft – Runefall  •  {size}×',
+                        'text': f'World of Minecraft: Battle of Steve  •  {size}×',
                         'color':'#eace92',
                         'extra':[{'text':'\nJava 26.3  •  Sanfte Farben  •  2.0 pre.3', 'color':'#95b9ac'}]}
                     add(key, encode(meta))
@@ -131,7 +131,7 @@ def main():
         if size not in (64,128,256,512):
             parser.error('Expected 64, 128, 256 or 512.')
         base = (args.base/f'Runefall-26.3-{size}x.zip').resolve()
-        target = args.out/f'World of Minecraft - Runefall - {size}x.zip'
+        target = args.out/f'World of Minecraft - Battle of Steve - {size}x.zip'
         if args.assemble_only:
             assemble(base, HERE/'recast'/str(size), target, size)
         else:

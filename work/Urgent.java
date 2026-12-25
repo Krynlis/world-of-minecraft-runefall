@@ -8,7 +8,7 @@ import java.util.zip.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
 
-/** Runefall pre.6 | native 26.3 surfaces. Render at 32 samples per UV unit. */
+/** World of Minecraft: Battle of Steve pre.6 | native 26.3 surfaces. Render at 32 samples per UV unit. */
 class Urgent extends Storage {
  static ZipFile base;
  static final int ink=0x291e27,bronze=0x875032,brass=0xc19656,gleam=0xf5dfaa,iron=0x8892a6,steel=0x474552;

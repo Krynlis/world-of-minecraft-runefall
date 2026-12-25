@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import hashlib, json, os, subprocess
+import packcard10
 from PIL import Image,ImageChops,ImageStat
 os.chdir(Path(__file__).parent)
 stage=Path("rev10")
@@ -29,11 +30,11 @@ def pack(n):
  assert crossing<interior*1.35,(n,crossing,interior)
  print(n,'edge/interior',round(crossing,2),round(interior,2),'brush', [round(err(grid[4],r),2) for r in grid[5:]],flush=True)
  tmp=stage/f'kies-{n}.zip'
- target=dst/f'Runefall-Kies-26.3-{n}x.zip'
+ target=dst/f'World-of-Minecraft-Battle-of-Steve-Kies-26.3-{n}x.zip'
  with ZipFile(src) as z,ZipFile(tmp,'w') as new:
   def put(k,x):edits[k]=json.dumps(x,ensure_ascii=False,separators=(',',':')).encode()
   cfg=json.loads(z.read('pack.mcmeta'))
-  cfg['pack']['description']['extra'][0]['text']='\nJava 26.3  •  Kiesvorschau für pre.10  •  Basis pre.9'
+  cfg['pack']['description']=packcard10.description(n)
   put('pack.mcmeta',cfg)
   state=prefix+'blockstates/gravel.json'
   put(state,{'variants':{'':[{'model':'minecraft:block/'+k} for k in names[:4]]}})
@@ -43,7 +44,10 @@ def pack(n):
   edits['Texturen.tsv']=('\n'.join([manifest[0]]+sorted(manifest[1:]))+'\n').encode()
   txt=z.read('Liesmich.txt').decode().replace('Version 2.0 pre.9','Kiesvorschau für pre.10 auf Basis von 2.0 pre.9')
   txt=txt.replace('Diese ZIP enthält','Vier Kiesvarianten und die vier Bürstenstufen von verdächtigem Kies sind neu.\nAlle anderen Inhalte entsprechen pre.9. Dies ist eine lokale Vorschau.\n\nDiese ZIP enthält')
-  edits['Liesmich.txt']=txt.encode()
+  for key in ('Gestaltung.txt','Zauberfarben.txt','Liesmich.txt'):
+   text=txt if key=='Liesmich.txt' else z.read(key).decode('utf-8-sig')
+   edits[key]=packcard10.rebrand_legacy(text).encode()
+  edits[prefix+'textures/gui/title/edition.png']=Path('scaled/64/gui/title/edition.png').read_bytes()
   kept={}
   for f in z.infolist():
    if f.filename in edits:continue

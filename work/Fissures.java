@@ -117,7 +117,7 @@ class Fissures extends Urgent{
    init(args);
    var board=img(1200,1090);var g=ctx(board);
    box(g,0,0,1200,1090,grad(0,1090,0x211920,0x10161e));
-   label(g,"RUNEFALL",24,45,21,0xf5d79a);label(g,"Abbaurisse",24,73,18,0xd1b795);
+   label(g,"World of Minecraft:",20,28,16,0xf5d79a);label(g,"Battle of Steve",20,50,16,0xf5d79a);label(g,"Abbaurisse",20,73,15,0xd1b795);
    int[] stages={1,4,9,7,9};
    var stone=old("block/stone");
    BufferedImage[] samples={stone,stone,stone,old("block/oak_planks"),old("block/deepslate")};
@@ -138,13 +138,13 @@ class Fissures extends Urgent{
       }
     }
    }
-   g.dispose();write("../outputs/Runefall - Abbaurisse",board);
+   g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Abbaurisse",board);
    // The selected seal uses equal RGB channels even on the fracture branches.
    palette[0]=new int[]{0x575757,0xbfbfbf,0x414141,0x232323};
    palette[1]=new int[]{0x515151,0xe5e5e5,0x222222,0xb2b2b2};
    generate(1);
    var stagesView=img(1230,832);g=ctx(stagesView);box(g,0,0,1230,832,0x181a21);
-   label(g,"RUNEFALL     /     Runensiegel",22,39,23,0xe7d2ab);
+   label(g,"World of Minecraft: Battle of Steve     /     Runensiegel",22,39,23,0xe7d2ab);
    for(int n:new int[]{512,256,128,64})for(int step=0;step<10;step++){
      var mask=draw(n,step);
      write(dest+"/"+n+"/"+prefix+"block/destroy_stage_"+step,mask);
@@ -155,6 +155,6 @@ class Fissures extends Urgent{
        if(step%2==1)g.drawImage(resize(proof(step<5?samples[3]:samples[4],mask),229,229),22+239*(step/2),584,null);
      }
    }
-   g.dispose();write("../outputs/Runefall - Runensiegel",stagesView);
+   g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Runensiegel",stagesView);
  }
 }

@@ -47,7 +47,10 @@ def actors(k):
  models[k]=dict(name=m['title']+(' · Kind' if 'baby' in k else ''),mesh=root,skin=skin(m['skin']),type='Dorf' if dwarf else 'Gegner')
 for k in 'villager villager_baby wandering_trader zombie drowned husk pillager vindicator evoker skeleton piglin piglin_brute witch vex illusioner bogged wither_skeleton parched stray zombie_villager zombified_piglin'.split():actors(k)
 def gear(k):
- obj=read(k);mesh=dict(submodels=[])
+ obj=read(k)
+ # Flat inventory icons have no side faces. This preview shows the 3D hand models.
+ if 'elements' not in obj or 'skin' not in obj.get('textures',{}):return
+ mesh=dict(submodels=[])
  for q in obj['elements']:
   x,y,z0=q['from'];X,Y,Z=q['to']
   rot=q.get('rotation',{});ang=rot.get('angle',0)
@@ -58,7 +61,7 @@ def gear(k):
  name=Path(k).stem.removesuffix('_hand')
  models[name]=dict(name=name.replace('_',' ').title(),mesh=mesh,skin=skin(obj['textures']['skin'].split(':')[-1]),type='Ausrüstung')
 for k in z.namelist():
- if k.startswith(base+'models/item/runefall/') and k.endswith('.json') and 'elements' in read(k[len(base):]):gear(k[len(base):])
+ if k.startswith(base+'models/item/runefall/') and k.endswith('.json'):gear(k[len(base):])
 assert len(models)==85
 js=Path('portraits7.js').read_text()
 a=js.index(' function visit(j)');b=js.index(' if(mesh.guide)')

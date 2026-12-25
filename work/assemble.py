@@ -5,7 +5,7 @@ modes=[64,128,256,512]
 add=['item/'+k+'torch' for k in ('','soul_','redstone_','copper_')]
 scaled={size:{str(p.relative_to('scaled/'+str(size))).replace('\\','/')[:-4]:p for p in Path("scaled",str(size)).rglob("*.png")} for size in modes}
 texture='assets/minecraft/textures/'
-prefix='World of Minecraft - Echoes of the Overworld'
+prefix='World of Minecraft - Battle of Steve - Basis'
 def assemble(size):
  files={}
  for d in modes:
@@ -20,7 +20,7 @@ def assemble(size):
   def put(k,x):
    if isinstance(x,dict):x=json.dumps(x,ensure_ascii=False,indent=2)
    zip.writestr(k,x,compress_type=ZIP_DEFLATED)
-  put("pack.mcmeta",{"pack":{"min_format":[97,1],"max_format":[97,1],"description":{"text":f"Echoes of the Overworld  •  {size}×","color":"#f5c46b","extra":[{"text":"\nFantasy  •  Java 26.3  •  v2.0","color":"#79e5ee"}]}}})
+  put("pack.mcmeta",{"pack":{"min_format":[97,1],"max_format":[97,1],"description":{"text":"World of Minecraft: Battle of Steve","color":"#f5c46b","extra":[{"text":"\nFantasy  •  Java 26.3  •  v2.0","color":"#79e5ee"}]}}})
   zip.write("build/pack.png","pack.png")
   for n,p in sorted(files.items()):
    name=texture+n+".png";typ=n.split('/')[0]
@@ -56,7 +56,7 @@ def assemble(size):
   put('Gestaltung.txt',Path('Notes.txt').read_text(encoding='utf-8-sig'))
   put('Texturen.tsv','Datei\tBreite\tHöhe\n'+'\n'.join(manifest))
   hint='Die Ausgabe mit 512× benötigt einen Texturatlas mit 32.768 Pixeln Seitenlänge und sehr viel Grafik- und Arbeitsspeicher. Wenn sie sich nicht laden lässt, verwende 256×.' if size==512 else ''
-  put('Liesmich.txt',f"""WORLD OF MINECRAFT – ECHOES OF THE OVERWORLD
+  put('Liesmich.txt',f"""World of Minecraft: Battle of Steve
 Version 2.0  •  Java Edition 26.3  •  {size}×
 
 Diese ZIP enthält das gesamte Paket. Wähle genau eine Auflösung aus.

@@ -1,4 +1,4 @@
-"""Assemble the four complete local Runefall pre.10 previews, keeping the pre.9 release intact."""
+"""Assemble the four complete World of Minecraft: Battle of Steve pre.10 packs."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import hashlib,json,os,subprocess,sys,struct
@@ -50,7 +50,7 @@ def stone(n,edits):
   k='deepslate_'+ore+'_ore'
   model(k,'cube_column',dict(side=k,end='runefall/'+k+'_top'))
 def build(n):
- src=base/f'Runefall-Kies-26.3-{n}x.zip'
+ src=base/f'World-of-Minecraft-Battle-of-Steve-Kies-26.3-{n}x.zip'
  assert digest(src)+'  '+src.name in (base/'SHA256SUMS').read_text().splitlines()
  tmp=rev/f'ready-{n}.zip';target=out/packcard10.title(n)
  edits={};kept={};stone(n,edits)
@@ -101,8 +101,8 @@ def build(n):
   cfg['pack']['description']=packcard10.description(n)
   edits['pack.mcmeta']=encode(cfg)
   txt=z.read('Liesmich.txt').decode()
-  heading='\n'.join(packcard10.render_lines(cfg['pack']['description']))
-  txt=heading+f'\nLokale Vorschau auf 2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Werkstationen, Pflanzen, Symbole und Gemälde wurden überarbeitet.
+  heading=packcard10.brand+'\nBy Krynlis'
+  txt=heading+f'\n2.0 pre.10  •  Java Edition 26.3  •  {n}×\n\n'+'''Werkstationen, Pflanzen, Symbole und Gemälde wurden überarbeitet.
 Alle 51 Gemäldemotive haben neue Bilder. Die Galerie verwendet nur die
 vorhandenen Varianten von Java 26.3 und benötigt kein Datenpaket.
 Das farblose Runensiegel gilt auch für transparente Blöcke.
@@ -115,7 +115,9 @@ Neue Gesteine und Erze, weichere Flächen für Stein und Tiefenschiefer,
 vier Kiesvarianten und die vier Bürstenstufen von seltsamem Kies.
 
 '''+'Diese ZIP enthält'+txt.split('Diese ZIP enthält',1)[1]
-  edits['Liesmich.txt']=txt.encode()
+  for key in ['Gestaltung.txt','Zauberfarben.txt','Liesmich.txt']:
+   content=txt if key=='Liesmich.txt' else z.read(key).decode('utf-8-sig')
+   edits[key]=packcard10.rebrand_legacy(content).encode()
   lines=z.read('Texturen.tsv').decode().splitlines()
   manifest={s.split('\t')[0]:s for s in lines[1:] if s.strip()}
   for k,data in edits.items():
@@ -152,7 +154,7 @@ if __name__=='__main__':
   run(sys.executable,'frontier10.py')
   run('java','@rev9/cp.args','CheckPets','rev10/clans/cem')
   for n in sizes:run('java','@rev9/cp.args','ClanSkins',f'github-pre9/Runefall-26.3-{n}x.zip',f'rev10/clans/{n}')
- run('javac','-encoding','UTF-8','Base.java','Finery10.java','Bloom10.java','Wall10.java')
+ run('javac','-encoding','UTF-8','Base.java','BattleOfSteve.java','Finery10.java','Bloom10.java','Wall10.java')
  run('java','-Xmx1400m','Finery10')
  rows=[build(n) for n in sizes]
  (out/'SHA256SUMS').write_text('\n'.join(sorted(rows))+'\n')

@@ -33,7 +33,7 @@ def verify_ui(edits):
    if p.stem in ('hotbar_selection','frame','slot_frame','window'):assert im.getpixel((im.width//2,im.height//2))[-1]==0
  print(len(edits),'HUD images, layout and alpha OK',flush=True)
 def build(n,edits,reference):
- dst=out/f'World of Minecraft - Runefall - {n}x.zip'
+ dst=out/f'World of Minecraft - Battle of Steve - {n}x.zip'
  part=stage.parent/f'pack-{n}.zip'
  with ZipFile(source(n)) as z,ZipFile(part,'w') as new:
   cfg=json.loads(z.read('pack.mcmeta'))

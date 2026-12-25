@@ -7,7 +7,7 @@ import java.io.*;
 import java.util.zip.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
-/** Runefall pre.8. The recipe book is the shared paper and border material. */
+/** World of Minecraft: Battle of Steve pre.8. The recipe book is the shared paper and border material. */
 class Vellum extends Urgent {
  static BufferedImage vellum;
  static final int deep=0x291e26, gilt=0xc99c59, bark=0x62402c, wine=0x692f37;

@@ -5,7 +5,7 @@ from collections import Counter
 import os,json,io,hashlib,base64,re
 from html import escape
 from PIL import Image
-from packcard10 import output,title,description
+from packcard10 import output,title,description,archived
 
 here=Path(__file__).resolve().parent
 os.chdir(here)
@@ -163,8 +163,8 @@ def check(n):
   assert len(books)==43
   distinct(*books)
   diff=None
-  if (archive/file.name).exists():
-   with ZipFile(archive/file.name) as old:
+  if archived(archive,n).exists():
+   with ZipFile(archived(archive,n)) as old:
     assert set(old.namelist())<=names
     diff={k for k in pictures if tex+k+'.png' not in old.NameToInfo or old.getinfo(tex+k+'.png').CRC!=crc(k)}
     assert diff<=finish and finish-diff<={k for k in finish if k.startswith('entity/shulker/')},sorted(finish-diff)
@@ -229,7 +229,7 @@ def report(results):
   return ''.join(cards)
  tiles=[]
  cats=[]
- with ZipFile(output/title(128)) as fresh,ZipFile(archive/title(128)) as before:
+ with ZipFile(output/title(128)) as fresh,ZipFile(archived(archive,128)) as before:
   for i,(row,note) in enumerate(zip(rows,notes,strict=True),1):
    cat,headline,_,_,names=row.split('|')
    if cat not in cats:cats.append(cat)
@@ -243,7 +243,7 @@ def report(results):
   logo=uri(fresh.read('pack.png'))
  buttons=''.join(f'<button aria-pressed="false">{escape(c)}</button>' for c in cats)
  stats=''.join(f'<tr><th>{n}×</th><td>{total}</td><td>{count}</td><td>{counts["item"]}</td><td>{counts["animations"]}</td></tr>' for n,total,counts,count,_ in results)
- page="""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Battle of Steve · Vorher und nachher</title>
+ page="""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>World of Minecraft: Battle of Steve · Vorher und nachher</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at 70% 0%,#224149,transparent 640px),#10191f;margin:0;color:#e3e7df;font:15px/1.53 'Segoe UI',sans-serif}
 main{width:min(1140px,94%);margin:38px auto}header{display:flex;align-items:center;gap:21px}header img{width:88px;border-radius:12px}
@@ -261,7 +261,7 @@ figcaption{color:#c2d0ca;font-size:13px;margin-top:8px;overflow-wrap:anywhere}su
 #counts{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #425158;padding:8px 12px;white-space:nowrap}th:first-child{text-align:left;padding-left:0}thead{color:#eac484}footer{margin-top:22px;color:#acbdc5;font-size:13px}
 @media(max-width:550px){main{margin:18px auto}article{padding:14px}figure img{height:80px}header img{width:60px}figcaption{font-size:11px}nav button{font-size:13px;padding:6px 11px}}
 </style></head>
-<body><main><header><img src="LOGO" alt=""><div><small>World of Minecraft · Java 26.3 · pre.10</small><h1>Battle of Steve</h1><small>By Krynlis</small></div></header>
+<body><main><header><img src="LOGO" alt=""><div><small>Java 26.3 · pre.10</small><h1>World of Minecraft: Battle of Steve</h1><small>By Krynlis</small></div></header>
 <p class="lead">Die Vorschau zeigt die 128×-Texturen direkt aus beiden ZIPs. Öffne „Vorher ansehen“ für den Vergleich. Bei Figuren und Modellteilen siehst du die flach ausgelegten Texturen. Beleuchtung, Bewegung und die Ansicht im Spiel können abweichen.</p>
 <div id="counts"><table><thead><tr><th>Auflösung</th><th>Texturen</th><th>Neu oder geändert</th><th>Itemtexturen</th><th>Animationen</th></tr></thead><tbody>STATS</tbody></table></div>
 <p class="lead">Alle 3.964 Texturpfade des lokalen 26.3-Clients sind enthalten. Bei 64× und 128× wurden zusätzlich die Kanten von 17 Shulker-Texturen bereinigt. „Neu oder geändert“ vergleicht die PNG-Dateien mit dem Stand vor dieser Überarbeitung.</p>
@@ -279,4 +279,4 @@ figcaption{color:#c2d0ca;font-size:13px;margin-top:8px;overflow-wrap:anywhere}su
 if __name__=='__main__':
  results=[check(n) for n in (512,256,128,64)]
  assert all(row[-1]==results[0][-1] for row in results)
- if (archive/title(128)).is_file():report(results)
+ if archived(archive,128).is_file():report(results)

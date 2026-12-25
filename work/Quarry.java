@@ -7,7 +7,7 @@ import java.util.zip.*;
 import javax.imageio.ImageIO;
 import static java.lang.Math.*;
 
-/** Runefall. Periodic rock materials, matched strata and masonry. */
+/** World of Minecraft: Battle of Steve. Periodic rock materials, matched strata and masonry. */
 class Quarry extends Ballast {
  static final int S=512;
  static final double TAU=2*PI;
@@ -521,7 +521,7 @@ class Quarry extends Ballast {
  }
  public static void main(String[] args)throws Exception{
    ImageIO.setUseCache(false);
-   try(var src=new ZipFile("../outputs/Kiesvorschau/Runefall-Kies-26.3-512x.zip")){
+   try(var src=new ZipFile("../outputs/Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-512x.zip")){
     base=src;
     load();rock();masonry();engraving();mineral();growth();
     System.out.println("Material set: "+art.size()+" textures");

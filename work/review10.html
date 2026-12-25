@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runefall · Auswahl für pre.10</title>
+<title>World of Minecraft: Battle of Steve · Auswahl für pre.10</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:95px}
 :root{--ink:#131a1c;--paper:#f0eada;--gold:#e5c187;--sub:#b0bfbd;--line:#364347;--teal:#99d9c6;--panel:#1b2528}
@@ -15,7 +15,7 @@ h1{font-size:clamp(34px,4.1vw,61px);letter-spacing:-.03em;margin:19px 0 15px}
 h2{font-size:clamp(25px,2.4vw,36px)}h3{font-size:22px}
 p{color:var(--sub)}small,.tiny{font-size:13px;color:var(--sub)}
 .wrap{width:min(1360px,94%);margin:auto}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}
-header{height:76px;border-bottom:1px solid #415052}.brand{font:600 19px Georgia;letter-spacing:.18em;color:var(--gold)}
+header{min-height:76px;border-bottom:1px solid #415052}.brand{font:600 19px Georgia;letter-spacing:.035em;color:var(--gold)}
 .brand i{font-style:normal;margin-right:8px}.kicker{color:var(--teal);font-size:12px;letter-spacing:.15em;font-weight:650;text-transform:uppercase}
 .hero{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;padding:27px 0;align-items:center}
 .intro,.hero figure{min-width:0}.intro p{max-width:57ch;font-size:17px}.intro p+p{font-size:14px;margin-top:12px}.intro .row{margin-top:22px}
@@ -63,7 +63,7 @@ dialog p{margin:12px 0;font-size:14px}textarea{width:100%;min-height:215px;heigh
 @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:4%}.field{aspect-ratio:1.55}.tiles{grid-template-columns:repeat(3,1fr)}.intro p{font-size:15px}.bar .row{gap:6px}progress{display:none}}
 @media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{gap:22px;padding:25px 0}.field{aspect-ratio:2}.tiles{grid-template-columns:repeat(4,1fr)}.bar>.row{justify-content:space-between;gap:7px}.bar button{font-size:13px;padding:7px 9px}.brand{font-size:16px}header{height:60px}header .tiny{font-size:11px}.group h2{font-size:23px}.group small{display:none}article h3{min-height:0}#count{font-size:13px}.tools input{width:100%}.steps{grid-template-columns:repeat(2,1fr)}.bar .row{justify-content:space-between}.bar>.row>.row{flex-grow:1}.grid{gap:10px}.wrap{width:92%}}
 </style></head>
-<body><header class="wrap row spread"><div class="brand"><i>✧</i>RUNEFALL</div><div class="tiny">Java 26.3 &nbsp; / &nbsp; Prüfung von pre.9</div></header>
+<body><header class="wrap row spread"><div class="brand"><i>✧</i>World of Minecraft: Battle of Steve</div><div class="tiny">Java 26.3 &nbsp; / &nbsp; Prüfung von pre.9</div></header>
 <main><div class="wrap"><section class="hero"><div class="intro">
 <div class="kicker">Werkstatt &nbsp; / &nbsp; 64× bis 512×</div>
 <h1>Auswahl für pre.10</h1>
@@ -79,7 +79,7 @@ dialog p{margin:12px 0;font-size:14px}textarea{width:100%;min-height:215px;heigh
 <details id="grit"><summary>Schotter testen · Vier Varianten und vier Stufen für seltsamen Kies</summary>
 <p>Die Oberfläche besteht aus kantigem Graustein, Schiefer, Kalkstein und vereinzelten rostfarbenen Splittern. Gemeinsame Ränder halten die Fläche auch bei unterschiedlichen Nachbarblöcken zusammen.</p>
 <div class="steps" id="steps"></div>
-<p>Jede ZIP ist ein vollständiges Paket auf Basis von pre.9. Lege eine davon ungeöffnet in den Ordner <code>resourcepacks</code> und aktiviere nur diese Runefall-Ausgabe. Die Links funktionieren zusammen mit dem lokalen Unterordner „Kiesvorschau“.</p>
+<p>Jede ZIP ist ein vollständiges Paket auf Basis von pre.9. Lege eine davon ungeöffnet in den Ordner <code>resourcepacks</code> und aktiviere nur diese Ausgabe des Pakets. Die Links funktionieren zusammen mit dem lokalen Unterordner „Kiesvorschau“.</p>
 <div id="packs" class="row"></div></details>
 <details><summary>Prüfprotokoll · 4 Pakete mit jeweils 4.087 PNGs und 163 EMF-Dateien</summary>
 <p>Die ZIPs stimmen mit den Prüfsummen der Veröffentlichung überein. Alle 3.964 Texturpfade des lokalen 26.3-Clients sind abgedeckt. Keine leeren PNGs und keine Zwischenwerte bei der Transparenz der Itemtexturen. 64 Animationen pro Ausgabe wurden auf gültige Bildbereiche geprüft.</p>
@@ -97,7 +97,7 @@ dialog p{margin:12px 0;font-size:14px}textarea{width:100%;min-height:215px;heigh
 <p class="tiny">Alle PNGs aus pre.9, einschließlich Paketwappen. Die Miniaturen stammen aus 128×. Ein Klick zeigt Pfad und Maße aller vier Ausgaben. Bei Animationen siehst du das erste Bild oder den Bildstreifen.</p>
 <div class="pager row spread"><span class="tiny" id="range"></span><div class="row"><button id="prev">← Zurück</button><button id="next">Weiter →</button></div></div>
 <div id="gallery" class="gallery"></div></section></main>
-<footer class="wrap tiny">World of Minecraft · Runefall &nbsp; / &nbsp; Lokale Prüfliste · Keine automatische Übertragung deiner Auswahl</footer>
+<footer class="wrap tiny">World of Minecraft: Battle of Steve &nbsp; / &nbsp; Lokale Prüfliste · Keine automatische Übertragung deiner Auswahl</footer>
 <dialog id="detail"><div class="row spread"><h2>Textur aus pre.9</h2><button data-close="detail">Schließen ×</button></div><img id="zoom" alt=""><code id="filepath"></code><p id="dim"></p><p id="compare"></p></dialog>
 <dialog id="choice"><div class="row spread"><h2>Deine Auswahl</h2><button data-close="choice">Schließen ×</button></div><p id="what"></p><textarea id="draft" readonly aria-label="Auftrag für den Chat"></textarea><div class="row"><button class="primary" id="copy">Für den Chat kopieren</button><button id="save">Als TXT speichern</button></div><p id="feedback" aria-live="polite"></p></dialog>
 <script>
@@ -112,7 +112,7 @@ $('before').innerHTML=tiles(0);$('after').innerHTML=tiles(1)
 $('slide').oninput=e=>$('field').style.setProperty('--at',e.target.value+'%')
 $('moreGravel').onclick=()=>$('grit').open=true
 $('steps').innerHTML=D.gravel[2].map((src,i)=>'<figure><img alt="" src="'+src+'"><figcaption>'+(i?'Bürstenstufe '+i:'Unberührt')+'</figcaption></figure>').join('')
-$('packs').innerHTML=[...sizes].reverse().map(n=>'<a href="Kiesvorschau/Runefall-Kies-26.3-'+n+'x.zip" download>'+n+'× ZIP</a>').join('')+'<a href="Kiesvorschau/SHA256SUMS">Prüfsummen</a>'
+$('packs').innerHTML=[...sizes].reverse().map(n=>'<a href="Kiesvorschau/World-of-Minecraft-Battle-of-Steve-Kies-26.3-'+n+'x.zip" download>'+n+'× ZIP</a>').join('')+'<a href="Kiesvorschau/SHA256SUMS">Prüfsummen</a>'
 let active=new Set(),only=false,view=[],page=0
 try{active=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(i=>Number.isInteger(i)&&i>=1&&i<=30))}catch{}
 const addOpts=(id,opts)=>[...new Set(opts)].sort((a,b)=>a.localeCompare(b,'de')).forEach(o=>$(id).add(new Option(o,o)))
@@ -198,7 +198,7 @@ $('issues').onclick=()=>tab(false);$('library').onclick=()=>tab(true)
 function draft(){
  const marked=D.cards.filter(c=>active.has(c.i))
  $('what').textContent='Du hast '+marked.length+' von 30 Punkten ausgewählt. Kopiere den Auftrag in den Chat.'
- $('draft').value='Bitte setze für Runefall pre.10 die folgenden Punkte der Prüfliste zu pre.9 in allen vier Auflösungen um. Beginne mit den dringenden Punkten. Behalte den neuen Schotter aus der Kiesvorschau bei.\n\n'+marked.map(c=>pad(c.i)+' · '+c.title+' — '+c.fix).join('\n')
+ $('draft').value='Bitte setze für World of Minecraft: Battle of Steve pre.10 die folgenden Punkte der Prüfliste zu pre.9 in allen vier Auflösungen um. Beginne mit den dringenden Punkten. Behalte den neuen Schotter aus der Kiesvorschau bei.\n\n'+marked.map(c=>pad(c.i)+' · '+c.title+' — '+c.fix).join('\n')
  $('feedback').textContent='';$('choice').showModal()
 }
 $('open').onclick=draft
@@ -209,7 +209,7 @@ $('copy').onclick=async()=>{
 }
 $('save').onclick=()=>{
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([$('draft').value],{type:'text/plain;charset=utf-8'}))
- link.href=url;link.download='Runefall-Auswahl-pre.10.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ link.href=url;link.download='Battle-of-Steve-Auswahl-pre.10.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 show()
 </script></body></html>

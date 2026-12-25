@@ -56,7 +56,7 @@ class Gallery6 extends Scale6{
  public static void main(String[] args)throws Exception{
  setup();var strip=img(516,304);var g=ctx(strip);box(g,0,0,516,304,0x16131e);
  for(int i=0;i<2;i++){
- String dir=i==0?"prev":"now";base=new ZipFile(i==0?"github-pre5/Runefall-26.3-256x.zip":"../outputs/World of Minecraft - Runefall - 256x.zip");
+ String dir=i==0?"prev":"now";base=new ZipFile(i==0?"github-pre5/Runefall-26.3-256x.zip":"../outputs/World of Minecraft - Battle of Steve - 256x.zip");
  int x=i*244+28;g.setFont(new Font("Segoe UI",Font.BOLD,17));g.setColor(col(i==0?0xc2b7ad:0xf9d58f));g.drawString(i==0?"Bisher  ·  pre.5":"Neu  ·  pre.6",x,40);g.drawImage(drawSlot(),x,61,null);
  var list=Files.readAllLines(Path.of("guide6.txt"));int id=0;for(String s:list){
  var q=pair(s.split("\\|")[0]);render(dir,"t"+(++id),q);}
@@ -68,6 +68,6 @@ class Gallery6 extends Scale6{
  write("rev6/"+dir+"/m"+n,scale(o,88,max(24,min(116,(int)(88.*o.getHeight()/o.getWidth())))));
  data.append(n++).append("\t").append(k).append("\t").append(m).append("\n");}
  Files.writeString(Path.of("rev6/heads.txt"),data);base.close();}
- g.dispose();write("../outputs/Runefall - Inventar",strip);
+ g.dispose();write("../outputs/World of Minecraft - Battle of Steve - Inventar",strip);
  }
 }

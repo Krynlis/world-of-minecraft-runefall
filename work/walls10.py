@@ -36,12 +36,12 @@ def translations(z):
     title=s['name']
     if side in factions:title+=' · '+side
     if side=='Jaina':title='Jaina · '+title
-    caption=s['caption'] if side!='Jaina' else 'World of Minecraft'
+    caption=s['caption'] if side!='Jaina' else card.brand
    else:
     title,_,caption=s['en'].partition(' · ')
     if side in factions:title+=' · '+('Horde' if side=='Horde' else 'Alliance')
-    if side=='Jaina':title,caption=s['en'],'World of Minecraft'
-    if not caption:caption='World of Minecraft'
+    if side=='Jaina':title,caption=s['en'],card.brand
+    if not caption:caption=card.brand
    if s['id']=='wither':title+=' · Moira Thaurissan'
    text[key+'.title']=title
    if s['id'] not in special|{'wither'}:text[key+'.author']=caption
@@ -81,11 +81,12 @@ def verify(scenes):
     assert min(n,256)<=w//v['width']<=n,(n,id,w,h)
     pictures.add(hashlib.sha256(b).digest())
    assert len(pictures)==len(variants)
-   old=card.output.parent/'Archiv/Pre10-vor-Azeroth'/file.name
+   old=card.archived(card.output.parent/'Archiv/Pre10-vor-Azeroth',n)
    if old.exists():
     with ZipFile(old) as baseline:
      changed={k for k in z.namelist() if k not in baseline.NameToInfo or z.getinfo(k).CRC!=baseline.getinfo(k).CRC}
      expected={folder+k+'.png' for k in variants}|{'assets/minecraft/lang/de_de.json','assets/minecraft/lang/en_us.json','Liesmich.txt','Texturen.tsv'}
+     expected.update({'pack.mcmeta','assets/minecraft/textures/gui/title/edition.png','Gestaltung.txt','Zauberfarben.txt'})
      # 64x and 128x already used a full block of pixels, so their indexes can be identical.
      assert changed|{'Texturen.tsv'}==expected,(n,changed^expected)
      assert set(baseline.namelist())<=set(z.namelist())
